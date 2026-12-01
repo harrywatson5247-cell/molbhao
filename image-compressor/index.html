@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Compressor — Compress JPG, PNG &amp; WebP Free | MolBhao</title>
+<meta name="description" content="Compress JPG, PNG and WebP images free in your browser. Quality slider, before/after sizes, instant download. Your files never leave your device.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="logo-mark">⚖️</span>MolBhao</a>
+    <nav class="main-nav">
+      <a href="../#tools">Tools</a>
+      <a href="../#guides" class="hide-sm">Guides</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../">Home</a> › Image &amp; Design › Image Compressor</p>
+      <h1>Image Compressor</h1>
+      <p>Make image files smaller without wrecking how they look. Drop in a photo, move the quality slider, download the result.</p>
+    </div>
+
+    <div class="tool-wrap">
+      <div class="tool-panel">
+        <label class="dropzone" id="dropzone">
+          <span class="dz-icon">🗜️</span>
+          <strong>Drop an image here, or click to choose</strong>
+          <span>JPG, PNG or WebP — processed on your device</span>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
+        </label>
+
+        <div class="controls" id="controls" style="display:none">
+          <div class="control-row">
+            <img class="thumb-preview" id="preview" alt="Preview of your image">
+          </div>
+          <div class="control-row">
+            <label for="quality">Quality <span class="hint">(lower = smaller file)</span></label>
+            <input type="range" id="quality" min="10" max="100" value="80">
+            <strong id="qualityVal">80%</strong>
+          </div>
+          <div class="control-row">
+            <label for="format">Output format</label>
+            <select id="format">
+              <option value="auto">Same as original (JPG/WebP stay lossy)</option>
+              <option value="image/jpeg">JPG — best for photos</option>
+              <option value="image/webp">WebP — smallest for the web</option>
+              <option value="image/png">PNG — lossless (no quality effect)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="stats" id="stats" style="display:none">
+          <div class="stat"><div class="v" id="statOrig">–</div><div class="k">Original size</div></div>
+          <div class="stat"><div class="v" id="statNew">–</div><div class="k">Compressed size</div></div>
+          <div class="stat"><div class="v good" id="statSave">–</div><div class="k">You save</div></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="downloadBtn" disabled>⬇ Download compressed image</button>
+          <button class="btn-ghost" id="resetBtn" style="display:none">Start over</button>
+        </div>
+
+        <div class="msg" id="msg"></div>
+
+        <div class="privacy-note">
+          <span>🔒</span>
+          <p><strong>Private by design:</strong> your image is processed on your device — nothing is uploaded to any server. <a href="../privacy/">Learn more</a></p>
+        </div>
+      </div>
+
+      <p class="progress-note" style="margin-top:18px;text-align:center">Not sure which quality to pick? Read our guide: <a href="../how-to-compress-images/">How to Compress Images Without Losing Quality</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+    <nav class="footer-links">
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Use</a>
+    </nav>
+    <p class="fine">Free tools that run in your browser. Your files never leave your device.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var controls = document.getElementById('controls');
+  var stats = document.getElementById('stats');
+  var preview = document.getElementById('preview');
+  var quality = document.getElementById('quality');
+  var qualityVal = document.getElementById('qualityVal');
+  var formatSel = document.getElementById('format');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var msg = document.getElementById('msg');
+
+  var img = null;          // HTMLImageElement
+  var origFile = null;     // File
+  var outBlob = null;      // Blob
+  var outExt = 'jpg';
+  var debounce = null;
+
+  function fmtSize(bytes){
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/(1024*1024)).toFixed(2) + ' MB';
+  }
+  function showMsg(text, kind){
+    msg.textContent = text;
+    msg.className = 'msg show ' + kind;
+  }
+  function clearMsg(){ msg.className = 'msg'; msg.textContent = ''; }
+
+  function chosenFormat(){
+    var f = formatSel.value;
+    if (f !== 'auto') return f;
+    // Auto: PNG stays PNG (lossless); anything else becomes JPEG for real compression
+    if (origFile && origFile.type === 'image/png') return 'image/png';
+    if (origFile && origFile.type === 'image/webp') return 'image/webp';
+    return 'image/jpeg';
+  }
+
+  function compress(){
+    if (!img) return;
+    var canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    var ctx = canvas.getContext('2d');
+    var type = chosenFormat();
+    if (type === 'image/jpeg'){
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    ctx.drawImage(img, 0, 0);
+    var q = parseInt(quality.value, 10) / 100;
+    canvas.toBlob(function(blob){
+      if (!blob){ showMsg('Something went wrong while compressing. Please try another image.', 'err'); return; }
+      outBlob = blob;
+      outExt = (type === 'image/png') ? 'png' : (type === 'image/webp' ? 'webp' : 'jpg');
+      document.getElementById('statOrig').textContent = fmtSize(origFile.size);
+      document.getElementById('statNew').textContent = fmtSize(blob.size);
+      var saveEl = document.getElementById('statSave');
+      var pct = (1 - blob.size / origFile.size) * 100;
+      if (pct > 0){
+        saveEl.textContent = pct.toFixed(0) + '% smaller';
+        saveEl.className = 'v good';
+      } else {
+        saveEl.textContent = 'No smaller';
+        saveEl.className = 'v';
+      }
+      stats.style.display = 'grid';
+      downloadBtn.disabled = false;
+    }, type, q);
+  }
+
+  function loadFile(file){
+    clearMsg();
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)){
+      showMsg('That file is not a JPG, PNG or WebP image. Please choose a different file.', 'err');
+      return;
+    }
+    origFile = file;
+    var url = URL.createObjectURL(file);
+    var image = new Image();
+    image.onload = function(){
+      img = image;
+      preview.src = url;
+      controls.style.display = 'grid';
+      resetBtn.style.display = 'inline-flex';
+      compress();
+    };
+    image.onerror = function(){
+      showMsg('That image could not be read. It may be corrupted or in an unusual format.', 'err');
+    };
+    image.src = url;
+  }
+
+  fileInput.addEventListener('change', function(){ loadFile(fileInput.files[0]); });
+  ['dragenter','dragover'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('drag'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('drag'); });
+  });
+  dropzone.addEventListener('drop', function(e){
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    loadFile(f);
+  });
+
+  quality.addEventListener('input', function(){
+    qualityVal.textContent = quality.value + '%';
+    clearTimeout(debounce);
+    debounce = setTimeout(compress, 180);
+  });
+  formatSel.addEventListener('change', compress);
+
+  downloadBtn.addEventListener('click', function(){
+    if (!outBlob) return;
+    var base = (origFile.name || 'image').replace(/\.[^.]+$/, '');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(outBlob);
+    a.download = base + '-compressed.' + outExt;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  });
+
+  resetBtn.addEventListener('click', function(){ location.reload(); });
+})();
+</script>
+<script src="../lang.js"></script>
+</body>
+</html>

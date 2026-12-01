@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order For Me — We Place Your Order For You | MolBhao Store</title>
+<meta name="description" content="No card? No account? Send us the product link, pay in advance by JazzCash, Easypaisa or bank, and we place your Daraz or AliExpress order for you for a small service fee.">
+<link rel="stylesheet" href="../../style.css">
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:800px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.step .n{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.9rem}
+form.order{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px;display:grid;gap:14px;max-width:760px;margin:0 auto}
+form.order label{font-weight:600;font-size:.93rem;display:grid;gap:6px}
+form.order input,form.order textarea,form.order select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:.95rem}
+#summary{white-space:pre-wrap;background:#FBFBFE;border:1px dashed #C6C6E8;border-radius:14px;padding:16px;font-size:.92rem;display:none}
+.terms{max-width:760px;margin:22px auto 0;color:var(--ink-2)}
+.terms li{margin-bottom:8px}
+.warn{background:#FFF7E6;border:1px solid #F2D492;border-radius:14px;padding:14px 18px;max-width:760px;margin:18px auto 0;font-size:.92rem;color:#6B5310}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../../"><span class="logo-mark">⚖️</span>MolBhao</a>
+<nav class="main-nav"><a href="../">Store</a><a href="./">Order For Me</a><a href="../../about/">About</a></nav>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap">
+<p class="crumb"><a href="../">Store</a> / Order For Me</p>
+<h1>Order <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">For Me</span> — Hum Aapke Liye Order Kar Dein</h1>
+<p>Card nahi hai? Account banana mushkil lagta hai? Product ka link bhejo, advance payment karo — order hum place kar denge, product seedha tumhare address par ayega.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="steps">
+<div class="step"><div class="n">1</div><strong>Link bhejo</strong><p>Neeche wala form bharo — product ka link (Daraz ya AliExpress), apna naam, mobile aur address.</p></div>
+<div class="step"><div class="n">2</div><strong>Price confirm</strong><p>Hum pehle total bataenge: product price + delivery + hamari chhoti service fee. Tum “OK” kaho ge tabhi aage badhenge — koi surprise charge nahi.</p></div>
+<div class="step"><div class="n">3</div><strong>Advance payment</strong><p>JazzCash / Easypaisa / bank transfer se advance bhejo. Payment confirm hote hi order place ho jayega.</p></div>
+<div class="step"><div class="n">4</div><strong>Delivery tum tak</strong><p>Order tumhare address par deliver hoga. Tracking detail hum tumhein bhej denge.</p></div>
+</div>
+
+<div class="warn"><strong>Shuru mein sirf Pakistan ke orders:</strong> Daraz aur AliExpress se order karna asaan aur safe hai. Amazon US se mangwana filhaal nahi kar rahe — us mein shipping + customs itna zyada padta hai ke product mehnga ho jata hai, aur return taqreeban namumkin hota hai.</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Order form</h2><p class="sub">Form bhar kar “Prepare my order” dabao — ek saaf summary ban jayegi, wo humein bhej dena.</p></div>
+<form class="order" onsubmit="makeSummary(event)">
+<label>Product ka link *<input id="plink" type="url" required placeholder="https://www.daraz.pk/… ya https://www.aliexpress.com/…"></label>
+<label>Product ka naam<input id="pname" type="text" placeholder="Masalan: Wireless Earbuds (black)"></label>
+<label>Tumhara naam *<input id="cname" type="text" required></label>
+<label>Mobile / WhatsApp number *<input id="cphone" type="tel" required></label>
+<label>Sheher *<input id="ccity" type="text" required></label>
+<label>Poora address *<textarea id="caddr" rows="3" required></textarea></label>
+<label>Quantity<input id="cqty" type="number" value="1" min="1"></label>
+<button class="btn" type="submit">Prepare my order →</button>
+<div id="summary"></div>
+</form>
+
+<div class="terms">
+<h3 style="margin-bottom:10px">Saaf-saaf terms (koi chhupi baat nahi)</h3>
+<ul>
+<li><strong>Service fee:</strong> har order par chhoti si fixed fee (price confirmation mein pehle bata di jayegi) — yahi is service ki earning hai.</li>
+<li><strong>Price lock:</strong> payment sirf us total par hogi jo hum ne confirm kiya. Baad mein site par price badal bhi jaye to tum se extra nahi manga jayega — farq hum pehle bata kar tumhari razamandi lenge.</li>
+<li><strong>Advance kyun?</strong> Order tumhare naam/address par hota hai; advance ke baghair order place karna mumkin nahi.</li>
+<li><strong>Return / ghalat product:</strong> jis site se order hua (Daraz/AliExpress), usi ki return policy lagegi — hum claim mein poori madad karenge, lekin guarantee us site ki hogi.</li>
+<li><strong>Delivery time:</strong> Daraz aam tor par 3–7 din, AliExpress 2–4 haftay — ye site ki taraf se hai, hamare hath mein nahi.</li>
+</ul>
+</div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+<nav class="footer-links"><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Use</a></nav>
+<p class="fine">© 2026 MolBhao.</p>
+</div></footer>
+<script>
+function makeSummary(e){e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+const s=`ORDER FOR ME — MolBhao Store\n------------------------------\nProduct: ${v('pname')||'(see link)'}\nLink: ${v('plink')}\nQuantity: ${v('cqty')}\nName: ${v('cname')}\nMobile: ${v('cphone')}\nCity: ${v('ccity')}\nAddress: ${v('caddr')}\n------------------------------\nPlease confirm the total (price + delivery + service fee). I will pay in advance after confirmation.`;
+const el=document.getElementById('summary');el.style.display='block';el.textContent=s+"\n\n▲ Ye summary copy karke humein bhej dein — hum total confirm karke payment detail denge.";
+}
+</script>
+<script src="../../lang.js"></script>
+</body></html>

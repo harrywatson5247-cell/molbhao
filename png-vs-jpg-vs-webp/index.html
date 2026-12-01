@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PNG vs JPG vs WebP: Which Image Format Should You Use? | MolBhao</title>
+<meta name="description" content="A plain-English comparison of PNG, JPG and WebP: file size, quality, transparency and support — plus one simple rule for choosing the right format every time.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="logo-mark">⚖️</span>MolBhao</a>
+    <nav class="main-nav">
+      <a href="../#tools">Tools</a>
+      <a href="../#guides" class="hide-sm">Guides</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../">Home</a> › Guides › Image Formats</p>
+      <h1>PNG vs JPG vs WebP: Which Image Format Should You Use?</h1>
+      <p>Three formats, three very different jobs. Picking the right one can shrink a web page's images by half — or save you from a blurry logo. Here is the simple way to decide.</p>
+    </div>
+
+    <article class="article">
+      <h2>The one-minute version</h2>
+      <ul>
+        <li><strong>Photos for the web:</strong> WebP (or JPG if you need maximum compatibility)</li>
+        <li><strong>Photos to share or print:</strong> JPG</li>
+        <li><strong>Logos, screenshots, text, transparency:</strong> PNG</li>
+      </ul>
+      <p>That rule covers 90% of situations. The rest of this guide explains <em>why</em>, so you can handle the other 10% with confidence.</p>
+
+      <h2>JPG — the universal photo format</h2>
+      <p>JPG (or JPEG) has been the standard photo format for three decades. It uses <strong>lossy compression</strong>: it discards information your eyes barely notice, which makes photo files dramatically smaller than the raw data. You control the trade-off with a quality setting.</p>
+      <ul>
+        <li><strong>Strengths:</strong> small photo files, works absolutely everywhere — every device, app, printer and website.</li>
+        <li><strong>Weaknesses:</strong> no transparency; sharp edges and text can get fuzzy halos; every re-save loses a little more quality.</li>
+        <li><strong>Best for:</strong> photographs, product images, anything you email, print or share.</li>
+      </ul>
+
+      <h2>PNG — the lossless perfectionist</h2>
+      <p>PNG compression is <strong>lossless</strong>: the file is smaller than raw data, but not a single pixel is changed. PNG also supports full transparency, so an image can have genuinely see-through areas.</p>
+      <ul>
+        <li><strong>Strengths:</strong> perfect quality, transparency, crisp text and sharp edges — screenshots and logos look exactly as designed.</li>
+        <li><strong>Weaknesses:</strong> photo files are huge — often 5–10× larger than the same photo as a JPG — because photos contain millions of subtle colour variations that lossless compression cannot squeeze.</li>
+        <li><strong>Best for:</strong> logos, icons, screenshots, diagrams, graphics with text, images that need a transparent background.</li>
+      </ul>
+
+      <h2>WebP — the modern all-rounder</h2>
+      <p>WebP, developed by Google, does both tricks: it offers lossy compression like JPG (typically producing files <strong>25–35% smaller at the same quality</strong>) and lossless compression plus transparency like PNG. Every modern browser — Chrome, Edge, Firefox, Safari — supports it.</p>
+      <ul>
+        <li><strong>Strengths:</strong> smallest files for websites, supports transparency and even animation.</li>
+        <li><strong>Weaknesses:</strong> a few older apps and some desktop software still cannot open WebP files; a handful of upload forms reject them.</li>
+        <li><strong>Best for:</strong> images on websites and blogs, where smaller files mean faster pages and happier visitors.</li>
+      </ul>
+
+      <h2>Side by side</h2>
+      <table>
+        <tr><th></th><th>JPG</th><th>PNG</th><th>WebP</th></tr>
+        <tr><td><strong>Compression</strong></td><td>Lossy</td><td>Lossless</td><td>Lossy or lossless</td></tr>
+        <tr><td><strong>Photo file size</strong></td><td>Small</td><td>Very large</td><td>Smallest</td></tr>
+        <tr><td><strong>Transparency</strong></td><td>No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td><strong>Text &amp; sharp edges</strong></td><td>Can look fuzzy</td><td>Perfect</td><td>Good (lossless mode: perfect)</td></tr>
+        <tr><td><strong>Works everywhere</strong></td><td>Yes</td><td>Yes</td><td>Modern browsers &amp; apps</td></tr>
+      </table>
+
+      <h2>Three mistakes to avoid</h2>
+      <ol>
+        <li><strong>Putting photos on a website as PNG.</strong> This is the most common cause of slow pages. Convert photos to WebP (or JPG) and the same page can load twice as fast.</li>
+        <li><strong>Saving a logo as JPG.</strong> The fuzzy fringe around the letters looks unprofessional, and you lose transparency. Logos belong in PNG (or SVG, if you have it).</li>
+        <li><strong>Re-saving JPGs repeatedly.</strong> Each save discards more detail. Keep one master copy in PNG or the original format, and export JPGs from that.</li>
+      </ol>
+      <p>Still unsure? Ask two questions: <em>Is it a photo?</em> → WebP for the web, JPG for everywhere else. <em>Does it have text, sharp edges or transparency?</em> → PNG. That decision tree will steer you right almost every time.</p>
+
+      <div class="callout">
+        <p><strong>Convert your images now:</strong> our free Image Converter switches files between PNG, JPG and WebP in seconds — batches welcome, and everything happens in your browser, never on a server.</p>
+        <p><a class="btn btn-sm" href="../image-converter/">Open the Image Converter →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+    <nav class="footer-links">
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Use</a>
+    </nav>
+    <p class="fine">Free tools that run in your browser. Your files never leave your device.</p>
+  </div>
+</footer>
+
+<script src="../lang.js"></script>
+</body>
+</html>

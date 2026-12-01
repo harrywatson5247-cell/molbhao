@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Converter — PNG, JPG &amp; WebP Converter Free | MolBhao</title>
+<meta name="description" content="Convert images between PNG, JPG and WebP free in your browser. Batch conversion with individual downloads. Your files never leave your device.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="logo-mark">⚖️</span>MolBhao</a>
+    <nav class="main-nav">
+      <a href="../#tools">Tools</a>
+      <a href="../#guides" class="hide-sm">Guides</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../">Home</a> › Image &amp; Design › Image Converter</p>
+      <h1>Image Converter</h1>
+      <p>Convert images between PNG, JPG and WebP. Add as many as you like — each converted file gets its own download button.</p>
+    </div>
+
+    <div class="tool-wrap">
+      <div class="tool-panel">
+        <label class="dropzone" id="dropzone">
+          <span class="dz-icon">🔄</span>
+          <strong>Drop images here, or click to choose</strong>
+          <span>Multiple files welcome — JPG, PNG or WebP</span>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple>
+        </label>
+
+        <div class="controls">
+          <div class="control-row">
+            <label for="format">Convert to</label>
+            <select id="format">
+              <option value="image/webp">WebP — smallest files, great for websites</option>
+              <option value="image/jpeg">JPG — photos, works everywhere</option>
+              <option value="image/png">PNG — lossless, keeps transparency</option>
+            </select>
+          </div>
+          <div class="control-row" id="qualityRow">
+            <label for="quality">Quality</label>
+            <input type="range" id="quality" min="10" max="100" value="90">
+            <strong id="qualityVal">90%</strong>
+          </div>
+        </div>
+
+        <div class="file-list" id="fileList"></div>
+
+        <div class="actions">
+          <button class="btn-ghost" id="clearBtn" style="display:none">Clear all</button>
+        </div>
+
+        <div class="msg" id="msg"></div>
+
+        <div class="privacy-note">
+          <span>🔒</span>
+          <p><strong>Private by design:</strong> your images are processed on your device — nothing is uploaded to any server. <a href="../privacy/">Learn more</a></p>
+        </div>
+      </div>
+
+      <p class="progress-note" style="margin-top:18px;text-align:center">Which format should you pick? Read: <a href="../png-vs-jpg-vs-webp/">PNG vs JPG vs WebP</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+    <nav class="footer-links">
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Use</a>
+    </nav>
+    <p class="fine">Free tools that run in your browser. Your files never leave your device.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var formatSel = document.getElementById('format');
+  var quality = document.getElementById('quality');
+  var qualityVal = document.getElementById('qualityVal');
+  var qualityRow = document.getElementById('qualityRow');
+  var fileList = document.getElementById('fileList');
+  var clearBtn = document.getElementById('clearBtn');
+  var msg = document.getElementById('msg');
+
+  var items = []; // {file, row, blob, url}
+
+  function fmtSize(bytes){
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/(1024*1024)).toFixed(2) + ' MB';
+  }
+  function showMsg(t, k){ msg.textContent = t; msg.className = 'msg show ' + k; }
+  function clearMsg(){ msg.className = 'msg'; msg.textContent = ''; }
+  function extFor(type){ return type === 'image/png' ? 'png' : (type === 'image/webp' ? 'webp' : 'jpg'); }
+
+  function convertItem(item){
+    var status = item.row.querySelector('.fmeta');
+    var dlBtn = item.row.querySelector('.dl-btn');
+    status.textContent = 'Converting…';
+    dlBtn.style.display = 'none';
+    var url = URL.createObjectURL(item.file);
+    var image = new Image();
+    image.onload = function(){
+      var canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      var ctx = canvas.getContext('2d');
+      var type = formatSel.value;
+      if (type === 'image/jpeg'){ ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0,0,canvas.width,canvas.height); }
+      ctx.drawImage(image, 0, 0);
+      var q = parseInt(quality.value, 10) / 100;
+      canvas.toBlob(function(blob){
+        URL.revokeObjectURL(url);
+        if (!blob){ status.textContent = 'Conversion failed for this file.'; return; }
+        if (item.url) URL.revokeObjectURL(item.url);
+        item.blob = blob;
+        item.url = URL.createObjectURL(blob);
+        status.textContent = fmtSize(item.file.size) + ' → ' + fmtSize(blob.size) + ' (' + extFor(type).toUpperCase() + ')';
+        dlBtn.style.display = 'inline-flex';
+      }, type, q);
+    };
+    image.onerror = function(){
+      URL.revokeObjectURL(url);
+      status.textContent = 'Could not read this file.';
+    };
+    image.src = url;
+  }
+
+  function addFiles(files){
+    clearMsg();
+    var added = 0;
+    Array.prototype.forEach.call(files, function(file){
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)){
+        showMsg('Skipped "' + file.name + '" — only JPG, PNG and WebP images are supported.', 'err');
+        return;
+      }
+      var row = document.createElement('div');
+      row.className = 'file-item';
+      row.innerHTML = '<span class="fname"></span><span class="fmeta"></span><span class="spacer"></span>' +
+        '<button type="button" class="btn btn-sm dl-btn" style="display:none">⬇ Download</button>' +
+        '<button type="button" class="icon-btn rm-btn" title="Remove">✕</button>';
+      row.querySelector('.fname').textContent = file.name;
+      fileList.appendChild(row);
+      var item = { file: file, row: row, blob: null, url: null };
+      items.push(item);
+      row.querySelector('.dl-btn').addEventListener('click', function(){
+        if (!item.blob) return;
+        var base = file.name.replace(/\.[^.]+$/, '');
+        var a = document.createElement('a');
+        a.href = item.url;
+        a.download = base + '.' + extFor(formatSel.value);
+        document.body.appendChild(a); a.click(); a.remove();
+      });
+      row.querySelector('.rm-btn').addEventListener('click', function(){
+        if (item.url) URL.revokeObjectURL(item.url);
+        items.splice(items.indexOf(item), 1);
+        row.remove();
+        if (!items.length) clearBtn.style.display = 'none';
+      });
+      convertItem(item);
+      added++;
+    });
+    if (added) clearBtn.style.display = 'inline-flex';
+  }
+
+  fileInput.addEventListener('change', function(){ addFiles(fileInput.files); fileInput.value = ''; });
+  ['dragenter','dragover'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('drag'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('drag'); });
+  });
+  dropzone.addEventListener('drop', function(e){ addFiles(e.dataTransfer.files); });
+
+  function reconvertAll(){
+    qualityRow.style.display = (formatSel.value === 'image/png') ? 'none' : 'flex';
+    items.forEach(convertItem);
+  }
+  formatSel.addEventListener('change', reconvertAll);
+  quality.addEventListener('input', function(){
+    qualityVal.textContent = quality.value + '%';
+    items.forEach(convertItem);
+  });
+
+  clearBtn.addEventListener('click', function(){
+    items.forEach(function(it){ if (it.url) URL.revokeObjectURL(it.url); });
+    items = [];
+    fileList.innerHTML = '';
+    clearBtn.style.display = 'none';
+    clearMsg();
+  });
+})();
+</script>
+<script src="../lang.js"></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Merger — Merge PDF Files Free, No Sign-Up | MolBhao</title>
+<meta name="description" content="Merge multiple PDF files into one, free in your browser. Reorder files, see page counts, download instantly. No uploads — files never leave your device.">
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="logo-mark">⚖️</span>MolBhao</a>
+    <nav class="main-nav">
+      <a href="../#tools">Tools</a>
+      <a href="../#guides" class="hide-sm">Guides</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../">Home</a> › PDF &amp; File Tools › PDF Merger</p>
+      <h1>PDF Merger</h1>
+      <p>Combine several PDFs into a single document. Add your files, put them in the right order, and merge — all without uploading a thing.</p>
+    </div>
+
+    <div class="tool-wrap">
+      <div class="tool-panel">
+        <label class="dropzone" id="dropzone">
+          <span class="dz-icon">📄</span>
+          <strong>Drop PDF files here, or click to choose</strong>
+          <span>Two or more PDFs — merged in the order shown below</span>
+          <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple>
+        </label>
+
+        <div class="file-list" id="fileList"></div>
+
+        <div class="stats" id="stats" style="display:none">
+          <div class="stat"><div class="v" id="statFiles">–</div><div class="k">Files</div></div>
+          <div class="stat"><div class="v" id="statPages">–</div><div class="k">Total pages</div></div>
+          <div class="stat"><div class="v" id="statSize">–</div><div class="k">Combined size</div></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="mergeBtn" disabled>📄 Merge PDFs</button>
+          <button class="btn-ghost" id="clearBtn" style="display:none">Clear all</button>
+        </div>
+
+        <div class="msg" id="msg"></div>
+
+        <div class="privacy-note">
+          <span>🔒</span>
+          <p><strong>Your files are processed on your device — nothing is uploaded.</strong> Contracts, statements and personal documents stay exactly where they belong: with you.</p>
+        </div>
+      </div>
+
+      <p class="progress-note" style="margin-top:18px;text-align:center">Step-by-step: <a href="../how-to-merge-pdf-files/">How to Merge PDF Files for Free</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+    <nav class="footer-links">
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Use</a>
+    </nav>
+    <p class="fine">Free tools that run in your browser. Your files never leave your device.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileList = document.getElementById('fileList');
+  var stats = document.getElementById('stats');
+  var mergeBtn = document.getElementById('mergeBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var msg = document.getElementById('msg');
+
+  var items = []; // {file, row, pages|null, error}
+
+  function fmtSize(bytes){
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/(1024*1024)).toFixed(2) + ' MB';
+  }
+  function showMsg(t, k){ msg.textContent = t; msg.className = 'msg show ' + k; }
+  function clearMsg(){ msg.className = 'msg'; msg.textContent = ''; }
+  function libReady(){ return typeof window.PDFLib !== 'undefined' && window.PDFLib.PDFDocument; }
+  function libError(){
+    showMsg('The PDF library could not be loaded (it comes from a public CDN). Please check your internet connection and refresh the page, then try again.', 'err');
+  }
+
+  function refresh(){
+    var totalPages = 0, totalSize = 0, countable = true;
+    items.forEach(function(it, i){
+      var meta = it.row.querySelector('.fmeta');
+      if (it.error) meta.textContent = 'Could not be read — remove this file';
+      else if (it.pages === null) meta.textContent = 'Reading… · ' + fmtSize(it.file.size);
+      else meta.textContent = it.pages + ' page' + (it.pages === 1 ? '' : 's') + ' · ' + fmtSize(it.file.size);
+      it.row.querySelector('.up-btn').disabled = (i === 0);
+      it.row.querySelector('.down-btn').disabled = (i === items.length - 1);
+      if (it.pages === null) countable = false; else totalPages += it.pages;
+      totalSize += it.file.size;
+    });
+    mergeBtn.disabled = !(items.length >= 2 && items.every(function(it){ return !it.error && it.pages !== null; }));
+    clearBtn.style.display = items.length ? 'inline-flex' : 'none';
+    if (items.length){
+      stats.style.display = 'grid';
+      document.getElementById('statFiles').textContent = items.length;
+      document.getElementById('statPages').textContent = countable ? totalPages : '…';
+      document.getElementById('statSize').textContent = fmtSize(totalSize);
+    } else {
+      stats.style.display = 'none';
+    }
+  }
+
+  function readPages(item){
+    if (!libReady()){ item.error = true; libError(); refresh(); return; }
+    item.file.arrayBuffer().then(function(buf){
+      return window.PDFLib.PDFDocument.load(buf, { ignoreEncryption: true });
+    }).then(function(doc){
+      item.pages = doc.getPageCount();
+      refresh();
+    }).catch(function(){
+      item.error = true;
+      showMsg('"' + item.file.name + '" could not be read as a PDF. It may be corrupted or password-protected.', 'err');
+      refresh();
+    });
+  }
+
+  function addFiles(files){
+    clearMsg();
+    Array.prototype.forEach.call(files, function(file){
+      var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      if (!isPdf){
+        showMsg('Skipped "' + file.name + '" — only PDF files can be merged here.', 'err');
+        return;
+      }
+      var row = document.createElement('div');
+      row.className = 'file-item';
+      row.innerHTML = '<span class="fname"></span><span class="fmeta"></span><span class="spacer"></span>' +
+        '<button type="button" class="icon-btn up-btn" title="Move up">↑</button>' +
+        '<button type="button" class="icon-btn down-btn" title="Move down">↓</button>' +
+        '<button type="button" class="icon-btn rm-btn" title="Remove">✕</button>';
+      row.querySelector('.fname').textContent = file.name;
+      fileList.appendChild(row);
+      var item = { file: file, row: row, pages: null, error: false };
+      items.push(item);
+      row.querySelector('.rm-btn').addEventListener('click', function(){
+        items.splice(items.indexOf(item), 1); row.remove(); refresh();
+      });
+      row.querySelector('.up-btn').addEventListener('click', function(){
+        var i = items.indexOf(item);
+        if (i > 0){ items.splice(i, 1); items.splice(i - 1, 0, item); fileList.insertBefore(row, fileList.children[i - 1]); refresh(); }
+      });
+      row.querySelector('.down-btn').addEventListener('click', function(){
+        var i = items.indexOf(item);
+        if (i < items.length - 1){ items.splice(i, 1); items.splice(i + 1, 0, item); fileList.insertBefore(row, fileList.children[i + 1]); refresh(); }
+      });
+      readPages(item);
+    });
+    refresh();
+  }
+
+  fileInput.addEventListener('change', function(){ addFiles(fileInput.files); fileInput.value = ''; });
+  ['dragenter','dragover'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('drag'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('drag'); });
+  });
+  dropzone.addEventListener('drop', function(e){ addFiles(e.dataTransfer.files); });
+
+  clearBtn.addEventListener('click', function(){
+    items = []; fileList.innerHTML = ''; clearMsg(); refresh();
+  });
+
+  mergeBtn.addEventListener('click', function(){
+    clearMsg();
+    if (!libReady()){ libError(); return; }
+    mergeBtn.disabled = true;
+    mergeBtn.textContent = '⏳ Merging…';
+    var PDFDocument = window.PDFLib.PDFDocument;
+    PDFDocument.create().then(function(merged){
+      var chain = Promise.resolve();
+      items.forEach(function(item){
+        chain = chain.then(function(){
+          return item.file.arrayBuffer().then(function(buf){
+            return PDFDocument.load(buf, { ignoreEncryption: true });
+          }).then(function(src){
+            return merged.copyPages(src, src.getPageIndices());
+          }).then(function(pages){
+            pages.forEach(function(p){ merged.addPage(p); });
+          });
+        });
+      });
+      return chain.then(function(){ return merged.save(); });
+    }).then(function(bytes){
+      var blob = new Blob([bytes], { type: 'application/pdf' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'molbhao-merged.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      showMsg('Done! Your merged PDF (' + document.getElementById('statPages').textContent + ' pages) is downloading.', 'ok');
+    }).catch(function(){
+      showMsg('Merging failed. One of the PDFs may be corrupted or protected. Try removing files one by one to find the problem file.', 'err');
+    }).then(function(){
+      mergeBtn.textContent = '📄 Merge PDFs';
+      refresh();
+    });
+  });
+
+  refresh();
+})();
+</script>
+<script src="../lang.js"></script>
+</body>
+</html>

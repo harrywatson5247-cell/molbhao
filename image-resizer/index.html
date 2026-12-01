@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Resizer — Resize Images to Exact Pixels Free | MolBhao</title>
+<meta name="description" content="Resize JPG, PNG and WebP images to exact pixel dimensions or a percentage, free in your browser. Aspect-ratio lock included. Files never leave your device.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="logo-mark">⚖️</span>MolBhao</a>
+    <nav class="main-nav">
+      <a href="../#tools">Tools</a>
+      <a href="../#guides" class="hide-sm">Guides</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../">Home</a> › Image &amp; Design › Image Resizer</p>
+      <h1>Image Resizer</h1>
+      <p>Set the exact width and height you need — for a website, a profile photo, a document — and download the resized image in the same format.</p>
+    </div>
+
+    <div class="tool-wrap">
+      <div class="tool-panel">
+        <label class="dropzone" id="dropzone">
+          <span class="dz-icon">📐</span>
+          <strong>Drop an image here, or click to choose</strong>
+          <span>JPG, PNG or WebP — processed on your device</span>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
+        </label>
+
+        <div class="controls" id="controls" style="display:none">
+          <div class="control-row">
+            <img class="thumb-preview" id="preview" alt="Preview of your image">
+            <p class="hint" id="origDims"></p>
+          </div>
+          <div class="control-row">
+            <label>New size (px)</label>
+            <input type="number" id="widthIn" min="1" placeholder="Width">
+            <span>×</span>
+            <input type="number" id="heightIn" min="1" placeholder="Height">
+            <label class="check"><input type="checkbox" id="lockAspect" checked> Lock aspect ratio</label>
+          </div>
+          <div class="control-row">
+            <label>Quick scale</label>
+            <div class="preset-btns">
+              <button type="button" class="chip" data-pct="25">25%</button>
+              <button type="button" class="chip" data-pct="50">50%</button>
+              <button type="button" class="chip" data-pct="75">75%</button>
+              <button type="button" class="chip active" data-pct="100">100%</button>
+              <button type="button" class="chip" data-pct="150">150%</button>
+              <button type="button" class="chip" data-pct="200">200%</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats" id="stats" style="display:none">
+          <div class="stat"><div class="v" id="statOrig">–</div><div class="k">Original</div></div>
+          <div class="stat"><div class="v" id="statNew">–</div><div class="k">Resized</div></div>
+          <div class="stat"><div class="v" id="statSize">–</div><div class="k">New file size</div></div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="downloadBtn" disabled>⬇ Download resized image</button>
+          <button class="btn-ghost" id="resetBtn" style="display:none">Start over</button>
+        </div>
+
+        <div class="msg" id="msg"></div>
+
+        <div class="privacy-note">
+          <span>🔒</span>
+          <p><strong>Private by design:</strong> your image is processed on your device — nothing is uploaded to any server. <a href="../privacy/">Learn more</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+    <nav class="footer-links">
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Use</a>
+    </nav>
+    <p class="fine">Free tools that run in your browser. Your files never leave your device.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var controls = document.getElementById('controls');
+  var stats = document.getElementById('stats');
+  var preview = document.getElementById('preview');
+  var widthIn = document.getElementById('widthIn');
+  var heightIn = document.getElementById('heightIn');
+  var lockAspect = document.getElementById('lockAspect');
+  var downloadBtn = document.getElementById('downloadBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var msg = document.getElementById('msg');
+  var chips = document.querySelectorAll('.chip');
+
+  var img = null, origFile = null, outBlob = null, outExt = 'jpg';
+  var ratio = 1;
+
+  function fmtSize(bytes){
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/(1024*1024)).toFixed(2) + ' MB';
+  }
+  function showMsg(t, k){ msg.textContent = t; msg.className = 'msg show ' + k; }
+  function clearMsg(){ msg.className = 'msg'; msg.textContent = ''; }
+
+  function render(){
+    if (!img) return;
+    var w = Math.max(1, Math.round(parseFloat(widthIn.value) || 0));
+    var h = Math.max(1, Math.round(parseFloat(heightIn.value) || 0));
+    if (!w || !h){ downloadBtn.disabled = true; return; }
+    var canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    var type = origFile.type || 'image/jpeg';
+    if (type === 'image/jpeg'){ ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0,0,w,h); }
+    ctx.drawImage(img, 0, 0, w, h);
+    canvas.toBlob(function(blob){
+      if (!blob){ showMsg('Resizing failed. Please try another image.', 'err'); return; }
+      outBlob = blob;
+      outExt = type === 'image/png' ? 'png' : (type === 'image/webp' ? 'webp' : 'jpg');
+      document.getElementById('statOrig').textContent = img.naturalWidth + ' × ' + img.naturalHeight;
+      document.getElementById('statNew').textContent = w + ' × ' + h;
+      document.getElementById('statSize').textContent = fmtSize(blob.size);
+      stats.style.display = 'grid';
+      downloadBtn.disabled = false;
+    }, type, 0.92);
+  }
+
+  function loadFile(file){
+    clearMsg();
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)){
+      showMsg('That file is not a JPG, PNG or WebP image. Please choose a different file.', 'err');
+      return;
+    }
+    origFile = file;
+    var url = URL.createObjectURL(file);
+    var image = new Image();
+    image.onload = function(){
+      img = image;
+      ratio = img.naturalWidth / img.naturalHeight;
+      preview.src = url;
+      document.getElementById('origDims').textContent =
+        'Original: ' + img.naturalWidth + ' × ' + img.naturalHeight + ' px · ' + fmtSize(file.size);
+      widthIn.value = img.naturalWidth;
+      heightIn.value = img.naturalHeight;
+      controls.style.display = 'grid';
+      resetBtn.style.display = 'inline-flex';
+      render();
+    };
+    image.onerror = function(){ showMsg('That image could not be read. It may be corrupted.', 'err'); };
+    image.src = url;
+  }
+
+  fileInput.addEventListener('change', function(){ loadFile(fileInput.files[0]); });
+  ['dragenter','dragover'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('drag'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('drag'); });
+  });
+  dropzone.addEventListener('drop', function(e){ loadFile(e.dataTransfer.files && e.dataTransfer.files[0]); });
+
+  widthIn.addEventListener('input', function(){
+    if (lockAspect.checked && img && widthIn.value){
+      heightIn.value = Math.max(1, Math.round(parseFloat(widthIn.value) / ratio));
+    }
+    render();
+  });
+  heightIn.addEventListener('input', function(){
+    if (lockAspect.checked && img && heightIn.value){
+      widthIn.value = Math.max(1, Math.round(parseFloat(heightIn.value) * ratio));
+    }
+    render();
+  });
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      if (!img) return;
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var pct = parseFloat(chip.getAttribute('data-pct')) / 100;
+      widthIn.value = Math.max(1, Math.round(img.naturalWidth * pct));
+      heightIn.value = Math.max(1, Math.round(img.naturalHeight * pct));
+      render();
+    });
+  });
+
+  downloadBtn.addEventListener('click', function(){
+    if (!outBlob) return;
+    var base = (origFile.name || 'image').replace(/\.[^.]+$/, '');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(outBlob);
+    a.download = base + '-' + widthIn.value + 'x' + heightIn.value + '.' + outExt;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  });
+  resetBtn.addEventListener('click', function(){ location.reload(); });
+})();
+</script>
+<script src="../lang.js"></script>
+</body>
+</html>

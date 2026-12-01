@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sell on MolBhao — Seller Account, Commission & Registration</title>
+<meta name="description" content="Create a free seller account on MolBhao Store. Clear commission table, no monthly fee to start, payouts to your JazzCash, Easypaisa or bank account.">
+<link rel="stylesheet" href="../../style.css">
+<style>
+table.fee{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);font-size:.94rem}
+table.fee th,table.fee td{border:1px solid var(--line);padding:11px 13px;text-align:left}
+table.fee th{background:#F4F4FA}
+form.reg{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:26px;display:grid;gap:14px;max-width:760px;margin:0 auto}
+form.reg label{font-weight:600;font-size:.93rem;display:grid;gap:6px}
+form.reg input,form.reg select{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:.95rem}
+#summary{white-space:pre-wrap;background:#FBFBFE;border:1px dashed #C6C6E8;border-radius:14px;padding:16px;font-size:.92rem;display:none}
+.calc{background:var(--grad-soft);border-radius:16px;padding:20px;max-width:760px;margin:22px auto 0}
+.calc input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:160px;font-family:inherit}
+</style></head><body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../../"><span class="logo-mark">⚖️</span>MolBhao</a>
+<nav class="main-nav"><a href="../">Store</a><a href="./">Sell</a><a href="../admin/">Admin</a></nav>
+</div></header>
+<main>
+<section class="page-head"><div class="wrap">
+<p class="crumb"><a href="../">Store</a> / Sell on MolBhao</p>
+<h1>Apni Dukaan Kholain — <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Seller Account Bilkul Free</span></h1>
+<p>Account banao, products lagao, duniya bhar ke customers tak pahuncho. Koi monthly fee nahi shuru mein — hum sirf tab kamate hain jab tumhari sale hoti hai.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Hamari commission — saaf table, koi chhupi fee nahi</h2>
+<p class="sub">Bari sites (Amazon waghera) aam tor par 8–15% leti hain. Sellers ko attract karne ke liye hum ne apni commission un se kam rakhi hai. Commission sirf sold price par hai; payment processing alag nahi lenge shuru mein.</p></div>
+<table class="fee">
+<tr><th>Category</th><th>Hamari commission</th><th>Rs 10,000 ki sale par tumhein milenge</th></tr>
+<tr><td>📱 Electronics & Gadgets</td><td><strong>5%</strong></td><td>Rs 9,500</td></tr>
+<tr><td>👶 Baby & Kids / 🎒 School</td><td><strong>6%</strong></td><td>Rs 9,400</td></tr>
+<tr><td>🏠 Home & Kitchen / 🧓 Seniors & Care</td><td><strong>7%</strong></td><td>Rs 9,300</td></tr>
+<tr><td>💄 Beauty / 💪 Health & Fitness / 🐾 Pets / 🚗 Auto</td><td><strong>7%</strong></td><td>Rs 9,300</td></tr>
+<tr><td>👩👨 Fashion (Women / Men) / 🎮 Gaming</td><td><strong>8%</strong></td><td>Rs 9,200</td></tr>
+<tr><td colspan="3" style="color:var(--muted)">Monthly seller fee: <strong style="color:var(--ink)">Rs 0</strong> (launch offer) • Listing fee: <strong style="color:var(--ink)">Rs 0</strong> • Payout: har 14 din, JazzCash / Easypaisa / bank • Delivery seller ki zimmedari, ya hamari Order-For-Me team se madad li ja sakti hai.</td></tr>
+</table>
+
+<div class="calc"><strong>🧮 Khud hisaab lagao:</strong><br><br>
+Sale price (Rs): <input id="amt" type="number" value="10000" min="0">
+Category commission %: <input id="pct" type="number" value="5" min="0" max="30">
+<button class="btn btn-sm" type="button" onclick="calc()">Calculate</button>
+<p id="calcOut" style="margin-top:12px;font-weight:600"></p></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Seller registration</h2><p class="sub">Form bharo — application summary ban jayegi. Account verification (CNIC + mobile) ke baad dukaan live hogi.</p></div>
+<form class="reg" onsubmit="makeSummary(event)">
+<label>Dukaan / Business ka naam *<input id="shop" required></label>
+<label>Tumhara naam *<input id="owner" required></label>
+<label>Mobile / WhatsApp *<input id="phone" type="tel" required></label>
+<label>Email<input id="email" type="email"></label>
+<label>Sheher *<input id="city" required></label>
+<label>Kya becho ge? (main category) *<select id="cat"><option>Electronics & Gadgets</option><option>Baby & Kids</option><option>School & Study</option><option>Women's Fashion</option><option>Men's Fashion</option><option>Home & Kitchen</option><option>Beauty & Care</option><option>Health & Fitness</option><option>Seniors & Care</option><option>Gaming</option><option>Pets</option><option>Auto & Outdoors</option></select></label>
+<label>Payout method *<select id="pay"><option>JazzCash</option><option>Easypaisa</option><option>Bank transfer</option></select></label>
+<button class="btn" type="submit">Seller account ke liye apply karo →</button>
+<div id="summary"></div>
+</form>
+<p style="max-width:760px;margin:18px auto 0;color:var(--muted);font-size:.9rem">Note: Ye application form hai. Asal seller accounts (login, product upload, order management) live server par activate honge — interface aur commission structure yahi rahega jo yahan dikh raha hai.</p>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap"><div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+<nav class="footer-links"><a href="../../about/">About</a><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Use</a></nav>
+<p class="fine">© 2026 MolBhao.</p></div></footer>
+<script>
+function calc(){const a=+document.getElementById('amt').value||0,p=+document.getElementById('pct').value||0;const fee=Math.round(a*p/100);document.getElementById('calcOut').textContent=`Commission (${p}%): Rs ${fee.toLocaleString()} — Tumhein milenge: Rs ${(a-fee).toLocaleString()}`;}
+function makeSummary(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const s=`SELLER APPLICATION — MolBhao Store\nShop: ${v('shop')}\nOwner: ${v('owner')}\nMobile: ${v('phone')}\nEmail: ${v('email')||'-'}\nCity: ${v('city')}\nCategory: ${v('cat')}\nPayout: ${v('pay')}\nCommission: category rate as per table on the Sell page.`;const el=document.getElementById('summary');el.style.display='block';el.textContent=s+"\n\n▲ Ye summary copy karke humein bhej dein — verification ke baad dukaan live kar di jayegi.";}
+</script><script src="../../lang.js"></script>
+</body></html>

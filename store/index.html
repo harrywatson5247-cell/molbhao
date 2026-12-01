@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Store — Compare Prices on Amazon, Walmart, eBay & More | MolBhao</title>
+<meta name="description" content="Compare the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz in one place. Kids to seniors, every category — see where it is cheapest and buy in one click.">
+<link rel="stylesheet" href="../style.css">
+<style>
+.searchbar{display:flex;gap:10px;max-width:680px;margin:22px auto 0;flex-wrap:wrap;justify-content:center}
+.searchbar input{flex:1;min-width:240px;padding:14px 18px;border-radius:999px;border:1px solid var(--line);font-size:1rem;font-family:inherit}
+.compare-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.compare-links a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem;color:var(--ink)}
+.compare-links a:hover{border-color:var(--violet);color:var(--violet);text-decoration:none}
+.age-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:800px){.age-grid{grid-template-columns:repeat(2,1fr)}}
+.age-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center;box-shadow:var(--shadow);color:var(--ink)}
+.age-card .icon{font-size:1.8rem}.age-card strong{display:block;margin:6px 0 2px}.age-card span{color:var(--muted);font-size:.85rem}
+.disclosure{max-width:780px;margin:18px auto 0;background:#FFF7E6;border:1px solid #F2D492;border-radius:14px;padding:14px 18px;font-size:.9rem;color:#6B5310;text-align:center}
+.cmp{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:6px}
+.cmp td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}
+.cmp td.site{font-weight:700;white-space:nowrap}
+.cmp td.note{color:var(--muted);font-size:.82rem}
+.cmp td.go{text-align:right;white-space:nowrap}
+.verdict{background:var(--grad-soft);border-radius:12px;padding:10px 12px;font-size:.88rem}
+.verdict strong{color:var(--indigo)}
+.site-links{display:flex;gap:6px;flex-wrap:wrap}
+.site-links a{font-size:.82rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--ink-2);background:#fff}
+.site-links a:hover{color:var(--violet);border-color:var(--violet);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../"><span class="logo-mark">⚖️</span>MolBhao</a>
+<nav class="main-nav"><a href="../#tools">Tools</a><a href="./">Store</a><a href="../about/">About</a></nav>
+</div></header>
+<main>
+<div id="festBanner" style="display:none;text-align:center;padding:14px 16px;color:#fff;font-weight:700"></div>
+<section class="hero"><div class="wrap">
+<h1>Compare Prices, <span class="grad-text">Then Buy the Cheapest</span></h1>
+<p style="font-weight:700;color:var(--violet);position:relative;margin-bottom:8px">⚖️ MolBhao — Pehle MolBhao, Phir Kharido!</p>
+<p class="lede">Ek hi product — 6 sites par price compare karo: Amazon, Walmart, eBay, Target, AliExpress aur Daraz. Jahan sab se sasta aur best mile, wahan se ek click mein buy karo. Bacho se buzurgon tak, har cheez.</p>
+<div class="searchbar">
+<input id="q" type="text" placeholder="Koi bhi product likho — earbuds, air fryer, school bag…" aria-label="Compare a product">
+<button class="btn" type="button" onclick="buildCompare()">Compare Prices ↓</button>
+</div>
+<div class="compare-links" id="compareOut"><span style="color:var(--muted);font-size:.9rem">Product likh kar Compare dabao — teeno/chaaron sites ke price links yahin ban jayenge.</span></div>
+<div style="text-align:center;margin-top:18px;position:relative"><a class="btn" href="order-for-me/">🙋 Card nahi hai? Hum aapke liye order kar dein — Order For Me →</a></div>
+<div class="disclosure"><strong>Sach wali baat:</strong> Prices har site par roz — kabhi ghanton mein — badalti hain, is liye hum fixed jhooti price nahi likhte. Har row mein <strong>live price</strong> ka link hai: click karte hi us site ki asal current price nazar ayegi. Isi tarah comparison hamesha sahi rahega aur tumhara time waste nahi hoga.<br><strong>Affiliate disclosure:</strong> Kuch links affiliate ho sakte hain — un se buy karne par humein chhota commission mil sakta hai, tumhein koi extra cost nahi.</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+<span style="padding:8px 14px;border-radius:999px;background:#EAFBF3;color:#0B6B45;border:1px solid #BDEED6;font-weight:600;font-size:.9rem">✅ Pakistan Eligible — product Pakistan aa sakta hai</span>
+<span style="padding:8px 14px;border-radius:999px;background:#FFF7E6;color:#8A6100;border:1px solid #F2D492;font-weight:600;font-size:.9rem">⚠️ Partial — kuch products / kuch sellers hi Pakistan bhejte hain</span>
+<span style="padding:8px 14px;border-radius:999px;background:#FDECEC;color:#8F1D1D;border:1px solid #F5C6C6;font-weight:600;font-size:.9rem">❌ Pakistan Not Eligible — ye site Pakistan delivery nahi karti (sirf bahir ke visitors ke liye)</span>
+</div></div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Featured comparisons</h2><p class="sub">Sab se zyada search hone walay products — har ek ke neeche saari sites, un ki khaasiyat, aur hamari imaandar verdict: kis ke liye konsi site best hai.</p></div>
+<div class="grid" id="featured"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Shop by age</h2><p class="sub">Har umar ke liye alag section.</p></div>
+<div class="age-grid">
+<a class="age-card" href="https://www.amazon.com/s?k=baby+essentials" target="_blank" rel="nofollow sponsored noopener"><span class="icon">👶</span><strong>Baby 0–2</strong><span>Diapers, feeding, strollers</span></a>
+<a class="age-card" href="https://www.amazon.com/s?k=kids+toys" target="_blank" rel="nofollow sponsored noopener"><span class="icon">🧸</span><strong>Kids 3–12</strong><span>Toys, school, kids shoes</span></a>
+<a class="age-card" href="https://www.amazon.com/s?k=teen+essentials" target="_blank" rel="nofollow sponsored noopener"><span class="icon">🎧</span><strong>Teens 13–19</strong><span>Gadgets, study, fashion</span></a>
+<a class="age-card" href="https://www.amazon.com/s?k=senior+care+products" target="_blank" rel="nofollow sponsored noopener"><span class="icon">👴</span><strong>Seniors 60+</strong><span>Comfort, health, safety</span></a>
+</div></div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>🎉 Saal bhar ke festivals — theme khud badlega</h2><p class="sub">Jo festival chal raha hoga, store ka banner aur theme usi rang mein khud ho jayega — bilkul Amazon ki bari sales ki tarah.</p></div>
+<div class="grid" id="fests"></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+<a class="btn" href="sell/">🏪 Seller bano — apni dukaan kholo (Free)</a>
+<a class="btn-ghost" href="admin/">🔐 Admin Login</a>
+</div></div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>All categories — har site par (36 categories)</h2><p class="sub">Har category ke neeche saari sites ke links hain — sirf Amazon nahi. Jahan sasta mile, wahan se lo.</p></div>
+<div class="grid" id="cats"></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+<nav class="footer-links"><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a></nav>
+<p class="fine">MolBhao is a comparison store, not a seller. Orders, payment, shipping and returns are handled by the site you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz). Prices shown on those sites at checkout are final.</p>
+<p class="fine">© 2026 MolBhao.</p>
+</div></footer>
+<script>
+const SITES=[
+["Amazon",q=>`https://www.amazon.com/s?k=${encodeURIComponent(q)}`,"Fast delivery (US), easy returns","⚠️ Partial — Pakistan: kuch products hi ship hote hain","partial"],
+["Walmart",q=>`https://www.walmart.com/search?q=${encodeURIComponent(q)}`,"Often cheapest in US + store pickup","❌ Pakistan Not Eligible — sirf US delivery","no"],
+["eBay",q=>`https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(q)}`,"New + used deals, auctions","⚠️ Partial — Pakistan: seller par depend karta hai","partial"],
+["Target",q=>`https://www.target.com/s?searchTerm=${encodeURIComponent(q)}`,"US pickup, good for home/kids","❌ Pakistan Not Eligible — sirf US delivery","no"],
+["AliExpress",q=>`https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`,"Usually lowest price, slow shipping","✅ Pakistan Eligible — direct delivery","yes"],
+["Daraz",q=>`https://www.daraz.pk/catalog/?q=${encodeURIComponent(q)}`,"Pakistan delivery, COD available","✅ Pakistan Eligible — direct delivery + COD","yes"]
+];
+const BADGE={yes:'background:#EAFBF3;color:#0B6B45;border:1px solid #BDEED6',partial:'background:#FFF7E6;color:#8A6100;border:1px solid #F2D492',no:'background:#FDECEC;color:#8F1D1D;border:1px solid #F5C6C6'};
+function buildCompare(){
+  const q=document.getElementById('q').value.trim();
+  const out=document.getElementById('compareOut');
+  if(!q){out.innerHTML='<span style="color:#B42318;font-size:.9rem">Pehle product ka naam likho.</span>';return;}
+  out.innerHTML=SITES.map(s=>`<a href="${s[1](q)}" target="_blank" rel="nofollow sponsored noopener">${s[0]} price → <span style="font-size:.78rem;padding:2px 8px;border-radius:999px;${BADGE[s[4]]}">${s[3]}</span></a>`).join('');
+}
+const FEATURED=[
+["🎧","Wireless Earbuds","Roz ka gadget — school, office, gym sab ke liye.","wireless earbuds bluetooth","AliExpress aam tor par sab se sasta, Amazon/Walmart tez delivery aur asaan return ke liye best."],
+["🍟","Air Fryer (5 Qt)","Home & Kitchen ki sab se zyada bikne wali cheez.","air fryer 5 qt","Walmart/Target par aksar sale lagti hai — pehle wahan dekho, phir Amazon compare karo."],
+["⌚","Smart Watch","Teens se seniors tak — health tracking ke sath.","smart watch fitness tracker","eBay par pichla model bohat sasta mil sakta hai; naya model Amazon par safe hai."],
+["🎒","Kids School Backpack","Har school season ki top search.","kids school backpack","Target/Walmart pickup ke liye best; Daraz Pakistan mein COD ke liye best."],
+["🌡️","Electric Heating Pad","Seniors ke liye comfort aur dard mein rahat.","electric heating pad for back pain","Amazon par reviews sab se zyada milte hain — seniors ke liye reviews dekh kar lena behtar hai."],
+["🧘","Yoga Mat + Fitness Kit","Ghar par exercise shuru karne ke liye.","yoga mat set home fitness","AliExpress kit sasti, Walmart mat quality ke liye reliable."]
+];
+document.getElementById('featured').innerHTML=FEATURED.map(f=>`<div class="card"><div class="icon">${f[0]}</div><span class="tag">Compare 6 sites</span><h3>${f[1]}</h3><p>${f[2]}</p><table class="cmp">${SITES.map(s=>`<tr><td class="site">${s[0]}<br><span style="font-size:.72rem;padding:2px 7px;border-radius:999px;${BADGE[s[4]]}">${s[3]}</span></td><td class="note">${s[2]}</td><td class="go"><a href="${s[1](f[3])}" target="_blank" rel="nofollow sponsored noopener">Live price →</a></td></tr>`).join('')}</table><div class="verdict"><strong>Hamari verdict:</strong> ${f[4]}</div></div>`).join('');
+const CATS=[
+["👶","Baby & Kids","Toys, learning, school bags, kids shoes, baby care.","kids toys educational"],
+["🧸","Toys & Games","Action figures, puzzles, board games, remote cars.","toys games for kids"],
+["🎒","School & Study","Bags, stationery, lunch boxes, study lamps.","school supplies for kids"],
+["👩","Women's Fashion","Dresses, shoes, bags, watches, clothing.","women fashion clothing"],
+["👨","Men's Fashion","Shirts, shoes, wallets, watches, grooming.","men fashion clothing"],
+["👟","Shoes & Footwear","Sneakers, sandals, formal shoes, sports shoes.","shoes sneakers"],
+["💍","Watches & Jewellery","Wrist watches, necklaces, rings, sunglasses.","watches jewellery"],
+["👜","Bags & Luggage","Handbags, backpacks, suitcases, travel bags.","luggage travel bags"],
+["🏠","Home & Kitchen","Air fryers, organizers, bedding, kitchen helpers.","home kitchen essentials"],
+["🛋️","Furniture","Chairs, tables, sofas, storage, home decor.","furniture home decor"],
+["🔌","Appliances","Washing, cooling, irons, vacuum cleaners.","home appliances"],
+["🛠️","Tools & DIY","Drills, tool kits, paint, home improvement.","tools home improvement"],
+["🌿","Garden & Outdoor Living","Plants tools, BBQ, patio, outdoor lights.","garden outdoor tools"],
+["📱","Electronics","Earbuds, chargers, gadgets, accessories.","electronics gadgets"],
+["💻","Computers & Laptops","Laptops, keyboards, mice, monitors, storage.","laptops computer accessories"],
+["📲","Mobile Phones & Accessories","Phones, cases, chargers, power banks.","mobile phones accessories"],
+["📺","TV & Home Entertainment","TVs, soundbars, streaming sticks, projectors.","tv home entertainment"],
+["📷","Camera & Photo","Cameras, tripods, lights, vlogging gear.","camera photography equipment"],
+["🎧","Headphones & Audio","Headphones, speakers, sound systems.","headphones speakers audio"],
+["🏡","Smart Home","Smart lights, plugs, doorbells, security cameras.","smart home devices"],
+["💄","Beauty & Care","Skincare, makeup, hair care, perfumes.","skincare beauty essentials"],
+["💪","Health & Fitness","Dumbbells, yoga mats, BP monitors, supplements.","home fitness equipment"],
+["⚽","Sports & Outdoors","Cricket, football, camping, cycling, fishing.","sports outdoor equipment"],
+["🧓","Seniors & Care","Pill organizers, walking aids, heating pads.","senior care products"],
+["🎮","Gaming & Video Games","Consoles, controllers, headsets, game cards.","gaming accessories video games"],
+["🐾","Pets","Food, bowls, toys, grooming for cats & dogs.","pet supplies"],
+["🚗","Auto & Motorbike","Car organizers, covers, helmets, accessories.","car accessories automotive"],
+["🛒","Grocery & Food","Snacks, dry fruits, coffee, kitchen staples.","grocery food items"],
+["📚","Books & eBooks","Novels, exam books, kids books, Kindle.","books novels"],
+["🎵","Musical Instruments","Guitars, keyboards, microphones, accessories.","musical instruments"],
+["🎨","Arts, Crafts & Sewing","Paints, drawing kits, sewing, DIY crafts.","arts crafts supplies"],
+["💼","Office Products","Printers, desks, chairs, files, stationery.","office supplies products"],
+["🧹","Cleaning & Household","Detergents, organizers, mops, storage boxes.","cleaning household supplies"],
+["🎉","Party & Festivals","Decorations, lights, gifts, festival specials.","party decorations festival"],
+["🎁","Gifts & Handmade","Gift sets, handmade items, greeting cards.","gifts handmade items"],
+["🏢","Industrial & Business","Business equipment, safety, packaging.","industrial business equipment"]
+];
+document.getElementById('cats').innerHTML=CATS.map(c=>`<div class="card"><div class="icon">${c[0]}</div><span class="tag">Store</span><h3>${c[1]}</h3><p>${c[2]}</p><div class="site-links">${SITES.map(s=>`<a href="${s[1](c[3])}" target="_blank" rel="nofollow sponsored noopener">${s[0]}</a>`).join('')}</div></div>`).join('');
+const FESTS=[
+["🎆","New Year Sale","1 Jan","linear-gradient(120deg,#0F2027,#2C5364)"],
+["❤️","Valentine's Day","14 Feb","linear-gradient(120deg,#C9184A,#FF4D6D)"],
+["🌙","Ramadan & Eid","Ramadan–Eid (dates har saal badalti hain)","linear-gradient(120deg,#14532D,#B45309)"],
+["👩‍👧","Mother's Day","May ka dusra Sunday","linear-gradient(120deg,#9D4EDD,#FF70A6)"],
+["🎒","Back to School","Aug–Sep","linear-gradient(120deg,#1D4ED8,#06B6D4)"],
+["🎃","Halloween","31 Oct","linear-gradient(120deg,#111827,#EA580C)"],
+["🪔","Diwali Sale","Oct–Nov","linear-gradient(120deg,#7C2D12,#F59E0B)"],
+["🛍️","Black Friday","Nov ka aakhri Friday — saal ki sab se bari sale","linear-gradient(120deg,#000000,#434343)"],
+["🎄","Christmas & 12.12 Sale","12–25 Dec","linear-gradient(120deg,#166534,#DC2626)"]
+];
+document.getElementById('fests').innerHTML=FESTS.map(f=>`<div class="card"><div class="icon">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p><div style="height:10px;border-radius:99px;background:${f[3]}"></div></div>`).join('');
+(function(){const now=new Date(),m=now.getMonth()+1,d=now.getDate();let cur=null;
+if(m==12&&d>=12)cur=FESTS[8];else if(m==11&&d>=20)cur=FESTS[7];else if(m==10&&d>=25)cur=FESTS[5];else if(m==8||m==9)cur=FESTS[4];else if(m==2&&d>=7&&d<=14)cur=FESTS[1];else if(m==1&&d<=7)cur=FESTS[0];
+if(cur){const b=document.getElementById('festBanner');b.style.display='block';b.style.background=cur[3];b.textContent=`${cur[0]} ${cur[1]} LIVE — ${cur[2]} • Har site ka price compare karke sab se sasta lo!`;}})();
+</script>
+<script src="../lang.js"></script>
+</body></html>

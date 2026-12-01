@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JPG to PDF — Convert Images to PDF Free, No Upload | MolBhao</title>
+<meta name="description" content="Convert JPG, PNG and WebP images into one PDF, free in your browser. Fit pages to the image or to A4. No uploads — your files never leave your device.">
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="logo-mark">⚖️</span>MolBhao</a>
+    <nav class="main-nav">
+      <a href="../#tools">Tools</a>
+      <a href="../#guides" class="hide-sm">Guides</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../">Home</a> › PDF &amp; File Tools › JPG to PDF</p>
+      <h1>JPG to PDF Converter</h1>
+      <p>Turn photos and scans into one clean PDF. Add images in the order you want them, choose a page style, and download.</p>
+    </div>
+
+    <div class="tool-wrap">
+      <div class="tool-panel">
+        <label class="dropzone" id="dropzone">
+          <span class="dz-icon">🖼️</span>
+          <strong>Drop images here, or click to choose</strong>
+          <span>JPG, PNG or WebP — each image becomes one page</span>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple>
+        </label>
+
+        <div class="file-list" id="fileList"></div>
+
+        <div class="controls">
+          <div class="control-row">
+            <label for="pageSize">Page size</label>
+            <select id="pageSize">
+              <option value="fit">Fit page to each image (no margins)</option>
+              <option value="a4">A4 page (image fitted inside, with margins)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn" id="makeBtn" disabled>📄 Create PDF</button>
+          <button class="btn-ghost" id="clearBtn" style="display:none">Clear all</button>
+        </div>
+
+        <div class="msg" id="msg"></div>
+
+        <div class="privacy-note">
+          <span>🔒</span>
+          <p><strong>Your files are processed on your device — nothing is uploaded.</strong> The PDF is built entirely in your browser.</p>
+        </div>
+      </div>
+
+      <p class="progress-note" style="margin-top:18px;text-align:center">Full walkthrough: <a href="../how-to-convert-jpg-to-pdf/">How to Convert JPG to PDF on Any Device</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+    <nav class="footer-links">
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Use</a>
+    </nav>
+    <p class="fine">Free tools that run in your browser. Your files never leave your device.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var dropzone = document.getElementById('dropzone');
+  var fileInput = document.getElementById('fileInput');
+  var fileList = document.getElementById('fileList');
+  var makeBtn = document.getElementById('makeBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var pageSizeSel = document.getElementById('pageSize');
+  var msg = document.getElementById('msg');
+
+  var items = []; // {file, row}
+
+  function fmtSize(bytes){
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/(1024*1024)).toFixed(2) + ' MB';
+  }
+  function showMsg(t, k){ msg.textContent = t; msg.className = 'msg show ' + k; }
+  function clearMsg(){ msg.className = 'msg'; msg.textContent = ''; }
+
+  function refresh(){
+    makeBtn.disabled = !items.length;
+    clearBtn.style.display = items.length ? 'inline-flex' : 'none';
+    items.forEach(function(it, i){
+      it.row.querySelector('.fmeta').textContent = 'Page ' + (i + 1) + ' · ' + fmtSize(it.file.size);
+      it.row.querySelector('.up-btn').disabled = (i === 0);
+      it.row.querySelector('.down-btn').disabled = (i === items.length - 1);
+    });
+  }
+
+  function addFiles(files){
+    clearMsg();
+    Array.prototype.forEach.call(files, function(file){
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)){
+        showMsg('Skipped "' + file.name + '" — only JPG, PNG and WebP images are supported.', 'err');
+        return;
+      }
+      var row = document.createElement('div');
+      row.className = 'file-item';
+      row.innerHTML = '<span class="fname"></span><span class="fmeta"></span><span class="spacer"></span>' +
+        '<button type="button" class="icon-btn up-btn" title="Move up">↑</button>' +
+        '<button type="button" class="icon-btn down-btn" title="Move down">↓</button>' +
+        '<button type="button" class="icon-btn rm-btn" title="Remove">✕</button>';
+      row.querySelector('.fname').textContent = file.name;
+      fileList.appendChild(row);
+      var item = { file: file, row: row };
+      items.push(item);
+      row.querySelector('.rm-btn').addEventListener('click', function(){
+        items.splice(items.indexOf(item), 1); row.remove(); refresh();
+      });
+      row.querySelector('.up-btn').addEventListener('click', function(){
+        var i = items.indexOf(item);
+        if (i > 0){ items.splice(i, 1); items.splice(i - 1, 0, item); fileList.insertBefore(row, fileList.children[i - 1]); refresh(); }
+      });
+      row.querySelector('.down-btn').addEventListener('click', function(){
+        var i = items.indexOf(item);
+        if (i < items.length - 1){ items.splice(i, 1); items.splice(i + 1, 0, item); fileList.insertBefore(row, fileList.children[i + 1]); refresh(); }
+      });
+    });
+    refresh();
+  }
+
+  fileInput.addEventListener('change', function(){ addFiles(fileInput.files); fileInput.value = ''; });
+  ['dragenter','dragover'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('drag'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('drag'); });
+  });
+  dropzone.addEventListener('drop', function(e){ addFiles(e.dataTransfer.files); });
+
+  clearBtn.addEventListener('click', function(){
+    items = []; fileList.innerHTML = ''; clearMsg(); refresh();
+  });
+
+  function loadAsJpeg(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var image = new Image();
+      image.onload = function(){
+        var canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(image, 0, 0);
+        URL.revokeObjectURL(url);
+        resolve({ dataUrl: canvas.toDataURL('image/jpeg', 0.92), w: canvas.width, h: canvas.height });
+      };
+      image.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('read')); };
+      image.src = url;
+    });
+  }
+
+  makeBtn.addEventListener('click', function(){
+    clearMsg();
+    if (!window.jspdf || !window.jspdf.jsPDF){
+      showMsg('The PDF library could not be loaded (it comes from a public CDN). Please check your internet connection and refresh the page, then try again.', 'err');
+      return;
+    }
+    if (!items.length) return;
+    makeBtn.disabled = true;
+    makeBtn.textContent = '⏳ Building your PDF…';
+
+    var jsPDF = window.jspdf.jsPDF;
+    var mode = pageSizeSel.value;
+    var doc = null;
+
+    var chain = Promise.resolve();
+    items.forEach(function(item){
+      chain = chain.then(function(){
+        return loadAsJpeg(item.file).then(function(img){
+          if (mode === 'a4'){
+            var A4W = 210, A4H = 297, M = 10; // mm, with margin
+            var orient = img.w > img.h ? 'landscape' : 'portrait';
+            var pw = orient === 'landscape' ? A4H : A4W;
+            var ph = orient === 'landscape' ? A4W : A4H;
+            if (!doc) doc = new jsPDF({ orientation: orient, unit: 'mm', format: 'a4' });
+            else doc.addPage('a4', orient);
+            var scale = Math.min((pw - 2*M) / img.w, (ph - 2*M) / img.h);
+            var dw = img.w * scale, dh = img.h * scale;
+            doc.addImage(img.dataUrl, 'JPEG', (pw - dw) / 2, (ph - dh) / 2, dw, dh);
+          } else {
+            var w = img.w, h = img.h;
+            var o = w > h ? 'landscape' : 'portrait';
+            if (!doc) doc = new jsPDF({ orientation: o, unit: 'px', format: [w, h], hotfix: 'px_scaling' });
+            else doc.addPage([w, h], o);
+            doc.addImage(img.dataUrl, 'JPEG', 0, 0, w, h);
+          }
+        });
+      });
+    });
+
+    chain.then(function(){
+      doc.save('molbhao-images.pdf');
+      showMsg('Your PDF is ready and downloading — ' + items.length + ' page' + (items.length > 1 ? 's' : '') + ', built entirely on your device.', 'ok');
+    }).catch(function(){
+      showMsg('One of the images could not be read, so the PDF was not created. Please remove it and try again.', 'err');
+    }).then(function(){
+      makeBtn.disabled = false;
+      makeBtn.textContent = '📄 Create PDF';
+    });
+  });
+
+  refresh();
+})();
+</script>
+<script src="../lang.js"></script>
+</body>
+</html>

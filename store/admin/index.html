@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login — MolBhao Store</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../../style.css">
+<style>
+.login-wrap{max-width:420px;margin:60px auto 20px}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-lg);padding:32px}
+.login-card h1{font-size:1.5rem;margin-bottom:6px}
+.login-card p{color:var(--muted);font-size:.92rem;margin-bottom:20px}
+.login-card label{font-weight:600;font-size:.92rem;display:grid;gap:6px;margin-bottom:14px}
+.login-card input{padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:.95rem;width:100%}
+.dash{display:none;max-width:1000px;margin:30px auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.stat2 .v{font-size:1.6rem;font-weight:800}.stat2 .k{color:var(--muted);font-size:.85rem}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+@media(max-width:800px){.menu{grid-template-columns:1fr}}
+</style></head><body>
+<header class="site-header"><div class="wrap">
+<a class="logo" href="../../"><span class="logo-mark">⚖️</span>MolBhao</a>
+<nav class="main-nav"><a href="../">Store</a><a href="../sell/">Sell</a></nav>
+</div></header>
+<main>
+<div class="wrap">
+<div class="login-wrap" id="loginBox">
+<div class="login-card">
+<h1>🔐 Admin Login</h1>
+<p>MolBhao Store ka control panel — sirf owner ke liye.</p>
+<form onsubmit="doLogin(event)">
+<label>Email<input id="aemail" type="email" required placeholder="admin@molbhao.example"></label>
+<label>Password<input id="apass" type="password" required placeholder="••••••••"></label>
+<button class="btn" type="submit" style="width:100%;justify-content:center">Login →</button>
+</form>
+<p id="loginMsg" style="margin-top:14px;font-size:.88rem"></p>
+<p style="margin-top:10px;font-size:.82rem;color:var(--muted)">Demo interface hai — asal secure login live server par lagega, jahan password hash + 2-step verification ke sath hoga. Yahan koi asal password na dalain.</p>
+</div></div>
+
+<div class="dash" id="dash">
+<h2 style="margin-bottom:14px">Admin Dashboard <span style="font-size:.85rem;color:var(--muted)">(preview)</span></h2>
+<div class="stats">
+<div class="stat2"><div class="v">0</div><div class="k">Aaj ke orders</div></div>
+<div class="stat2"><div class="v">0</div><div class="k">Pending seller applications</div></div>
+<div class="stat2"><div class="v">Rs 0</div><div class="k">Is mahine ki commission</div></div>
+<div class="stat2"><div class="v">0</div><div class="k">Live products</div></div>
+</div>
+<div class="menu">
+<div class="card"><h3>🛍️ Orders</h3><p>Saare orders, Order-For-Me requests, tracking aur refunds yahan manage honge.</p></div>
+<div class="card"><h3>🏪 Sellers</h3><p>Applications approve/reject, CNIC verification, commission aur payouts yahan se.</p></div>
+<div class="card"><h3>🎉 Festivals & Theme</h3><p>Current festival banner, sale dates aur store theme yahan se badla jayega.</p></div>
+<div class="card"><h3>📦 Products</h3><p>Featured comparisons, categories aur prices ki list yahan control hogi.</p></div>
+<div class="card"><h3>💰 Commission</h3><p>Category rates aur seller-wise hisaab yahan dikhega.</p></div>
+<div class="card"><h3>⚙️ Settings</h3><p>Site settings, payment numbers aur admin security yahan hogi.</p></div>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><p class="fine">© 2026 MolBhao — Admin area.</p></div></footer>
+<script>
+function doLogin(e){e.preventDefault();document.getElementById('loginMsg').innerHTML='<span style="color:#8A6100">Demo mode: asal login live server ke baad active hoga. Dashboard preview neeche khol diya hai ↓</span>';document.getElementById('dash').style.display='block';document.getElementById('dash').scrollIntoView({behavior:'smooth'});}
+</script><script src="../../lang.js"></script>
+</body></html>

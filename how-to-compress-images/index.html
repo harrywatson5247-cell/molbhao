@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Compress Images Without Losing Quality | MolBhao</title>
+<meta name="description" content="Learn how to compress JPG, PNG and WebP images without visible quality loss: the right format, the right quality setting, and the mistakes that ruin photos.">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="../"><span class="logo-mark">⚖️</span>MolBhao</a>
+    <nav class="main-nav">
+      <a href="../#tools">Tools</a>
+      <a href="../#guides" class="hide-sm">Guides</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="page-head">
+      <p class="crumb"><a href="../">Home</a> › Guides › Compress Images</p>
+      <h1>How to Compress Images Without Losing Quality</h1>
+      <p>Smaller files, same-looking pictures. Here is how image compression actually works — and the settings that give you tiny files without the blurry, blocky mess.</p>
+    </div>
+
+    <article class="article">
+      <h2>First, understand what "quality" really means</h2>
+      <p>When you save a photo as a JPG or WebP, the encoder throws away information your eyes are unlikely to notice — subtle colour variations, fine detail in busy areas, and so on. The <strong>quality slider controls how much it throws away</strong>. At 100%, almost nothing is discarded and the file is large. At 50%, a lot is discarded and the file is small — but you may start to see blocky patches in skies and faces.</p>
+      <p>The sweet spot surprises most people: <strong>a quality of 75–85% usually looks identical to the original</strong> on a screen, while cutting the file size by half or more. The difference between 100% and 85% is mostly invisible; the difference between 85% and 60% is where artefacts start creeping in. Start at 80%, look at the result, and only go lower if you need the file smaller.</p>
+
+      <h2>Step 1: Pick the right format before you compress</h2>
+      <p>Compression works very differently depending on the format:</p>
+      <ul>
+        <li><strong>JPG</strong> — the classic photo format. Lossy compression, no transparency. Best all-round choice for photographs.</li>
+        <li><strong>WebP</strong> — the modern replacement. At the same visual quality, WebP files are typically 25–35% smaller than JPG. Every modern browser supports it, so it is the best choice for websites.</li>
+        <li><strong>PNG</strong> — lossless: the quality slider does nothing, because PNG never throws information away. That makes PNG files big. Use PNG for screenshots, logos and graphics with text or transparency — not for photos.</li>
+      </ul>
+      <p>A common mistake is compressing a <em>photo saved as PNG</em>. The file might be 4 MB, and no compressor can shrink it much because PNG is lossless. Convert it to JPG or WebP first, and it will drop to a few hundred kilobytes with no visible change.</p>
+
+      <h2>Step 2: Resize before you compress</h2>
+      <p>File size grows with pixel count. A phone photo at 4000 × 3000 pixels carries far more data than any website or email needs. If the image will be shown at 1200 pixels wide, resizing it to 1200 pixels wide first can shrink the file by 70–80% <em>before</em> compression even starts — with zero visible quality loss, because the extra pixels were never going to be displayed anyway.</p>
+      <p>A good rule of thumb:</p>
+      <ul>
+        <li>Website hero images: 1600–2000 px wide</li>
+        <li>Blog and article images: 1200 px wide</li>
+        <li>Thumbnails and cards: 600–800 px wide</li>
+        <li>Email attachments: 1200 px wide is plenty</li>
+      </ul>
+
+      <h2>Step 3: Compress with a sensible quality setting</h2>
+      <p>With the format chosen and the size right, compress at <strong>80% quality</strong> and compare the result with the original. Zoom in on faces, text and smooth gradients (skies, walls) — those are the first places poor compression shows. If it looks clean, you can try 70% and check again. If you see blockiness or smearing, step back up.</p>
+      <p>One warning: <strong>do not compress the same JPG over and over</strong>. Every lossy save discards a little more information, and the damage accumulates. Always compress from the original file, and keep the original somewhere safe.</p>
+
+      <h2>How small should you aim for?</h2>
+      <table>
+        <tr><th>Use</th><th>Target file size</th></tr>
+        <tr><td>Web page image</td><td>Under 200 KB</td></tr>
+        <tr><td>Large hero/banner image</td><td>Under 400 KB</td></tr>
+        <tr><td>Email attachment</td><td>Under 1 MB</td></tr>
+        <tr><td>Social media upload</td><td>Under 2 MB (the platform recompresses anyway)</td></tr>
+      </table>
+      <p>If your compressed photo is still far above target, the problem is almost always dimensions, not quality — go back to Step 2 and resize.</p>
+
+      <div class="callout">
+        <p><strong>Try it now:</strong> our free Image Compressor shows you the original size, the compressed size and exactly how much you saved — with a quality slider you can adjust live. It runs entirely in your browser, so your photos are never uploaded anywhere.</p>
+        <p><a class="btn btn-sm" href="../image-compressor/">Open the Image Compressor →</a></p>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+    <nav class="footer-links">
+      <a href="../about/">About</a>
+      <a href="../contact/">Contact</a>
+      <a href="../privacy/">Privacy Policy</a>
+      <a href="../terms/">Terms of Use</a>
+    </nav>
+    <p class="fine">Free tools that run in your browser. Your files never leave your device.</p>
+  </div>
+</footer>
+
+<script src="../lang.js"></script>
+</body>
+</html>
