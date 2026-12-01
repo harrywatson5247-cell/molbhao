@@ -7,6 +7,13 @@
 <meta name="description" content="Compare live prices for the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz — then buy from the cheapest store. Smarter Shopping. Bigger Savings. Plus free browser tools for PDFs and images.">
 <link rel="stylesheet" href="style.css">
 <style>
+.pv-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.pv-modal.open{display:flex}
+.pv-modal .pv-backdrop{position:absolute;inset:0;background:rgba(4,10,28,.66)}
+.pv-modal .pv-box{position:relative;background:#fff;border-radius:20px;max-width:420px;width:100%;padding:32px 30px;text-align:center;box-shadow:0 30px 80px rgba(2,8,30,.5)}
+.pv-modal .pv-box h3{font-size:1.3rem;margin-bottom:10px;letter-spacing:-.01em}
+.pv-modal .pv-box p{color:var(--muted);font-size:.96rem;margin-bottom:20px}
+.pv-pop{position:fixed;z-index:210;background:var(--navy);color:#fff;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:999px;box-shadow:0 10px 26px rgba(2,8,30,.4);display:none;pointer-events:none;max-width:260px;text-align:center}
 .pv-links.light a{border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink)}
 .pv-links.light a:hover{color:var(--indigo)}
 .pv-links.light .pv-note{color:var(--muted)}
@@ -26,6 +33,10 @@
       <a href="#how" class="hide-sm">How It Works</a>
       <a href="about/">About</a>
     </nav>
+    <div class="nav-actions">
+      <span class="nav-user" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.2-3.2 4.2-5 8-5s6.8 1.8 8 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      <button class="btn btn-signin" type="button" onclick="pvSignIn()">Sign In</button>
+    </div>
   </div>
 </header>
 
@@ -35,10 +46,12 @@
       <div class="hero-grid">
         <div class="hero-copy">
       <p class="tagline">Smarter Shopping. Bigger Savings.</p>
-      <h1>Find the Best Price. <span class="grad-text">Anywhere in the World.</span></h1>
+      <h1>Find the Best Price.<br><span class="grad-text">Anywhere in the World.</span></h1>
       <p class="lede">Compare products, discover better deals and save money with intelligent global price comparison — live prices from Amazon, Walmart, eBay, Target, AliExpress and Daraz, in one search.</p>
       <form class="pv-search" onsubmit="pvGo(event)">
         <input id="pvq" type="text" placeholder="Search for any product… e.g. iPhone, MacBook, Sony TV" aria-label="Search for any product">
+        <button class="pv-toolbtn" type="button" aria-label="Search by image (coming soon)" onclick="pvSoon(event)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.4" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <button class="pv-toolbtn" type="button" aria-label="Voice search (coming soon)" onclick="pvSoon(event)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
         <button class="btn" type="submit">Search</button>
       </form>
       <div class="pv-chips">
@@ -51,25 +64,21 @@
       </div>
       <div class="pv-links" id="pvOut"><span class="pv-note">Type a product and tap Search — live price links for 6 stores appear right here.</span></div>
         </div>
-        <div class="hero-visual"><img data-pv="hero" alt="Smartphone, laptop, wireless earbuds, smartwatch and game controller on a glowing podium" fetchpriority="high"></div>
+        <div class="hero-visual">
+          <img data-pv="hero" alt="Smartphone, laptop, wireless earbuds, smartwatch and game controller on a glowing podium" fetchpriority="high">
+          <span class="hero-badge badge-green"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg>Real Live Prices</span>
+          <span class="hero-badge badge-stores"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true"><path d="M4 7l1.2-3.5h13.6L20 7M4 7h16M4 7v13h16V7M9.5 20v-6h5v6" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span><strong>Compare</strong> 6 Stores</span></span>
+          <span class="hero-badge badge-globe"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5z" stroke="currentColor" stroke-width="1.9"/></svg>Global Stores</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="trust-strip trust-overlap">
-      <div class="trust-item"><span class="t-icon">💸</span><strong>100% Free</strong><span>No hidden charges, ever</span></div>
-      <div class="trust-item"><span class="t-icon">⚡</span><strong>Real Live Prices</strong><span>Seen on the store's own page when you click</span></div>
-      <div class="trust-item"><span class="t-icon">🌍</span><strong>Global Stores</strong><span>6 major marketplaces, one search</span></div>
-      <div class="trust-item"><span class="t-icon">🔒</span><strong>Your Data Stays Private</strong><span>No account — and our tools never upload your files</span></div>
-    </div>
-  </div>
-
   <section class="section section-alt" id="categories">
     <div class="wrap">
-      <div class="section-head">
+      <div class="cat-head">
         <h2>Popular Categories</h2>
-        <p class="sub">Explore top categories worldwide — every category compares the same 6 stores side by side.</p>
+        <a class="cat-sublink" href="store/#cats">Explore top categories worldwide →</a>
       </div>
       <div class="cat-tiles">
         <a class="cat-tile" href="store/#cats"><img class="pv-thumb" data-pv="headphones" alt="Headphones" loading="lazy"><strong>Electronics</strong></a>
@@ -89,12 +98,14 @@
     </div>
   </section>
 
+  <div class="band3">
   <section class="section" id="deals">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Today's Best Deals</h2>
-        <p class="sub">The products everyone is comparing right now. We never print prices — tap <strong>Compare Prices</strong> and see each store's live price this minute.</p>
+      <div class="band-head">
+        <h2>Today's Best Deals 🔥</h2>
+        <a class="view-all" href="store/">View All →</a>
       </div>
+      <p class="band-note">We never print prices — tap <strong>Compare Prices</strong> to see each store's live price this minute.</p>
       <div class="grid">
         <div class="card">
           <img class="pv-img" data-pv="earbuds" alt="Wireless earbuds with charging case" loading="lazy">
@@ -143,11 +154,11 @@
     </div>
   </section>
 
-  <section class="section section-alt" id="trending">
+  <section class="section" id="trending">
     <div class="wrap">
-      <div class="section-head">
+      <div class="band-head">
         <h2>Trending Products</h2>
-        <p class="sub">What the world is searching for this week — one tap compares all 6 stores.</p>
+        <a class="view-all" href="store/">View All →</a>
       </div>
       <div class="grid">
         <div class="card">
@@ -196,30 +207,27 @@
       <div class="pv-links light" id="trendOut"></div>
     </div>
   </section>
-
-  <section class="section" id="assistant">
-    <div class="wrap">
-      <div class="assistant-panel">
-        <div style="font-size:2.4rem">🤖</div>
-        <h2>Smart Shopping Assistant</h2>
-        <p class="sub" style="margin-left:auto;margin-right:auto">Our Smart Search Helper: tell it what you want and it builds your live price comparison across all 6 stores, with one honest tip. It never invents prices — every price you see is live on the store's own page.</p>
-        <div class="a-row">
-          <input id="aProd" type="text" placeholder="What are you looking for? e.g. air fryer" aria-label="Product you are looking for">
-          <input id="aBudget" type="number" min="0" placeholder="Budget (optional)" aria-label="Budget (optional)" style="max-width:180px">
-          <select id="aCountry" aria-label="Your country">
-            <option value="pk">Pakistan</option>
-            <option value="us">United States</option>
-            <option value="uk">United Kingdom</option>
-            <option value="ae">UAE</option>
-            <option value="other">Other country</option>
-          </select>
-          <button class="btn" type="button" onclick="pvAssist()">Find Prices →</button>
-        </div>
-        <div class="pv-links" id="aOut"></div>
-        <div class="tip" id="aTip"></div>
-      </div>
+  <aside class="assistant-panel" id="assistant">
+    <img class="pv-robot" data-pv="robot" alt="PriceVista smart shopping assistant robot" loading="lazy">
+    <h2>Smart Shopping Assistant</h2>
+    <p class="sub">Ask anything! Our Smart Search Helper builds your live price comparison across all 6 stores — it never invents prices.</p>
+    <button class="a-sample" type="button" onclick="pvSample()">Find the cheapest wireless earbuds&nbsp;&nbsp;→</button>
+    <div class="a-row">
+      <input id="aProd" type="text" placeholder="What are you looking for? e.g. air fryer" aria-label="Product you are looking for">
+      <input id="aBudget" type="number" min="0" placeholder="Budget (optional)" aria-label="Budget (optional)">
+      <select id="aCountry" aria-label="Your country">
+        <option value="pk">Pakistan</option>
+        <option value="us">United States</option>
+        <option value="uk">United Kingdom</option>
+        <option value="ae">UAE</option>
+        <option value="other">Other country</option>
+      </select>
     </div>
-  </section>
+    <button class="btn a-cta" type="button" onclick="pvAssist()">✦ Chat with Assistant</button>
+    <div class="pv-links" id="aOut"></div>
+    <div class="tip" id="aTip"></div>
+  </aside>
+</div>
 
   <section class="section section-alt" id="alerts">
     <div class="wrap">
@@ -344,7 +352,27 @@
       </div>
     </div>
   </section>
+  <div class="wrap">
+    <div class="trust-strip trust-5">
+      <div class="trust-item"><span class="t-icon">🛡️</span><strong>100% Free</strong><span>No Hidden Charges</span></div>
+      <div class="trust-item"><span class="t-icon">✅</span><strong>Live Prices</strong><span>Checked at the Store</span></div>
+      <div class="trust-item"><span class="t-icon">🌐</span><strong>Global Coverage</strong><span>6 Big Stores</span></div>
+      <div class="trust-item"><span class="t-icon">🔒</span><strong>Secure &amp; Trusted</strong><span>Your Data is Safe</span></div>
+      <div class="trust-item"><span class="t-icon">💙</span><strong>Shop Smarter</strong><span>Save More</span></div>
+    </div>
+  </div>
 </main>
+
+<div class="pv-modal" id="pvSigninModal" role="dialog" aria-modal="true" aria-labelledby="pvSigninTitle">
+  <div class="pv-backdrop" onclick="pvSignInClose()"></div>
+  <div class="pv-box">
+    <div style="font-size:2.2rem;margin-bottom:8px">👋</div>
+    <h3 id="pvSigninTitle">Accounts are coming soon</h3>
+    <p>PriceVista is free for everyone — no account needed. Search, compare live prices and use every tool right now, no sign-up. Accounts with saved price alerts are on the way.</p>
+    <button class="btn" type="button" onclick="pvSignInClose()">Start Comparing — It's Free</button>
+  </div>
+</div>
+<div class="pv-pop" id="pvPop">Coming soon — type your product instead</div>
 
 <footer class="site-footer">
   <div class="wrap">
@@ -389,6 +417,29 @@ function pvDeal(q,id){
   const el=document.getElementById(id);
   pvRender(el,q);
   el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function pvSignIn(){
+  document.getElementById('pvSigninModal').classList.add('open');
+}
+function pvSignInClose(){
+  document.getElementById('pvSigninModal').classList.remove('open');
+}
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')pvSignInClose();
+});
+function pvSoon(e){
+  e.preventDefault();
+  var pop=document.getElementById('pvPop');
+  var r=e.currentTarget.getBoundingClientRect();
+  pop.style.left=Math.max(8,Math.min(window.innerWidth-268,r.left+r.width/2-130))+'px';
+  pop.style.top=(r.bottom+10)+'px';
+  pop.style.display='block';
+  clearTimeout(window._pvPopT);
+  window._pvPopT=setTimeout(function(){pop.style.display='none';},2200);
+}
+function pvSample(){
+  document.getElementById('aProd').value='wireless earbuds';
+  pvAssist();
 }
 function pvAssist(){
   const q=document.getElementById('aProd').value.trim();
