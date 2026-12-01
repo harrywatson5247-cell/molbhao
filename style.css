@@ -370,3 +370,10 @@ html[dir="rtl"] body{font-family:"Optimistic AI VF",system-ui,sans-serif}
 .trust-5 .t-icon{color:var(--indigo)}
 @media(max-width:900px){.trust-5{grid-template-columns:repeat(2,1fr)}.trust-5 .trust-item{border-top:1px solid var(--line)}.trust-5 .trust-item:nth-child(-n+2){border-top:none}.trust-5 .trust-item:nth-child(3){border-left:none}}
 .site-footer{margin-top:26px}
+
+/* Real product cards — homepage Deals / Trending bands */
+.card .pv-price{font-size:1.28rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.card .pv-price .pv-at{font-size:.9rem;font-weight:600;color:var(--indigo)}
+.card .pv-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.card .pv-actions .btn,.card .pv-actions .btn-ghost{flex:1;justify-content:center;text-align:center;white-space:nowrap}
+.pv-disclosure{color:var(--muted);font-size:.85rem;text-align:center;padding:2px 20px 30px;margin:0 auto}
