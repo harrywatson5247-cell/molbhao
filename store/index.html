@@ -118,7 +118,8 @@ const FEATURED=[
 ["🌡️","Electric Heating Pad","Seniors ke liye comfort aur dard mein rahat.","electric heating pad for back pain","Amazon par reviews sab se zyada milte hain — seniors ke liye reviews dekh kar lena behtar hai."],
 ["🧘","Yoga Mat + Fitness Kit","Ghar par exercise shuru karne ke liye.","yoga mat set home fitness","AliExpress kit sasti, Walmart mat quality ke liye reliable."]
 ];
-document.getElementById('featured').innerHTML=FEATURED.map(f=>`<div class="card"><div class="icon">${f[0]}</div><span class="tag">Compare 6 sites</span><h3>${f[1]}</h3><p>${f[2]}</p><table class="cmp">${SITES.map(s=>`<tr><td class="site">${s[0]}<br><span style="font-size:.72rem;padding:2px 7px;border-radius:999px;${BADGE[s[4]]}">${s[3]}</span></td><td class="note">${s[2]}</td><td class="go"><a href="${s[1](f[3])}" target="_blank" rel="nofollow sponsored noopener">Live price →</a></td></tr>`).join('')}</table><div class="verdict"><strong>Hamari verdict:</strong> ${f[4]}</div></div>`).join('');
+const FIMG={"wireless earbuds bluetooth":"earbuds","smart watch fitness tracker":"smartwatch"};
+document.getElementById('featured').innerHTML=FEATURED.map(f=>`<div class="card">${FIMG[f[3]]?`<img class="pv-img" data-pv="${FIMG[f[3]]}" alt="${f[1]}" loading="lazy">`:`<div class="icon">${f[0]}</div>`}<span class="tag">Compare 6 sites</span><h3>${f[1]}</h3><p>${f[2]}</p><table class="cmp">${SITES.map(s=>`<tr><td class="site">${s[0]}<br><span style="font-size:.72rem;padding:2px 7px;border-radius:999px;${BADGE[s[4]]}">${s[3]}</span></td><td class="note">${s[2]}</td><td class="go"><a href="${s[1](f[3])}" target="_blank" rel="nofollow sponsored noopener">Live price →</a></td></tr>`).join('')}</table><div class="verdict"><strong>Hamari verdict:</strong> ${f[4]}</div></div>`).join('');
 const CATS=[
 ["👶","Baby & Kids","Toys, learning, school bags, kids shoes, baby care.","kids toys educational"],
 ["🧸","Toys & Games","Action figures, puzzles, board games, remote cars.","toys games for kids"],
@@ -175,4 +176,31 @@ if(m==12&&d>=12)cur=FESTS[8];else if(m==11&&d>=20)cur=FESTS[7];else if(m==10&&d>
 if(cur){const b=document.getElementById('festBanner');b.style.display='block';b.style.background=cur[3];b.textContent=`${cur[0]} ${cur[1]} LIVE — ${cur[2]} • Har site ka price compare karke sab se sasta lo!`;}})();
 </script>
 <script src="../lang.js"></script>
+
+<script data-pvsrc="../images-data.js">
+(function(){
+  var SRC=document.currentScript.getAttribute('data-pvsrc');
+  var imgs=document.querySelectorAll('img[data-pv]');
+  if(!imgs.length)return;
+  var done=false;
+  function apply(){
+    if(!window.PV_IMAGES)return;
+    for(var i=0;i<imgs.length;i++){
+      var k=imgs[i].getAttribute('data-pv');
+      if(window.PV_IMAGES[k]&&!imgs[i].getAttribute('src'))imgs[i].src=window.PV_IMAGES[k];
+    }
+  }
+  function load(){
+    if(done)return;done=true;
+    var s=document.createElement('script');
+    s.src=SRC;s.onload=apply;
+    document.head.appendChild(s);
+  }
+  if(!('IntersectionObserver' in window)){load();return;}
+  var io=new IntersectionObserver(function(es){
+    for(var i=0;i<es.length;i++){if(es[i].isIntersecting){load();io.disconnect();break;}}
+  },{rootMargin:'700px'});
+  io.observe(imgs[0]);
+})();
+</script>
 </body></html>

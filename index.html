@@ -32,6 +32,8 @@
 <main>
   <section class="hero-dark">
     <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
       <p class="tagline">Smarter Shopping. Bigger Savings.</p>
       <h1>Find the Best Price. <span class="grad-text">Anywhere in the World.</span></h1>
       <p class="lede">Compare products, discover better deals and save money with intelligent global price comparison — live prices from Amazon, Walmart, eBay, Target, AliExpress and Daraz, in one search.</p>
@@ -48,6 +50,9 @@
         <button class="pv-chip" type="button" onclick="pvCompare('smart watch')">⌚ Smart Watch</button>
       </div>
       <div class="pv-links" id="pvOut"><span class="pv-note">Type a product and tap Search — live price links for 6 stores appear right here.</span></div>
+        </div>
+        <div class="hero-visual"><img data-pv="hero" alt="Smartphone, laptop, wireless earbuds, smartwatch and game controller on a glowing podium" fetchpriority="high"></div>
+      </div>
     </div>
   </section>
 
@@ -67,18 +72,18 @@
         <p class="sub">Explore top categories worldwide — every category compares the same 6 stores side by side.</p>
       </div>
       <div class="cat-tiles">
-        <a class="cat-tile" href="store/#cats"><span class="icon">📱</span><strong>Electronics</strong></a>
-        <a class="cat-tile" href="store/#cats"><span class="icon">📲</span><strong>Smartphones</strong></a>
-        <a class="cat-tile" href="store/#cats"><span class="icon">💻</span><strong>Laptops</strong></a>
+        <a class="cat-tile" href="store/#cats"><img class="pv-thumb" data-pv="headphones" alt="Headphones" loading="lazy"><strong>Electronics</strong></a>
+        <a class="cat-tile" href="store/#cats"><img class="pv-thumb" data-pv="smartphone" alt="Smartphone" loading="lazy"><strong>Smartphones</strong></a>
+        <a class="cat-tile" href="store/#cats"><img class="pv-thumb" data-pv="laptop" alt="Laptop" loading="lazy"><strong>Laptops</strong></a>
         <a class="cat-tile" href="store/#cats"><span class="icon">🖥️</span><strong>Computers</strong></a>
         <a class="cat-tile" href="store/#cats"><span class="icon">📺</span><strong>TVs</strong></a>
-        <a class="cat-tile" href="store/#cats"><span class="icon">🔌</span><strong>Home Appliances</strong></a>
+        <a class="cat-tile" href="store/#cats"><img class="pv-thumb" data-pv="blender" alt="Blender" loading="lazy"><strong>Home Appliances</strong></a>
         <a class="cat-tile" href="store/#cats"><span class="icon">👕</span><strong>Fashion</strong></a>
-        <a class="cat-tile" href="store/#cats"><span class="icon">👟</span><strong>Shoes</strong></a>
-        <a class="cat-tile" href="store/#cats"><span class="icon">🎮</span><strong>Gaming</strong></a>
+        <a class="cat-tile" href="store/#cats"><img class="pv-thumb" data-pv="sneakers" alt="Sneakers" loading="lazy"><strong>Shoes</strong></a>
+        <a class="cat-tile" href="store/#cats"><img class="pv-thumb" data-pv="controller" alt="Game controller" loading="lazy"><strong>Gaming</strong></a>
         <a class="cat-tile" href="store/#cats"><span class="icon">🏠</span><strong>Home &amp; Kitchen</strong></a>
         <a class="cat-tile" href="store/#cats"><span class="icon">💄</span><strong>Beauty</strong></a>
-        <a class="cat-tile" href="store/#cats"><span class="icon">⌚</span><strong>Watches</strong></a>
+        <a class="cat-tile" href="store/#cats"><img class="pv-thumb" data-pv="smartwatch" alt="Smartwatch" loading="lazy"><strong>Watches</strong></a>
       </div>
       <p style="text-align:center;margin-top:22px"><a class="btn-ghost" href="store/">See all 36 categories in the Store →</a></p>
     </div>
@@ -92,7 +97,7 @@
       </div>
       <div class="grid">
         <div class="card">
-          <div class="icon">🎧</div>
+          <img class="pv-img" data-pv="earbuds" alt="Wireless earbuds with charging case" loading="lazy">
           <span class="tag">Compare 6 stores</span>
           <h3>Wireless Earbuds</h3>
           <p>Bluetooth earbuds for school, office, gym and travel — compared everywhere at once.</p>
@@ -106,7 +111,7 @@
           <button class="btn btn-sm" type="button" onclick="pvDeal('air fryer 5 qt','dealOut')">Compare Prices →</button>
         </div>
         <div class="card">
-          <div class="icon">⌚</div>
+          <img class="pv-img" data-pv="smartwatch" alt="Smart watch with fitness tracking" loading="lazy">
           <span class="tag">Compare 6 stores</span>
           <h3>Smart Watch</h3>
           <p>Fitness and health tracking for every age — new models and last year's bargains.</p>
@@ -146,28 +151,28 @@
       </div>
       <div class="grid">
         <div class="card">
-          <div class="icon">📱</div>
+          <img class="pv-img" data-pv="smartphone" alt="Modern smartphone" loading="lazy">
           <span class="tag">Trending</span>
           <h3>Smartphone</h3>
           <p>Flagship launches and budget favourites — never pay the first price you see.</p>
           <button class="btn btn-sm" type="button" onclick="pvDeal('smartphone','trendOut')">Compare Prices →</button>
         </div>
         <div class="card">
-          <div class="icon">💻</div>
+          <img class="pv-img" data-pv="laptop" alt="Slim modern laptop" loading="lazy">
           <span class="tag">Trending</span>
           <h3>Laptop</h3>
           <p>Work, study and gaming laptops — the same model can cost very differently per store.</p>
           <button class="btn btn-sm" type="button" onclick="pvDeal('laptop','trendOut')">Compare Prices →</button>
         </div>
         <div class="card">
-          <div class="icon">🎮</div>
+          <img class="pv-img" data-pv="controller" alt="Wireless game controller" loading="lazy">
           <span class="tag">Trending</span>
           <h3>Gaming Console</h3>
           <p>Consoles, controllers and headsets — compare before stock runs out.</p>
           <button class="btn btn-sm" type="button" onclick="pvDeal('gaming console','trendOut')">Compare Prices →</button>
         </div>
         <div class="card">
-          <div class="icon">🎧</div>
+          <img class="pv-img" data-pv="headphones" alt="Over-ear wireless headphones" loading="lazy">
           <span class="tag">Trending</span>
           <h3>Headphones</h3>
           <p>Noise-cancelling and everyday headphones from every major store.</p>
@@ -181,7 +186,7 @@
           <button class="btn btn-sm" type="button" onclick="pvDeal('smart tv 4k','trendOut')">Compare Prices →</button>
         </div>
         <div class="card">
-          <div class="icon">👟</div>
+          <img class="pv-img" data-pv="sneakers" alt="Running sneakers" loading="lazy">
           <span class="tag">Trending</span>
           <h3>Sneakers</h3>
           <p>Running and lifestyle sneakers — the same pair, six different prices.</p>
@@ -401,6 +406,33 @@ function pvAssist(){
   tip.textContent=t;
   tip.classList.add('show');
 }
+</script>
+
+<script data-pvsrc="images-data.js">
+(function(){
+  var SRC=document.currentScript.getAttribute('data-pvsrc');
+  var imgs=document.querySelectorAll('img[data-pv]');
+  if(!imgs.length)return;
+  var done=false;
+  function apply(){
+    if(!window.PV_IMAGES)return;
+    for(var i=0;i<imgs.length;i++){
+      var k=imgs[i].getAttribute('data-pv');
+      if(window.PV_IMAGES[k]&&!imgs[i].getAttribute('src'))imgs[i].src=window.PV_IMAGES[k];
+    }
+  }
+  function load(){
+    if(done)return;done=true;
+    var s=document.createElement('script');
+    s.src=SRC;s.onload=apply;
+    document.head.appendChild(s);
+  }
+  if(!('IntersectionObserver' in window)){load();return;}
+  var io=new IntersectionObserver(function(es){
+    for(var i=0;i<es.length;i++){if(es[i].isIntersecting){load();io.disconnect();break;}}
+  },{rootMargin:'700px'});
+  io.observe(imgs[0]);
+})();
 </script>
 <script src="lang.js"></script>
 </body>
