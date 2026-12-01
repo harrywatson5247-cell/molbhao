@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Order For Me — We Place Your Order For You | MolBhao Store</title>
+<title>Order For Me — We Place Your Order For You | PriceVista Store</title>
 <meta name="description" content="No card? No account? Send us the product link, pay in advance by JazzCash, Easypaisa or bank, and we place your Daraz or AliExpress order for you for a small service fee.">
 <link rel="stylesheet" href="../../style.css">
 <style>
@@ -23,7 +23,7 @@ form.order input,form.order textarea,form.order select{padding:12px 14px;border:
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-<a class="logo" href="../../"><span class="logo-mark">⚖️</span>MolBhao</a>
+<a class="logo" href="../../"><span class="logo-mark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg></span>PriceVista</a>
 <nav class="main-nav"><a href="../">Store</a><a href="./">Order For Me</a><a href="../../about/">About</a></nav>
 </div></header>
 <main>
@@ -71,14 +71,14 @@ form.order input,form.order textarea,form.order select{padding:12px 14px;border:
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap">
-<div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+<div class="brand-line"><span class="logo-mark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg></span>PriceVista</div>
 <nav class="footer-links"><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Use</a></nav>
-<p class="fine">© 2026 MolBhao.</p>
+<p class="fine">© 2026 PriceVista.</p>
 </div></footer>
 <script>
 function makeSummary(e){e.preventDefault();
 const v=id=>document.getElementById(id).value.trim();
-const s=`ORDER FOR ME — MolBhao Store\n------------------------------\nProduct: ${v('pname')||'(see link)'}\nLink: ${v('plink')}\nQuantity: ${v('cqty')}\nName: ${v('cname')}\nMobile: ${v('cphone')}\nCity: ${v('ccity')}\nAddress: ${v('caddr')}\n------------------------------\nPlease confirm the total (price + delivery + service fee). I will pay in advance after confirmation.`;
+const s=`ORDER FOR ME — PriceVista Store\n------------------------------\nProduct: ${v('pname')||'(see link)'}\nLink: ${v('plink')}\nQuantity: ${v('cqty')}\nName: ${v('cname')}\nMobile: ${v('cphone')}\nCity: ${v('ccity')}\nAddress: ${v('caddr')}\n------------------------------\nPlease confirm the total (price + delivery + service fee). I will pay in advance after confirmation.`;
 const el=document.getElementById('summary');el.style.display='block';el.textContent=s+"\n\n▲ Ye summary copy karke humein bhej dein — hum total confirm karke payment detail denge.";
 }
 </script>

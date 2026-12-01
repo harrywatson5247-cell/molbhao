@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Store — Compare Prices on Amazon, Walmart, eBay & More | MolBhao</title>
+<title>Store — Compare Prices on Amazon, Walmart, eBay & More | PriceVista</title>
 <meta name="description" content="Compare the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz in one place. Kids to seniors, every category — see where it is cheapest and buy in one click.">
 <link rel="stylesheet" href="../style.css">
 <style>
@@ -27,24 +27,26 @@
 .site-links{display:flex;gap:6px;flex-wrap:wrap}
 .site-links a{font-size:.82rem;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--ink-2);background:#fff}
 .site-links a:hover{color:var(--violet);border-color:var(--violet);text-decoration:none}
+.hero-dark .searchbar input{border:none;box-shadow:0 10px 30px rgba(2,8,30,.35)}
+.hero-dark .compare-links a{box-shadow:0 6px 18px rgba(2,8,30,.25)}
 </style>
 </head>
 <body>
 <header class="site-header"><div class="wrap">
-<a class="logo" href="../"><span class="logo-mark">⚖️</span>MolBhao</a>
+<a class="logo" href="../"><span class="logo-mark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg></span>PriceVista</a>
 <nav class="main-nav"><a href="../#tools">Tools</a><a href="./">Store</a><a href="../about/">About</a></nav>
 </div></header>
 <main>
 <div id="festBanner" style="display:none;text-align:center;padding:14px 16px;color:#fff;font-weight:700"></div>
-<section class="hero"><div class="wrap">
+<section class="hero-dark"><div class="wrap">
 <h1>Compare Prices, <span class="grad-text">Then Buy the Cheapest</span></h1>
-<p style="font-weight:700;color:var(--violet);position:relative;margin-bottom:8px">⚖️ MolBhao — Pehle MolBhao, Phir Kharido!</p>
+<p class="tagline" style="margin-bottom:10px">Smarter Shopping. Bigger Savings.</p>
 <p class="lede">Ek hi product — 6 sites par price compare karo: Amazon, Walmart, eBay, Target, AliExpress aur Daraz. Jahan sab se sasta aur best mile, wahan se ek click mein buy karo. Bacho se buzurgon tak, har cheez.</p>
 <div class="searchbar">
 <input id="q" type="text" placeholder="Koi bhi product likho — earbuds, air fryer, school bag…" aria-label="Compare a product">
 <button class="btn" type="button" onclick="buildCompare()">Compare Prices ↓</button>
 </div>
-<div class="compare-links" id="compareOut"><span style="color:var(--muted);font-size:.9rem">Product likh kar Compare dabao — teeno/chaaron sites ke price links yahin ban jayenge.</span></div>
+<div class="compare-links" id="compareOut"><span style="color:#C9D6F2;font-size:.9rem">Product likh kar Compare dabao — teeno/chaaron sites ke price links yahin ban jayenge.</span></div>
 <div style="text-align:center;margin-top:18px;position:relative"><a class="btn" href="order-for-me/">🙋 Card nahi hai? Hum aapke liye order kar dein — Order For Me →</a></div>
 <div class="disclosure"><strong>Sach wali baat:</strong> Prices har site par roz — kabhi ghanton mein — badalti hain, is liye hum fixed jhooti price nahi likhte. Har row mein <strong>live price</strong> ka link hai: click karte hi us site ki asal current price nazar ayegi. Isi tarah comparison hamesha sahi rahega aur tumhara time waste nahi hoga.<br><strong>Affiliate disclosure:</strong> Kuch links affiliate ho sakte hain — un se buy karne par humein chhota commission mil sakta hai, tumhein koi extra cost nahi.</div>
 </div></section>
@@ -87,10 +89,10 @@
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap">
-<div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+<div class="brand-line"><span class="logo-mark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg></span>PriceVista</div>
 <nav class="footer-links"><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a></nav>
-<p class="fine">MolBhao is a comparison store, not a seller. Orders, payment, shipping and returns are handled by the site you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz). Prices shown on those sites at checkout are final.</p>
-<p class="fine">© 2026 MolBhao.</p>
+<p class="fine">PriceVista is a comparison store, not a seller. Orders, payment, shipping and returns are handled by the site you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz). Prices shown on those sites at checkout are final.</p>
+<p class="fine">© 2026 PriceVista.</p>
 </div></footer>
 <script>
 const SITES=[

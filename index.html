@@ -3,52 +3,260 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MolBhao — Free Online Tools That Run in Your Browser</title>
-<meta name="description" content="Free online tools for PDFs and images that run 100% in your browser. Compress images, convert JPG to PDF, merge and split PDFs — your files never leave your device. No uploads, no sign-up.">
+<title>PriceVista — Find the Best Price. Anywhere in the World.</title>
+<meta name="description" content="Compare live prices for the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz — then buy from the cheapest store. Smarter Shopping. Bigger Savings. Plus free browser tools for PDFs and images.">
 <link rel="stylesheet" href="style.css">
+<style>
+.pv-links.light a{border:1px solid var(--line);box-shadow:var(--shadow);color:var(--ink)}
+.pv-links.light a:hover{color:var(--indigo)}
+.pv-links.light .pv-note{color:var(--muted)}
+.pv-links:empty{display:none}
+</style>
 </head>
-<body>
+<body id="top">
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="./"><span class="logo-mark">⚖️</span>MolBhao</a>
+    <a class="logo" href="./"><span class="logo-mark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg></span>PriceVista</a>
     <nav class="main-nav">
-      <a href="#tools">Tools</a>
-      <a href="store/">🛒 Store</a>
-      <a href="#categories" class="hide-sm">Categories</a>
-      <a href="#guides" class="hide-sm">Guides</a>
+      <a href="#categories">Categories</a>
+      <a href="#deals">Best Deals</a>
+      <a href="#alerts" class="hide-sm">Price Alerts</a>
+      <a href="#history" class="hide-sm">Price History</a>
+      <a href="#how" class="hide-sm">How It Works</a>
       <a href="about/">About</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+  <section class="hero-dark">
     <div class="wrap">
-      <h1>Free Online Tools That <span class="grad-text">Run in Your Browser</span></h1>
-      <p class="lede">Compress images, convert files, merge and split PDFs — right here on this page, in seconds.</p>
-      <p class="privacy-line">🔒 <strong>Your files never leave your device.</strong> Every tool works locally in your browser — nothing is uploaded to a server, ever.</p>
-      <div class="hero-cta">
-        <a class="btn" href="#tools">Browse the tools ↓</a>
-        <a class="btn-ghost" href="privacy/">How privacy works</a>
+      <p class="tagline">Smarter Shopping. Bigger Savings.</p>
+      <h1>Find the Best Price. <span class="grad-text">Anywhere in the World.</span></h1>
+      <p class="lede">Compare products, discover better deals and save money with intelligent global price comparison — live prices from Amazon, Walmart, eBay, Target, AliExpress and Daraz, in one search.</p>
+      <form class="pv-search" onsubmit="pvGo(event)">
+        <input id="pvq" type="text" placeholder="Search for any product… e.g. iPhone, MacBook, Sony TV" aria-label="Search for any product">
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <div class="pv-chips">
+        <button class="pv-chip" type="button" onclick="pvCompare('iphone')">📱 iPhone</button>
+        <button class="pv-chip" type="button" onclick="pvCompare('air fryer')">🍟 Air Fryer</button>
+        <button class="pv-chip" type="button" onclick="pvCompare('playstation 5 console')">🎮 PS5</button>
+        <button class="pv-chip" type="button" onclick="pvCompare('laptop')">💻 Laptop</button>
+        <button class="pv-chip" type="button" onclick="pvCompare('wireless earbuds')">🎧 Wireless Earbuds</button>
+        <button class="pv-chip" type="button" onclick="pvCompare('smart watch')">⌚ Smart Watch</button>
       </div>
+      <div class="pv-links" id="pvOut"><span class="pv-note">Type a product and tap Search — live price links for 6 stores appear right here.</span></div>
     </div>
   </section>
 
   <div class="wrap">
-    <div class="trust-strip">
-      <div class="trust-item"><span class="t-icon">🚫☁️</span><strong>No uploads</strong><span>Files stay on your device</span></div>
-      <div class="trust-item"><span class="t-icon">🙅</span><strong>No sign-up</strong><span>No account, no email needed</span></div>
-      <div class="trust-item"><span class="t-icon">💸</span><strong>Free forever</strong><span>No trials, no watermarks</span></div>
-      <div class="trust-item"><span class="t-icon">⚡</span><strong>Instant results</strong><span>Processed locally, in seconds</span></div>
+    <div class="trust-strip trust-overlap">
+      <div class="trust-item"><span class="t-icon">💸</span><strong>100% Free</strong><span>No hidden charges, ever</span></div>
+      <div class="trust-item"><span class="t-icon">⚡</span><strong>Real Live Prices</strong><span>Seen on the store's own page when you click</span></div>
+      <div class="trust-item"><span class="t-icon">🌍</span><strong>Global Stores</strong><span>6 major marketplaces, one search</span></div>
+      <div class="trust-item"><span class="t-icon">🔒</span><strong>Your Data Stays Private</strong><span>No account — and our tools never upload your files</span></div>
     </div>
   </div>
 
-  <section class="section" id="tools">
+  <section class="section section-alt" id="categories">
     <div class="wrap">
       <div class="section-head">
-        <h2>Popular tools</h2>
-        <p class="sub">Pick a tool and drop in your file. Everything happens on your device — close the tab and nothing remains anywhere.</p>
+        <h2>Popular Categories</h2>
+        <p class="sub">Explore top categories worldwide — every category compares the same 6 stores side by side.</p>
+      </div>
+      <div class="cat-tiles">
+        <a class="cat-tile" href="store/#cats"><span class="icon">📱</span><strong>Electronics</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">📲</span><strong>Smartphones</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">💻</span><strong>Laptops</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">🖥️</span><strong>Computers</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">📺</span><strong>TVs</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">🔌</span><strong>Home Appliances</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">👕</span><strong>Fashion</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">👟</span><strong>Shoes</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">🎮</span><strong>Gaming</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">🏠</span><strong>Home &amp; Kitchen</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">💄</span><strong>Beauty</strong></a>
+        <a class="cat-tile" href="store/#cats"><span class="icon">⌚</span><strong>Watches</strong></a>
+      </div>
+      <p style="text-align:center;margin-top:22px"><a class="btn-ghost" href="store/">See all 36 categories in the Store →</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="deals">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Today's Best Deals</h2>
+        <p class="sub">The products everyone is comparing right now. We never print prices — tap <strong>Compare Prices</strong> and see each store's live price this minute.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🎧</div>
+          <span class="tag">Compare 6 stores</span>
+          <h3>Wireless Earbuds</h3>
+          <p>Bluetooth earbuds for school, office, gym and travel — compared everywhere at once.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('wireless earbuds bluetooth','dealOut')">Compare Prices →</button>
+        </div>
+        <div class="card">
+          <div class="icon">🍟</div>
+          <span class="tag">Compare 6 stores</span>
+          <h3>Air Fryer (5 Qt)</h3>
+          <p>The most-wanted kitchen appliance — check which store is cheapest today.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('air fryer 5 qt','dealOut')">Compare Prices →</button>
+        </div>
+        <div class="card">
+          <div class="icon">⌚</div>
+          <span class="tag">Compare 6 stores</span>
+          <h3>Smart Watch</h3>
+          <p>Fitness and health tracking for every age — new models and last year's bargains.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('smart watch fitness tracker','dealOut')">Compare Prices →</button>
+        </div>
+        <div class="card">
+          <div class="icon">🎒</div>
+          <span class="tag">Compare 6 stores</span>
+          <h3>Kids School Backpack</h3>
+          <p>Every school season's top search — compare before the rush starts.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('kids school backpack','dealOut')">Compare Prices →</button>
+        </div>
+        <div class="card">
+          <div class="icon">🧘</div>
+          <span class="tag">Compare 6 stores</span>
+          <h3>Yoga Mat + Fitness Kit</h3>
+          <p>Start exercising at home for less — kits and mats compared in one click.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('yoga mat set home fitness','dealOut')">Compare Prices →</button>
+        </div>
+        <div class="card">
+          <div class="icon">🌡️</div>
+          <span class="tag">Compare 6 stores</span>
+          <h3>Electric Heating Pad</h3>
+          <p>Comfort and pain relief, popular with seniors — compare prices and delivery.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('electric heating pad for back pain','dealOut')">Compare Prices →</button>
+        </div>
+      </div>
+      <div class="pv-links light" id="dealOut"></div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="trending">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Trending Products</h2>
+        <p class="sub">What the world is searching for this week — one tap compares all 6 stores.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">📱</div>
+          <span class="tag">Trending</span>
+          <h3>Smartphone</h3>
+          <p>Flagship launches and budget favourites — never pay the first price you see.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('smartphone','trendOut')">Compare Prices →</button>
+        </div>
+        <div class="card">
+          <div class="icon">💻</div>
+          <span class="tag">Trending</span>
+          <h3>Laptop</h3>
+          <p>Work, study and gaming laptops — the same model can cost very differently per store.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('laptop','trendOut')">Compare Prices →</button>
+        </div>
+        <div class="card">
+          <div class="icon">🎮</div>
+          <span class="tag">Trending</span>
+          <h3>Gaming Console</h3>
+          <p>Consoles, controllers and headsets — compare before stock runs out.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('gaming console','trendOut')">Compare Prices →</button>
+        </div>
+        <div class="card">
+          <div class="icon">🎧</div>
+          <span class="tag">Trending</span>
+          <h3>Headphones</h3>
+          <p>Noise-cancelling and everyday headphones from every major store.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('headphones noise cancelling','trendOut')">Compare Prices →</button>
+        </div>
+        <div class="card">
+          <div class="icon">📺</div>
+          <span class="tag">Trending</span>
+          <h3>Smart TV 4K</h3>
+          <p>Big screens move in price all the time — compare the exact model everywhere.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('smart tv 4k','trendOut')">Compare Prices →</button>
+        </div>
+        <div class="card">
+          <div class="icon">👟</div>
+          <span class="tag">Trending</span>
+          <h3>Sneakers</h3>
+          <p>Running and lifestyle sneakers — the same pair, six different prices.</p>
+          <button class="btn btn-sm" type="button" onclick="pvDeal('sneakers','trendOut')">Compare Prices →</button>
+        </div>
+      </div>
+      <div class="pv-links light" id="trendOut"></div>
+    </div>
+  </section>
+
+  <section class="section" id="assistant">
+    <div class="wrap">
+      <div class="assistant-panel">
+        <div style="font-size:2.4rem">🤖</div>
+        <h2>Smart Shopping Assistant</h2>
+        <p class="sub" style="margin-left:auto;margin-right:auto">Our Smart Search Helper: tell it what you want and it builds your live price comparison across all 6 stores, with one honest tip. It never invents prices — every price you see is live on the store's own page.</p>
+        <div class="a-row">
+          <input id="aProd" type="text" placeholder="What are you looking for? e.g. air fryer" aria-label="Product you are looking for">
+          <input id="aBudget" type="number" min="0" placeholder="Budget (optional)" aria-label="Budget (optional)" style="max-width:180px">
+          <select id="aCountry" aria-label="Your country">
+            <option value="pk">Pakistan</option>
+            <option value="us">United States</option>
+            <option value="uk">United Kingdom</option>
+            <option value="ae">UAE</option>
+            <option value="other">Other country</option>
+          </select>
+          <button class="btn" type="button" onclick="pvAssist()">Find Prices →</button>
+        </div>
+        <div class="pv-links" id="aOut"></div>
+        <div class="tip" id="aTip"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="alerts">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Price Alerts &amp; Price History</h2>
+        <p class="sub" style="max-width:720px">Honest answer: PriceVista links you straight to <strong>live</strong> prices instead of showing you yesterday's stored numbers, so the price on the store's page is always the real one, right now. Saved price alerts and full price-history charts are on our roadmap. Until then, bookmark your comparison and re-check in one click — prices move daily, and the cheapest store changes often.<span id="history"></span></p>
+        <a class="btn" href="store/">Open the full comparison Store →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How It Works</h2>
+        <p class="sub">Three steps, no account, no cost.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🔎</div>
+          <h3>1. Search any product</h3>
+          <p>Type what you want — a phone, a toy, a kitchen gadget, anything.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🆚</div>
+          <h3>2. Compare live prices</h3>
+          <p>We build your search on Amazon, Walmart, eBay, Target, AliExpress and Daraz at once, so you see who is cheapest today.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🛒</div>
+          <h3>3. Buy on the store's site</h3>
+          <p>Checkout, payment, delivery and returns are handled by the store you choose. We never touch your money.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="tools">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Free tools, too</h2>
+        <p class="sub">PriceVista also runs free file tools 100% in your browser — your files never leave your device. No uploads, no sign-up.</p>
       </div>
       <div class="grid">
         <div class="card">
@@ -97,35 +305,6 @@
     </div>
   </section>
 
-  <section class="section" id="categories">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Categories</h2>
-        <p class="sub">Tools grouped by the job you need done. We add new tools regularly — always free, always private.</p>
-      </div>
-      <div class="grid">
-        <div class="card cat-card">
-          <div class="icon">🗂️</div>
-          <h3>PDF &amp; File Tools</h3>
-          <p>Make PDFs from images, merge documents together, or pull out single pages — without uploading anything.</p>
-          <a class="use-link" href="pdf-merge/">Start with PDF Merger →</a>
-        </div>
-        <div class="card cat-card">
-          <div class="icon">🎨</div>
-          <h3>Image &amp; Design</h3>
-          <p>Compress, resize and convert images for websites, email and social media — with full control over quality.</p>
-          <a class="use-link" href="image-compressor/">Start with Image Compressor →</a>
-        </div>
-        <div class="card cat-card soon">
-          <div class="icon">📝</div>
-          <h3>Text &amp; Productivity</h3>
-          <p>Word counters, case converters and everyday text helpers are on the way. Check back soon.</p>
-          <span class="use-link" style="color:var(--muted)">Coming soon</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="guides">
     <div class="wrap">
       <div class="section-head">
@@ -164,18 +343,65 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+    <div class="brand-line"><span class="logo-mark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg></span>PriceVista</div>
+    <p class="fine" style="color:#7DD3FC;font-weight:600">Smarter Shopping. Bigger Savings.</p>
     <nav class="footer-links">
       <a href="about/">About</a>
       <a href="contact/">Contact</a>
       <a href="privacy/">Privacy Policy</a>
       <a href="terms/">Terms of Use</a>
     </nav>
-    <p class="fine">Free tools that run in your browser. Your files never leave your device.</p>
-    <p class="fine">© 2026 MolBhao. Made for everyone who just needs the job done.</p>
+    <p class="fine">PriceVista is a comparison site, not a seller. We never print fixed prices — every price you see is live on the store's own page. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
+    <p class="fine">Free tools run 100% in your browser. Your files never leave your device.</p>
+    <p class="fine">© 2026 PriceVista.</p>
   </div>
 </footer>
 
+<script>
+const PV_SITES=[
+["Amazon",q=>`https://www.amazon.com/s?k=${encodeURIComponent(q)}`],
+["Walmart",q=>`https://www.walmart.com/search?q=${encodeURIComponent(q)}`],
+["eBay",q=>`https://www.ebay.com/sch/i.html?_nkw=${encodeURIComponent(q)}`],
+["Target",q=>`https://www.target.com/s?searchTerm=${encodeURIComponent(q)}`],
+["AliExpress",q=>`https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`],
+["Daraz",q=>`https://www.daraz.pk/catalog/?q=${encodeURIComponent(q)}`]
+];
+function pvRender(el,q){
+  el.innerHTML=PV_SITES.map(s=>`<a href="${s[1](q)}" target="_blank" rel="nofollow sponsored noopener">${s[0]} live price →</a>`).join('');
+}
+function pvCompare(q){
+  document.getElementById('pvq').value=q;
+  pvRender(document.getElementById('pvOut'),q);
+}
+function pvGo(e){
+  e.preventDefault();
+  const q=document.getElementById('pvq').value.trim();
+  const out=document.getElementById('pvOut');
+  if(!q){out.innerHTML='<span class="pv-note">Please type a product name first.</span>';return;}
+  pvRender(out,q);
+}
+function pvDeal(q,id){
+  const el=document.getElementById(id);
+  pvRender(el,q);
+  el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function pvAssist(){
+  const q=document.getElementById('aProd').value.trim();
+  const out=document.getElementById('aOut');
+  const tip=document.getElementById('aTip');
+  if(!q){tip.textContent='Tip: type a product name first — for example "air fryer" or "wireless earbuds" — and I will build your comparison.';tip.classList.add('show');return;}
+  pvRender(out,q);
+  const c=document.getElementById('aCountry').value;
+  const b=document.getElementById('aBudget').value.trim();
+  let t='Tip: prices change daily, and the cheapest store today may not be cheapest tomorrow — always compare the total with delivery before you buy.';
+  if(c==='pk'){t='Tip for Pakistan: Daraz usually delivers fastest and offers cash on delivery. AliExpress is often the lowest price but shipping takes longer. Amazon and eBay ship only some products to Pakistan; Walmart and Target are US-only.';}
+  else if(c==='us'){t='Tip for the US: check Walmart and Target for pickup deals as well as Amazon delivery — the same product often differs by store.';}
+  else if(c==='uk'||c==='ae'){t='Tip: open each store\u2019s live price and compare the total with delivery to your country — headline prices rarely tell the whole story.';}
+  if(b){t+=' Your budget is '+b+' — on each store page, sort by price and look for offers at or under it.';}
+  tip.textContent=t;
+  tip.classList.add('show');
+}
+</script>
 <script src="lang.js"></script>
 </body>
 </html>

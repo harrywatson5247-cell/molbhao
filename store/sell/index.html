@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sell on MolBhao — Seller Account, Commission & Registration</title>
-<meta name="description" content="Create a free seller account on MolBhao Store. Clear commission table, no monthly fee to start, payouts to your JazzCash, Easypaisa or bank account.">
+<title>Sell on PriceVista — Seller Account, Commission & Registration</title>
+<meta name="description" content="Create a free seller account on PriceVista Store. Clear commission table, no monthly fee to start, payouts to your JazzCash, Easypaisa or bank account.">
 <link rel="stylesheet" href="../../style.css">
 <style>
 table.fee{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);font-size:.94rem}
@@ -16,12 +16,12 @@ form.reg input,form.reg select{padding:12px 14px;border:1px solid var(--line);bo
 .calc input{padding:10px 12px;border:1px solid var(--line);border-radius:10px;width:160px;font-family:inherit}
 </style></head><body>
 <header class="site-header"><div class="wrap">
-<a class="logo" href="../../"><span class="logo-mark">⚖️</span>MolBhao</a>
+<a class="logo" href="../../"><span class="logo-mark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg></span>PriceVista</a>
 <nav class="main-nav"><a href="../">Store</a><a href="./">Sell</a><a href="../admin/">Admin</a></nav>
 </div></header>
 <main>
 <section class="page-head"><div class="wrap">
-<p class="crumb"><a href="../">Store</a> / Sell on MolBhao</p>
+<p class="crumb"><a href="../">Store</a> / Sell on PriceVista</p>
 <h1>Apni Dukaan Kholain — <span style="background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent">Seller Account Bilkul Free</span></h1>
 <p>Account banao, products lagao, duniya bhar ke customers tak pahuncho. Koi monthly fee nahi shuru mein — hum sirf tab kamate hain jab tumhari sale hoti hai.</p>
 </div></section>
@@ -62,11 +62,11 @@ Category commission %: <input id="pct" type="number" value="5" min="0" max="30">
 <p style="max-width:760px;margin:18px auto 0;color:var(--muted);font-size:.9rem">Note: Ye application form hai. Asal seller accounts (login, product upload, order management) live server par activate honge — interface aur commission structure yahi rahega jo yahan dikh raha hai.</p>
 </div></section>
 </main>
-<footer class="site-footer"><div class="wrap"><div class="brand-line"><span class="logo-mark">⚖️</span>MolBhao</div>
+<footer class="site-footer"><div class="wrap"><div class="brand-line"><span class="logo-mark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg></span>PriceVista</div>
 <nav class="footer-links"><a href="../../about/">About</a><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Use</a></nav>
-<p class="fine">© 2026 MolBhao.</p></div></footer>
+<p class="fine">© 2026 PriceVista.</p></div></footer>
 <script>
 function calc(){const a=+document.getElementById('amt').value||0,p=+document.getElementById('pct').value||0;const fee=Math.round(a*p/100);document.getElementById('calcOut').textContent=`Commission (${p}%): Rs ${fee.toLocaleString()} — Tumhein milenge: Rs ${(a-fee).toLocaleString()}`;}
-function makeSummary(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const s=`SELLER APPLICATION — MolBhao Store\nShop: ${v('shop')}\nOwner: ${v('owner')}\nMobile: ${v('phone')}\nEmail: ${v('email')||'-'}\nCity: ${v('city')}\nCategory: ${v('cat')}\nPayout: ${v('pay')}\nCommission: category rate as per table on the Sell page.`;const el=document.getElementById('summary');el.style.display='block';el.textContent=s+"\n\n▲ Ye summary copy karke humein bhej dein — verification ke baad dukaan live kar di jayegi.";}
+function makeSummary(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const s=`SELLER APPLICATION — PriceVista Store\nShop: ${v('shop')}\nOwner: ${v('owner')}\nMobile: ${v('phone')}\nEmail: ${v('email')||'-'}\nCity: ${v('city')}\nCategory: ${v('cat')}\nPayout: ${v('pay')}\nCommission: category rate as per table on the Sell page.`;const el=document.getElementById('summary');el.style.display='block';el.textContent=s+"\n\n▲ Ye summary copy karke humein bhej dein — verification ke baad dukaan live kar di jayegi.";}
 </script><script src="../../lang.js"></script>
 </body></html>
