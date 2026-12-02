@@ -304,17 +304,49 @@
   var DATA = (typeof window.PVA_DATA !== "undefined") ? window.PVA_DATA :
              (typeof PVA_DATA !== "undefined" ? PVA_DATA : null);
 
-  var LANGMAP = { en: "en-US", ur: "ur-PK", ar: "ar-SA", es: "es-ES", hi: "hi-IN", fr: "fr-FR",
+  var LANGMAP = { en: "en-US", ur: "ur-PK", "ur-rom": "ur-PK", ar: "ar-SA", es: "es-ES", hi: "hi-IN", fr: "fr-FR",
                   de: "de-DE", pt: "pt-PT", ru: "ru-RU", id: "id-ID" };
-  function siteLangCode() {
+  function siteLangKey() {
     var l = null;
     try { l = localStorage.getItem("mb-lang"); } catch (e) {}
-    if (!l) l = (document.documentElement.lang || navigator.language || "en").slice(0, 2).toLowerCase();
-    return LANGMAP[l] || "en-US";
+    if (l && LANGMAP[l]) return l;
+    var nav = (document.documentElement.lang || navigator.language || "en").slice(0, 2).toLowerCase();
+    return LANGMAP[nav] ? nav : "en";
+  }
+  function siteLangCode() {
+    return LANGMAP[siteLangKey()] || "en-US";
   }
 
+  /* Welcome message on first open — in the site's current language (the
+     lang.js selection, which auto-detects the visitor's browser language). */
+  var WELCOME = {
+    en: "Welcome to PriceVista! I can help you shop — ask me a price, find the cheapest product, or say a category. Type, or tap 🎤 and speak.",
+    ur: "PriceVista mein khush aamdeed! Main aap ki shopping mein madad kar sakta hoon — kisi product ki price poochein, sab se sasta product dhoondhein, ya kisi category ka naam lein. Likhein, ya 🎤 dabaa kar bol dein.",
+    "ur-rom": "Welcome to PriceVista! Main aap ki shopping mein madad kar sakta hoon — price poochho, sab se sasta product dhoondho, ya category ka naam lo. Type karo, ya 🎤 dabaa kar bol do.",
+    ar: "مرحباً بك في PriceVista! يمكنني مساعدتك في التسوق — اسألني عن سعر أي منتج، أو ابحث عن الأرخص، أو اذكر فئة. اكتب أو اضغط 🎤 وتحدث.",
+    es: "¡Bienvenido a PriceVista! Puedo ayudarte a comprar: pregúntame un precio, encuentra el producto más barato o di una categoría. Escribe o toca 🎤 y habla.",
+    hi: "PriceVista में आपका स्वागत है! मैं आपकी खरीदारी में मदद कर सकता हूँ — किसी उत्पाद की कीमत पूछें, सबसे सस्ता उत्पाद खोजें, या कोई श्रेणी बताएं। लिखें, या 🎤 दबाकर बोलें।",
+    fr: "Bienvenue sur PriceVista ! Je peux vous aider à acheter : demandez-moi un prix, trouvez le produit le moins cher ou dites une catégorie. Écrivez, ou touchez 🎤 et parlez.",
+    de: "Willkommen bei PriceVista! Ich helfe Ihnen beim Einkaufen — fragen Sie mich nach einem Preis, finden Sie das günstigste Produkt oder nennen Sie eine Kategorie. Tippen Sie, oder tippen Sie auf 🎤 und sprechen Sie.",
+    pt: "Bem-vindo à PriceVista! Posso ajudar nas suas compras — pergunte-me um preço, encontre o produto mais barato ou diga uma categoria. Escreva, ou toque em 🎤 e fale.",
+    ru: "Добро пожаловать в PriceVista! Я помогу с покупками — спросите цену товара, найдите самый дешёвый вариант или назовите категорию. Напишите или нажмите 🎤 и говорите.",
+    id: "Selamat datang di PriceVista! Saya bisa membantu Anda berbelanja — tanyakan harga produk, temukan produk termurah, atau sebutkan kategori. Ketik, atau ketuk 🎤 dan bicara."
+  };
+
+  /* Suggestion chips: [label shown, query sent to the brain]. The brain
+     understands English and Roman Urdu, so non-English labels send the
+     equivalent Roman Urdu / English query. */
+  var CHIPSETS = {
+    en: [["Cheapest earbuds?", "Cheapest earbuds?"], ["Show me shoes", "Show me shoes"],
+         ["How do I order?", "How do I order?"], ["Compare Samsung phone prices", "Compare Samsung phone prices"]],
+    "ur-rom": [["Sab se saste earbuds?", "Sab se saste earbuds?"], ["Shoes dikhao", "Shoes dikhao"],
+         ["Order kaise karoon?", "Order kaise karoon?"], ["Samsung phone ki prices compare karein", "Samsung phone ki prices compare karein"]],
+    ur: [["سستے ترین ایئربڈز؟", "Sab se saste earbuds?"], ["جوتے دکھائیں", "Shoes dikhao"],
+         ["آرڈر کیسے کروں؟", "Order kaise karoon?"], ["سام سنگ فون کی قیمتوں کا موازنہ کریں", "Samsung phone ki prices compare karein"]]
+  };
+
   var CSS = [
-    ".pva-panel{position:fixed;right:18px;bottom:88px;z-index:9999;width:min(384px,94vw);height:min(580px,80vh);display:none;flex-direction:column;background:#F7F7F8;border:1px solid #E7E7EE;border-radius:18px;box-shadow:0 24px 60px rgba(10,22,51,.28),0 4px 14px rgba(16,16,40,.10);overflow:hidden;font-family:inherit}",
+    ".pva-panel{position:fixed;right:18px;bottom:88px;z-index:9999;width:min(384px,94vw);height:min(580px,80vh);max-height:calc(100dvh - 96px);display:none;flex-direction:column;background:#F7F7F8;border:1px solid #E7E7EE;border-radius:18px;box-shadow:0 24px 60px rgba(10,22,51,.28),0 4px 14px rgba(16,16,40,.10);overflow:hidden;font-family:inherit}",
     ".pva-panel.open{display:flex}",
     ".pva-head{background:#0A1633;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}",
     ".pva-head-t{display:flex;align-items:center;gap:9px;flex:1;min-width:0}",
@@ -338,7 +370,7 @@
     ".pva-msgs .pv-row{padding:9px 12px}",
     ".pva-msgs .pv-row-store{min-width:74px;font-size:.88rem}",
     ".pva-chips{display:flex;gap:8px;padding:0 12px 10px;flex-wrap:wrap}",
-    ".pva-chip{background:#fff;border:1px solid #C9D6F2;color:#0A1633;font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;font-family:inherit}",
+    ".pva-chip{background:#fff;border:1px solid #C9D6F2;color:#0A1633;font-size:.8rem;font-weight:600;padding:10px 14px;min-height:40px;border-radius:999px;cursor:pointer;font-family:inherit}",
     ".pva-chip:hover{border-color:#2E7CF6;color:#2E7CF6}",
     ".pva-inputrow{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #E7E7EE;align-items:center}",
     ".pva-inputrow input{flex:1;min-width:0;padding:11px 13px;border:1px solid #E7E7EE;border-radius:999px;font-family:inherit;font-size:.92rem;outline:none}",
@@ -461,11 +493,11 @@
     answer(t);
   }
 
-  var CHIPS = ["Cheapest earbuds?", "Show me shoes", "How do I order?", "Compare Samsung phone prices"];
+  var CHIPS = CHIPSETS[siteLangKey()] || CHIPSETS.en;
   CHIPS.forEach(function (c) {
     var b = document.createElement("button");
-    b.type = "button"; b.className = "pva-chip"; b.textContent = c;
-    b.addEventListener("click", function () { send(c); });
+    b.type = "button"; b.className = "pva-chip"; b.textContent = c[0];
+    b.addEventListener("click", function () { send(c[1]); });
     chipsEl.appendChild(b);
   });
 
@@ -516,11 +548,8 @@
   function greet() {
     if (greeted) return;
     greeted = true;
-    var ur = siteLangCode().indexOf("ur") === 0;
-    var g = ur ?
-      "Assalam-o-Alaikum! Main PriceVista Assistant hoon — is site ka rule-based helper. Kisi product ki price poochein, sab se sasta option dhoondhein, ya order ka tareeqa samjhein. Type karein ya 🎤 dabaa kar bol dein." :
-      "Hello! I am the PriceVista Assistant — this site's built-in helper. Ask me any product's listed price, find the cheapest option in a category, or ask how ordering works. Type, or tap 🎤 and speak.";
-    var d = addMsg("bot", pvaEsc(g));
+    var g = WELCOME[siteLangKey()] || WELCOME.en;
+    addMsg("bot", pvaEsc(g));
     speak(g);
   }
 

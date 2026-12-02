@@ -57,10 +57,11 @@ form.order input,form.order textarea,form.order select{padding:12px 14px;border:
 <button class="btn" type="submit">Prepare my order →</button>
 <div id="summary"></div>
 <div class="copy-row" id="copyRow">
+<button class="btn-wa" type="button" id="waBtn" onclick="sendOrderWhatsApp()">📲 Send order on WhatsApp</button>
 <button class="btn-ghost" type="button" id="copyBtn" onclick="copySummary()">📋 Copy summary</button>
 <span class="copy-note" id="copyMsg"></span>
 </div>
-<p class="copy-note" style="max-width:760px;margin:12px auto 0">Next step: summary ko copy karke apne paas save kar lein. Hamari team jald isi page par official order contact (WhatsApp) publish karegi — jaise hi contact live hoga, aap ye summary bhej kar apna order start kar sakenge. Total sirf hamari confirmation ke baad, pehle se tay fee ke sath, advance mein liya jayega.</p>
+<p class="copy-note" style="max-width:760px;margin:12px auto 0">Next step: summary ban jaye to upar wale green button se wo seedha hamare WhatsApp (<span class="pv-wa-num">+92 346 6372056</span>) par bhej dein — ya copy karke save kar lein. Hum total confirm karke payment detail denge. Total sirf hamari confirmation ke baad, pehle se tay fee ke sath, advance mein liya jayega.</p>
 </form>
 
 <div class="terms">
@@ -77,7 +78,8 @@ form.order input,form.order textarea,form.order select{padding:12px 14px;border:
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="brand-line"><span class="logo-mark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg></span>PriceVista</div>
-<nav class="footer-links"><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Use</a></nav>
+<nav class="footer-links"><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Use</a>
+      <a href="../../disclosure/">Affiliate Disclosure</a></nav>
 <p class="fine">© 2026 PriceVista.</p>
 </div></footer>
 <script>
@@ -85,8 +87,16 @@ function makeSummary(e){e.preventDefault();
 const v=id=>document.getElementById(id).value.trim();
 const s=`ORDER FOR ME — PriceVista Store\n------------------------------\nProduct: ${v('pname')||'(see link)'}\nLink: ${v('plink')}\nQuantity: ${v('cqty')}\nName: ${v('cname')}\nMobile: ${v('cphone')}\nCity: ${v('ccity')}\nAddress: ${v('caddr')}\n------------------------------\nPlease confirm the total (price + delivery + service fee). I will pay in advance after confirmation.`;
 window._pvSummary=s;
-const el=document.getElementById('summary');el.style.display='block';el.textContent=s+"\n\n▲ Neeche wala button dabaa kar ye summary copy kar lein — official order contact (WhatsApp) jald isi page par publish hoga, phir ye summary bhej kar order start hoga. Hum total confirm karke payment detail denge.";
+const el=document.getElementById('summary');el.style.display='block';el.textContent=s+"\n\n▲ Neeche wale green button se ye summary hamare WhatsApp par bhej dein — hum total confirm karke payment detail denge.";
 document.getElementById('copyRow').style.display='flex';
+}
+function sendOrderWhatsApp(){
+  const msg=document.getElementById('copyMsg');
+  const t=window._pvSummary||'';
+  if(!t){msg.textContent='Pehle “Prepare my order” dabaa kar summary banayein, phir WhatsApp par bhejein.';return;}
+  const num=(window.PV_CONFIG&&window.PV_CONFIG.whatsapp)||'';
+  if(!num){msg.textContent='WhatsApp number is waqt available nahi — summary copy karke save kar lein.';return;}
+  window.open('https://wa.me/'+num+'?text='+encodeURIComponent(t),'_blank','noopener');
 }
 function copySummary(){
   const t=window._pvSummary||'';
@@ -98,5 +108,6 @@ function copySummary(){
 </script>
 <script src="../../lang.js"></script>
 <script src="../../pvx.js"></script>
+<script src="../../pv-config.js"></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='../../';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open PriceVista Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(46,124,246,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='../../assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 </body></html>
