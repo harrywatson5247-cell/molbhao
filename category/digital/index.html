@@ -19,6 +19,24 @@
 .pv-links:empty{display:none}
 .pv-fbicon{display:flex;align-items:center;justify-content:center;height:175px;font-size:4rem;background:#fff;border:1px solid var(--line);border-radius:14px}
 </style>
+<style>
+.pv-shop-sec{padding-top:26px;padding-bottom:2px}
+.pv-shop-head{text-align:center;max-width:720px;margin:0 auto 22px}
+.pv-shop-head h2{font-size:1.55rem;letter-spacing:-.01em;margin:10px 0 8px}
+.pv-shop-head p{color:var(--muted)}
+.pv-shop-pill{display:inline-block;background:linear-gradient(120deg,#F5B301,#FFCE54);color:#3A2A00;font-weight:800;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.pv-shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.pv-shop-grid{grid-template-columns:1fr}}
+.pv-shop-card{background:#fff;border:1.5px solid #F0C75E;border-radius:18px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.pv-shop-card h3{font-size:1.15rem}
+.pv-shop-card p{color:var(--muted);font-size:.94rem;flex:1}
+.pv-shop-custom{margin-top:16px;background:linear-gradient(135deg,#FFF8E6,#FFF3D1);border:1.5px solid #F0C75E;border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.pv-shop-custom h3{font-size:1.25rem;margin-bottom:8px}
+.pv-shop-custom p{color:#5C4A12;max-width:760px}
+.pv-shop-steps{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 18px;padding:0;list-style:none}
+.pv-shop-steps li{background:#fff;border:1px solid #F0C75E;border-radius:999px;padding:7px 14px;font-size:.9rem;font-weight:600}
+.pv-shop-ctas{display:flex;flex-wrap:wrap;gap:10px}
+</style>
 </head>
 <body id="top">
 
@@ -46,6 +64,48 @@
       <p>Gift cards, software licences and game points — delivered digitally — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to see every store's price first.</p>
     </div>
   </div>
+  <section class="section pv-shop-sec" aria-label="Our own digital shop">
+    <div class="wrap">
+      <div class="pv-shop-head">
+        <span class="pv-shop-pill">Our Shop</span>
+        <h2>🛍️ Our Own Digital Shop — Harry's Printables &amp; Decor</h2>
+        <p>This is PriceVista's own shop for digital products — printable wall art, coloring books &amp; pages, digital stickers, planners, gift tags &amp; cards. Everything is an instant download: buy, download, print — no waiting for delivery.</p>
+      </div>
+      <div class="pv-shop-grid">
+        <div class="pv-shop-card">
+          <span class="pv-shop-pill">Our Shop</span>
+          <h3>Payhip</h3>
+          <p>Printables, wall art, coloring books &amp; stickers — instant download.</p>
+          <a class="btn" href="https://payhip.com/HarrysPrintablesDecor" target="_blank" rel="noopener">Visit Shop →</a>
+        </div>
+        <div class="pv-shop-card">
+          <span class="pv-shop-pill">Our Shop</span>
+          <h3>Gumroad</h3>
+          <p>Digital products &amp; printables on Gumroad.</p>
+          <a class="btn" href="https://watsonharry5.gumroad.com" target="_blank" rel="noopener">Visit Shop →</a>
+        </div>
+        <div class="pv-shop-card">
+          <span class="pv-shop-pill">Our Shop</span>
+          <h3>Creative Market</h3>
+          <p>Design assets &amp; printables on Creative Market.</p>
+          <a class="btn" href="https://creativemarket.com/users/harrysprintablesdecor" target="_blank" rel="noopener">Visit Shop →</a>
+        </div>
+      </div>
+      <div class="pv-shop-custom">
+        <h3>✨ Need Something Custom? We Make Digital Products to Order</h3>
+        <p>We also make custom digital products to order — custom wall art, a personalized planner, custom coloring pages, business printables — just tell us what you need.</p>
+        <ol class="pv-shop-steps">
+          <li><strong>Step 1:</strong> Send your requirement on WhatsApp</li>
+          <li><strong>Step 2:</strong> Design + price are confirmed with you first</li>
+          <li><strong>Step 3:</strong> On your approval, the final file is delivered</li>
+        </ol>
+        <div class="pv-shop-ctas">
+          <a class="btn btn-wa" href="https://wa.me/923466372056?text=Hello%21%20I%20want%20to%20order%20a%20custom%20digital%20product.%20Details%3A%20%28product%20type%20%2F%20size%20%2F%20theme%20%E2%80%94%20write%20here%29" target="_blank" rel="noopener">📲 Order on WhatsApp</a>
+          <a class="btn-ghost" href="mailto:harrywatson5247@gmail.com?subject=Custom%20Digital%20Product%20Order&body=Hello%21%20I%20want%20to%20order%20a%20custom%20digital%20product.%20Details%3A%20%28product%20type%20%2F%20size%20%2F%20theme%20%E2%80%94%20write%20here%29">✉️ Order by Email</a>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="section" style="padding-top:16px">
     <div class="wrap">
       <div class="pv-subchips" role="group" aria-label="Filter by sub-category">

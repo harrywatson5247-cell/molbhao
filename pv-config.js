@@ -9,13 +9,23 @@
                     calendar, "off" disables festival themes, or force one:
                     christmas | newyear | ramadan | eid-fitr | eid-adha |
                     diwali | halloween | valentines | pk-day | blackfriday
+   shops:           the owner's own digital storefronts ("Harry's Printables
+                    & Decor"), shown on the Digital Products category page.
+                    Keep in sync with the SHOP_* constants in
+                    pricevista_products/build_category_pages.py, which bakes
+                    the same URLs into that page at build time.
    ========================================================================== */
 window.PV_CONFIG = {
   whatsapp: "923466372056",
   whatsappDisplay: "+92 346 6372056",
   email: "harrywatson5247@gmail.com",
   waWelcome: "Assalam-o-Alaikum! I visited PriceVista and I need help with a product.",
-  festival: "auto"
+  festival: "auto",
+  shops: {
+    payhip: "https://payhip.com/HarrysPrintablesDecor",
+    gumroad: "https://watsonharry5.gumroad.com",
+    creativemarket: "https://creativemarket.com/users/harrysprintablesdecor"
+  }
 };
 
 /* Global widgets driven by the config above:
