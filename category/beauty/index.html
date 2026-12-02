@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Best Beauty — Compare Prices | PriceVista</title>
-<meta name="description" content="Compare prices on hair dryers and skincare sets — real products with listed prices from merchant catalogues, checked 1 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
+<meta name="description" content="Compare prices on hair dryers and skincare sets — real products with listed prices from merchant catalogues, checked 1–2 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
 <link rel="stylesheet" href="../../style.css">
 <style>
 .pv-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
@@ -43,106 +43,224 @@
     <div class="page-head">
       <p class="crumb"><a href="../../">Home</a> › <a href="../../#categories">Categories</a> › Beauty</p>
       <h1>Best Beauty</h1>
-      <p>Hair dryers and skincare sets — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to check the live price at 6 stores first.</p>
+      <p>Hair dryers and skincare sets — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to see every store's price first.</p>
     </div>
   </div>
   <section class="section" style="padding-top:16px">
     <div class="wrap">
-      <div class="grid">
-        <div class="card">
+      <div class="pv-subchips" role="group" aria-label="Filter by sub-category">
+        <button class="pv-subchip active" type="button" data-sub="" onclick="pvSubFilter(this)">All (16)</button>
+        <button class="pv-subchip" type="button" data-sub="Hair Styling" onclick="pvSubFilter(this)">Hair Styling (6)</button>
+        <button class="pv-subchip" type="button" data-sub="Makeup" onclick="pvSubFilter(this)">Makeup (2)</button>
+        <button class="pv-subchip" type="button" data-sub="Skincare" onclick="pvSubFilter(this)">Skincare (8)</button>
+      </div>
+      <div class="grid" id="pvGrid">
+        <div class="card" data-sub="Hair Styling">
           <img class="pv-img" data-cat="beauty-0" alt="ghd Helios 1875W Advanced Professional Hair Dryer In Black" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
-          <span class="tag">Beauty</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Hair Styling</span>
           <h3>ghd Helios 1875W Professional Hair Dryer</h3>
           <div class="pv-price">$230 <span class="pv-at">at ghd</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $230</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.ghdhair.com/us/hair-dryers/ghd-black-helios-p-497" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(0,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Skincare">
           <img class="pv-img" data-cat="beauty-1" alt="Skin Food Intense Hydration Set - Weleda" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
-          <span class="tag">Beauty</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Skincare</span>
           <h3>Weleda Skin Food Intense Hydration Set</h3>
           <div class="pv-price">$49.02 <span class="pv-at">at Weleda</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $31</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.weleda.com/product/skin-food-intense-hydration-set-g6001" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(1,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Hair Styling">
           <img class="pv-img" data-cat="beauty-2" alt="Dyson Supersonic Professional hair dryer (Bright copper)" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
-          <span class="tag">Beauty</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Hair Styling</span>
           <h3>Dyson Supersonic Professional Hair Dryer</h3>
           <div class="pv-price">$549.99 <span class="pv-at">at Dyson</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.dyson.com/hair-care/professional/hair-dryers/supersonic/bright-copper" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(2,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Skincare">
           <img class="pv-img" data-cat="beauty-3" alt="Skin Food Winter Savior Set - Weleda" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
-          <span class="tag">Beauty</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Skincare</span>
           <h3>Weleda Skin Food Winter Savior Set</h3>
           <div class="pv-price">$21.13 <span class="pv-at">at Weleda</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $21.13</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.weleda.com/product/skin-food-winter-savior-set-g6003" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(3,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Skincare">
           <img class="pv-img" data-cat="beauty-4" alt="Charlotte&#x27;s Hydrating Revival Set - Skincare Kit" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
-          <span class="tag">Beauty</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Skincare</span>
           <h3>Charlotte Tilbury Hydrating Revival Skincare Set</h3>
           <div class="pv-price">$73 <span class="pv-at">at Charlotte Tilbury</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.charlottetilbury.com/us/product/charlottes-hydrating-revival-set" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(4,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Hair Styling">
           <img class="pv-img" data-cat="beauty-5" alt="ghd ghd Air 1600W Professional Hair Dryer" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
-          <span class="tag">Beauty</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Hair Styling</span>
           <h3>ghd Air 1600W Professional Hair Dryer</h3>
           <div class="pv-price">$239 <span class="pv-at">at Sephora</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $230</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.sephora.com/product/air-professional-performance-hairdryer-P378713?country_switch=us&amp;lang=en&amp;skuId=1523489&amp;om_mmc=oth_ig_checkout" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(5,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Skincare">
           <img class="pv-img" data-cat="beauty-6" alt="MARA Sea the Glow® Mara&#x27;s Discovery Skincare Gift Set" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
-          <span class="tag">Beauty</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Skincare</span>
           <h3>MARA Sea the Glow Discovery Skincare Gift Set</h3>
           <div class="pv-price">$60 <span class="pv-at">at Sephora</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $60</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.sephora.com/product/mara-sea-glow-discovery-set-P519225?country_switch=us&amp;lang=en&amp;skuId=2884518&amp;om_mmc=oth_ig_checkout" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(6,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Skincare">
           <img class="pv-img" data-cat="beauty-7" alt="24-HOUR FAST STARTER KIT" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
-          <span class="tag">Beauty</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Skincare</span>
           <h3>DefenAge 24-Hour Fast Starter Kit</h3>
           <div class="pv-price">$19 <span class="pv-at">at Defenage</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://defenage.com/24-hour-starter-original.html?size_option=trial-size-24-hour-fast-starter-kit-2-3-day-supply&amp;fragrance_option=fragrance-free" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(7,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Makeup">
+          <img class="pv-img" data-cat="beauty-8" alt="Luxury Palette - The Vintage Vamp" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Makeup</span>
+          <h3>Luxury Palette - The Vintage Vamp</h3>
+          <div class="pv-price">$43.50 <span class="pv-at">at Charlotte Tilbury</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $43.50</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.charlottetilbury.com/us/product/luxury-palette-the-vintage-vamp?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(8,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Hair Styling">
+          <img class="pv-img" data-cat="beauty-9" alt="ghd Platinum+ Flat Iron (1 Inch Plate) Black" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Hair Styling</span>
+          <h3>ghd Platinum+ Flat Iron (1 Inch Plate) Black</h3>
+          <div class="pv-price">$213.99 <span class="pv-at">at ghd</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">4 stores par hai · from $191.20</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.ghdhair.com/us/flat-irons/ghd-platinum-plus-black-flat-iron-p-453?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(9,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Skincare">
+          <img class="pv-img" data-cat="beauty-10" alt="Clarins - V Shaping Facial Lift Contouring Serum - 3.3 Oz. | Face Contour Serum | Defines and Sculpts" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Skincare</span>
+          <h3>Clarins - V Shaping Facial Lift Contouring Serum - 3.3 Oz.</h3>
+          <div class="pv-price">$147 <span class="pv-at">at Clarinsusa</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.clarinsusa.com/en/v-shaping-facial-lift-serum/80074264.html?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(10,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Makeup">
+          <img class="pv-img" data-cat="beauty-11" alt="Matte Revolution Lip Kit - Makeup Kit" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Makeup</span>
+          <h3>Matte Revolution Lip Kit - Makeup Kit</h3>
+          <div class="pv-price">$58.50 <span class="pv-at">at Charlotte Tilbury</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $58.50</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.charlottetilbury.com/us/product/matte-revolution-lip-kit?utm_campaign=igcheckout&amp;utm_term=PT&amp;fbclid=IwAR4E28K_s2gOu7zi5y00qsLgMvma-HgYaGDsr9kusRxFV_3IEDhlycDgP_6vMg_maisc_uOxNBd7NReK8gpdkrviOrA" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(11,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Hair Styling">
+          <img class="pv-img" data-cat="beauty-12" alt="Dyson Corrale™ styler straightener (Prussian Blue/Rich Copper)" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Hair Styling</span>
+          <h3>Dyson Corrale™ styler straightener (Prussian Blue/Rich Copper)</h3>
+          <div class="pv-price">$539.99 <span class="pv-at">at Dyson</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">4 stores par hai · from $329</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.dyson.com/hair-care/hair-straighteners/corrale/blue-copper?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(12,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Skincare">
+          <img class="pv-img" data-cat="beauty-13" alt="Skin Food Head-to-Toe Set - Weleda" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Skincare</span>
+          <h3>Skin Food Head-to-Toe Set - Weleda</h3>
+          <div class="pv-price">$34.18 <span class="pv-at">at Weleda</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.weleda.com/product/skin-food-head-to-toe-set-g6002?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(13,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Hair Styling">
+          <img class="pv-img" data-cat="beauty-14" alt="Babylisspro® Nano Titanium™ Airsquared™ Professional Hair Dryer" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Hair Styling</span>
+          <h3>Babylisspro® Nano Titanium™ Airsquared™ Professional Hair Dryer</h3>
+          <div class="pv-price">$249.99 <span class="pv-at">at Walmart</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.walmart.com/ip/20024608557?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(14,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Skincare">
+          <img class="pv-img" data-cat="beauty-15" alt="Estée Lauder Advanced Night Repair Skincare Gift Set" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">💄</span>
+          <span class="tag">Beauty</span><span class="tag pv-subtag">Skincare</span>
+          <h3>Estée Lauder Advanced Night Repair Skincare Gift Set</h3>
+          <div class="pv-price">$180 <span class="pv-at">at Sephora</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $0</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.sephora.com/ca/en/product/anr-skincare-set-P527622?country_switch=ca&amp;lang=en&amp;skuId=3026598&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(15,'cmpOut')">Compare</button>
           </div>
         </div>
       </div>
@@ -150,7 +268,7 @@
       <p style="text-align:center;margin-top:26px"><a class="btn-ghost" href="../../store/">See all 36 categories in the Store →</a></p>
     </div>
   </section>
-  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
+  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1–2 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
 </main>
 
 <div class="pv-modal" id="pvSigninModal" role="dialog" aria-modal="true" aria-labelledby="pvSigninTitle">
@@ -174,9 +292,9 @@
       <a href="../../terms/">Terms of Use</a>
       <a href="../../disclosure/">Affiliate Disclosure</a>
     </nav>
-    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
+    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1–2 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
     <p class="fine">Free tools run 100% in your browser. Your files never leave your device.</p>
-    <p class="fine pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
+    <p class="fine pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
     <p class="fine">© 2026 PriceVista.</p>
   </div>
 </footer>
@@ -190,24 +308,31 @@ const PV_SITES=[
 ["AliExpress",q=>`https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`],
 ["Daraz",q=>`https://www.daraz.pk/catalog/?q=${encodeURIComponent(q)}`]
 ];
-var PVQ=[{"q": "ghd Helios hair dryer", "m": "ghd", "p": "$230", "u": "https://www.ghdhair.com/us/hair-dryers/ghd-black-helios-p-497"}, {"q": "Weleda Skin Food set", "m": "Weleda", "p": "$49.02", "u": "https://www.weleda.com/product/skin-food-intense-hydration-set-g6001"}, {"q": "Dyson Supersonic hair dryer", "m": "Dyson", "p": "$549.99", "u": "https://www.dyson.com/hair-care/professional/hair-dryers/supersonic/bright-copper"}, {"q": "Weleda Skin Food set", "m": "Weleda", "p": "$21.13", "u": "https://www.weleda.com/product/skin-food-winter-savior-set-g6003"}, {"q": "Charlotte Tilbury skincare set", "m": "Charlotte Tilbury", "p": "$73", "u": "https://www.charlottetilbury.com/us/product/charlottes-hydrating-revival-set"}, {"q": "ghd Air hair dryer", "m": "Sephora", "p": "$239", "u": "https://www.sephora.com/product/air-professional-performance-hairdryer-P378713?country_switch=us&lang=en&skuId=1523489&om_mmc=oth_ig_checkout"}, {"q": "MARA skincare gift set", "m": "Sephora", "p": "$60", "u": "https://www.sephora.com/product/mara-sea-glow-discovery-set-P519225?country_switch=us&lang=en&skuId=2884518&om_mmc=oth_ig_checkout"}, {"q": "DefenAge starter kit", "m": "Defenage", "p": "$19", "u": "https://defenage.com/24-hour-starter-original.html?size_option=trial-size-24-hour-fast-starter-kit-2-3-day-supply&fragrance_option=fragrance-free"}];
+var PVQ=[{"q": "ghd Helios hair dryer", "m": "ghd", "p": "$230", "u": "https://www.ghdhair.com/us/hair-dryers/ghd-black-helios-p-497", "d": "2 Dec 2026", "o": [{"m": "Sephora", "p": "$239", "u": "https://www.sephora.com/product/air-professional-performance-hairdryer-P378713?country_switch=us&lang=en&skuId=1523489&om_mmc=oth_ig_checkout&fbclid=IwAR6F2gaD4csaaLRvd7YrG3xlQ06m1lOZfoC9hNh8PDPEDjD23pBkin-YgbeoSQ_maisc_ai6rUPUrRRK6AFST8mRjZg&utm_source=meta&utm_medium=social"}]}, {"q": "Weleda Skin Food set", "m": "Weleda", "p": "$49.02", "u": "https://www.weleda.com/product/skin-food-intense-hydration-set-g6001", "d": "2 Dec 2026", "o": [{"m": "Vogacloset", "p": "$31", "u": "https://vogacloset.com/beauty/skincare/skincare-sets/weleda-weleda-skin-food-glow-gift-set-weleda-skin-food-light-30ml-skin-fo-gsh-mp-wel1xms037.html?fbclid=IwAR6DRQbRFZ2vKcKCpxLvtizK1WRHIDSRnr13jd5xMAkXrH3kynEhH4JgKGlKtQ_maisc_f_hQzLYyQymWcM84PfC4aQ&utm_source=meta&utm_medium=social"}]}, {"q": "Dyson Supersonic hair dryer", "m": "Dyson", "p": "$549.99", "u": "https://www.dyson.com/hair-care/professional/hair-dryers/supersonic/bright-copper", "d": "2 Dec 2026"}, {"q": "Weleda Skin Food set", "m": "Weleda", "p": "$21.13", "u": "https://www.weleda.com/product/skin-food-winter-savior-set-g6003", "d": "2 Dec 2026", "o": [{"m": "Vogacloset", "p": "$31", "u": "https://vogacloset.com/beauty/skincare/skincare-sets/weleda-weleda-skin-food-glow-gift-set-weleda-skin-food-light-30ml-skin-fo-gsh-mp-wel1xms037.html?fbclid=IwAR6DRQbRFZ2vKcKCpxLvtizK1WRHIDSRnr13jd5xMAkXrH3kynEhH4JgKGlKtQ_maisc_f_hQzLYyQymWcM84PfC4aQ&utm_source=meta&utm_medium=social"}]}, {"q": "Charlotte Tilbury skincare set", "m": "Charlotte Tilbury", "p": "$73", "u": "https://www.charlottetilbury.com/us/product/charlottes-hydrating-revival-set", "d": "2 Dec 2026"}, {"q": "ghd Air hair dryer", "m": "Sephora", "p": "$239", "u": "https://www.sephora.com/product/air-professional-performance-hairdryer-P378713?country_switch=us&lang=en&skuId=1523489&om_mmc=oth_ig_checkout", "d": "2 Dec 2026", "o": [{"m": "ghd", "p": "$230", "u": "https://www.ghdhair.com/us/hair-dryers/ghd-black-helios-p-497?fbclid=IwAR4LteDgYKFCYBEFCdD942CHXLsHeDH9Si594y-leGLSEXXWz0HBlyB2KhZpiQ_maisc_gCb2p9SzS5Gk2TpZLw437w&utm_source=meta&utm_medium=social"}]}, {"q": "MARA skincare gift set", "m": "Sephora", "p": "$60", "u": "https://www.sephora.com/product/mara-sea-glow-discovery-set-P519225?country_switch=us&lang=en&skuId=2884518&om_mmc=oth_ig_checkout", "d": "2 Dec 2026", "o": [{"m": "Havenwellwithin", "p": "$60", "u": "https://www.havenwellwithin.com/mara-sea-the-glow-discovery-set/P263760324.html?dwvar_P263760324_color=SEA%20THE%20GLOW&dwvar_P263760324_sizeType=AC&dwvar_P263760324_size=001&cmp=snc-organic-hww-Instagram-ShoppableIG-MARA%20Sea%20the%20Glow%20Discovery%20Set&utm_source=Instagram&utm_medium=organicsocial&utm_campaign=ShoppableIG&utm_content=MARA%20Sea%20the%20Glow%20Discovery%20Set&fbclid=IwAR6xf7xr6naGWxVe_ypxeejw84daQVzNLe33Li6pWFBugGjLt04e9dlJssRL0A_maisc_SlH4Oj9XRN6bnkcB-lmZhA"}]}, {"q": "DefenAge starter kit", "m": "Defenage", "p": "$19", "u": "https://defenage.com/24-hour-starter-original.html?size_option=trial-size-24-hour-fast-starter-kit-2-3-day-supply&fragrance_option=fragrance-free", "d": "2 Dec 2026"}, {"q": "Charlotte Tilbury Luxury Palette Vintage Vamp", "m": "Charlotte Tilbury", "p": "$43.50", "u": "https://www.charlottetilbury.com/us/product/luxury-palette-the-vintage-vamp?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Nordstrom", "p": "$58", "u": "https://www.nordstrom.com/s/3849074?color=THE+VINTAGE+VAMP?utm_source=instagram&utm_medium=social_organic&utm_campaign=2869_j009200_16054&utm_term=social_{{placement}}&utm_channel=up_nd_social_organic&sp_source=instagram&sp_campaign=2869_j009200_16054&&fbclid=IwAR44suCHz_kyi9pb-3TWBBPEXNSzkJhFKpqPEzTTbANoGk6tRfaIfapXI-B2Ng_maisc_klJzmRlNTsGsmLLsD1X02w&utm_source=meta"}]}, {"q": "ghd Platinum+ Flat Iron Black", "m": "ghd", "p": "$213.99", "u": "https://www.ghdhair.com/us/flat-irons/ghd-platinum-plus-black-flat-iron-p-453?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Saloncentric", "p": "$191.20", "u": "https://www.saloncentric.com/2338-99350171495.html?fbclid=IwAR6yPCiztBK-rsDT2F9JtgDNDnaEg4zGspK8YQXTH28MNE5IdqRZqaU3CecUYA_maisc_SB_hdXnGRWS7kR8kIjrcbA&utm_source=meta&utm_medium=social"}, {"m": "Ulta", "p": "$255.20", "u": "https://www.ulta.com/p/platinum-styler-1-flat-iron-xlsImpprod15071259?sku=2534043&rts=72880a6fe2b4&fbclid=IwAR64qe26lmZzYPkNuyEUAQxAbhFrRzp9x4gSgs00aJ5aUqQgQUueV8fLGcz1Rg_maisc_uqO4KUnETGydH8edLiPc2Q&utm_source=meta&utm_medium=social"}, {"m": "Beautyplussalon", "p": "$280.72", "u": "https://www.beautyplussalon.com/ghd-platinum-plus-iron-1-inch-flat-iron-black?utm_source=google&utm_medium=shopping&fbclid=IwAR7qPzc0Ylg6nBD81pKIuEXgH1g7ukr8TorJk9JTBj3Xn_jPKzUF4IV5ueMpgw_maisc_XrJ2jwzRTn68SsNMHsioNg"}]}, {"q": "Clarins Shaping Facial Lift Contouring Serum", "m": "Clarinsusa", "p": "$147", "u": "https://www.clarinsusa.com/en/v-shaping-facial-lift-serum/80074264.html?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Charlotte Tilbury Matte Revolution Lip Kit Makeup", "m": "Charlotte Tilbury", "p": "$58.50", "u": "https://www.charlottetilbury.com/us/product/matte-revolution-lip-kit?utm_campaign=igcheckout&utm_term=PT&fbclid=IwAR4E28K_s2gOu7zi5y00qsLgMvma-HgYaGDsr9kusRxFV_3IEDhlycDgP_6vMg_maisc_uOxNBd7NReK8gpdkrviOrA", "d": "2 Dec 2026", "o": [{"m": "Walmart", "p": "$75.99", "u": "https://www.walmart.com/ip/18643321993?fbclid=IwAR4_bVXe1P8n8wmvwaE6s-rOhJxlL90TA7Fn72JdONjHlqJ0n3m8ESFS6wDB2w_maisc_ZWTgoKNbSe2R0HOPqRcOMQ&utm_source=meta&utm_medium=social"}]}, {"q": "Dyson Corrale styler straightener", "m": "Dyson", "p": "$539.99", "u": "https://www.dyson.com/hair-care/hair-straighteners/corrale/blue-copper?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Sephora", "p": "$329", "u": "https://www.sephora.com/product/corrale-coolshine-hair-styling-straightener-P525295?country_switch=us&lang=en&skuId=3000064&om_mmc=oth_ig_checkout&fbclid=IwAR4ueAUPw72gjMinPruGwdtlA11sSpI4c-Y-BgxOzT2J35YJosjXxs4PD7KBDA_maisc_XNnfml4-QEitp-kG0xnBow&utm_source=meta&utm_medium=social"}, {"m": "Ayoubcomputers", "p": "$351", "u": "https://ayoubcomputers.com/dyson-corrale-styler-straightener-copper-nickel-hs07/?setCurrencyId=1&sku=800413111-01&fbclid=IwAR67EYKR7UC1OUprslsVEYHde85gsm5l9saEy8OwY3s2mdkr4oLPJyKQrsAxLA_maisc_Pv_VJYyJR7q-e07gwWyenA&utm_source=meta&utm_medium=social"}, {"m": "Youneselectric", "p": "$390", "u": "https://youneselectric.com/products/dyson-corrale%E2%84%A2-straightener-bright-copper-bright-nickel?utm_content=Facebook_UA&utm_source=facebook&variant=47339487854819&fbclid=IwAR4_xm-NRwqtqgz8CwZ_uFX26j6yrtLvwQfxumC2qw9NG6FhH_FGTkENeBI3Ww_maisc_cdh-AS8TT1OP41SrL-kmZQ&utm_medium=social"}]}, {"q": "Weleda Skin Food Head to Toe", "m": "Weleda", "p": "$34.18", "u": "https://www.weleda.com/product/skin-food-head-to-toe-set-g6002?utm_source=meta", "d": "2 Dec 2026"}, {"q": "BaBylissPRO Nano Titanium Airsquared Professional Hair", "m": "Walmart", "p": "$249.99", "u": "https://www.walmart.com/ip/20024608557?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Estée Lauder Advanced Night Repair Skincare Gift", "m": "Sephora", "p": "$180", "u": "https://www.sephora.com/ca/en/product/anr-skincare-set-P527622?country_switch=ca&lang=en&skuId=3026598&utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Boscovs", "p": "$0", "u": "https://www.boscovs.com/product/estee-lauder-advanced-night-repair-skincare-gift-set/983455?cid=SOC:FBEcomm:DPA&utm_source=facebook&utm_medium=social-paid&utm_content=DPA&fbclid=IwAR5GjjoTjQKYYWaXaeHy2TvEYXxwxyJke2JSgRWG5wSDlI55A8d0DJ2kroK3zA_maisc_EiOREWgnQbeI6OOjJ9UFRw"}]}];
 function pvImgFallback(img){
   img.onerror=null;
   img.style.display='none';
   var ic=img.parentNode.querySelector('.pv-fbicon');
   if(ic)ic.style.display='flex';
 }
+function pvPriceNum(s){var m=/([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(s||'');return m?parseFloat(m[1].replace(/,/g,'')):null;}
+function pvOfferList(listed){
+  var all=[{m:listed.m,p:listed.p,u:listed.u}];
+  (listed.o||[]).forEach(function(o){all.push({m:o.m,p:o.p,u:o.u});});
+  var byM={};
+  all.forEach(function(o){var k=(o.m||'').toLowerCase();if(!byM[k]||pvPriceNum(o.p)<pvPriceNum(byM[k].p))byM[k]=o;});
+  return Object.keys(byM).map(function(k){return byM[k];}).sort(function(a,b){return pvPriceNum(a.p)-pvPriceNum(b.p);});
+}
 function pvRowsHTML(q,listed){
-  var listedSite=-1;
-  if(listed){for(var i=0;i<PV_SITES.length;i++){if(PV_SITES[i][0]===listed.m)listedSite=i;}}
   var rows='';
-  if(listed&&listedSite<0){
-    rows+='<div class="pv-row listed"><span class="pv-row-store">'+listed.m+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
+  if(listed){
+    var d=listed.d||'1 Dec 2026';
+    rows+=pvOfferList(listed).map(function(o,i){
+      return '<div class="pv-row listed'+(i===0?' cheapest':'')+'"><span class="pv-row-store">'+o.m+'</span><span class="pv-row-tag">✅ Listed price (checked '+d+')</span><span class="pv-row-price">'+o.p+'</span>'+(i===0?'<span class="pv-cheap">🏆 Cheapest · Sab se sasta</span>':'')+'<a href="'+o.u+'" target="_blank" rel="noopener">Buy →</a></div>';
+    }).join('');
+    rows+='<div class="pv-row-ship">Aur stores par live price dekho:</div>';
   }
-  rows+=PV_SITES.map(function(st,i){
-    if(i===listedSite){
-      return '<div class="pv-row listed"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
-    }
+  rows+=PV_SITES.map(function(st){
     return '<div class="pv-row"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="'+st[1](q)+'" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
   }).join('');
   return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for “'+q+'”</div>'+rows+'<div class="pv-row-ship">Shipping: shown at store</div></div>';
@@ -219,6 +344,17 @@ function pvDeal(i,id){
   const el=document.getElementById(id);
   pvRender(el,PVQ[i].q,PVQ[i]);
   el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function pvSubFilter(btn){
+  var sub=btn.getAttribute('data-sub');
+  var cards=document.querySelectorAll('.card[data-sub]');
+  for(var i=0;i<cards.length;i++){
+    cards[i].style.display=(!sub||cards[i].getAttribute('data-sub')===sub)?'':'none';
+  }
+  var btns=document.querySelectorAll('.pv-subchip');
+  for(var j=0;j<btns.length;j++){btns[j].classList.toggle('active',btns[j]===btn);}
+  var grid=document.getElementById('pvGrid');
+  if(grid)grid.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function pvSignIn(){
   document.getElementById('pvSigninModal').classList.add('open');
@@ -259,7 +395,6 @@ document.addEventListener('keydown',function(e){
 <script src="../../lang.js"></script>
 <script src="../../pvx.js"></script>
 <script src="../../pv-config.js"></script>
-<script src="../../festival.js" defer></script>
 <script src="../../pv-show.js"></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='../../';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open PriceVista Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(46,124,246,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='../../assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 </body>

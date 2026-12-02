@@ -24,6 +24,12 @@ function start(){
   }
   grid.innerHTML=T.items.map(function(p,i){
     var slug=slugOf(p);
+    var stores="";
+    if(p.o&&p.o.length){
+      var all=[p.p].concat(p.o.map(function(o){return o.p;}));
+      var cheap=all.slice().sort(function(a,b){return pvNum(a)-pvNum(b);})[0];
+      stores='<div class="price-note pv-stores">'+(p.o.length+1)+' stores par hai · from '+esc(cheap)+'</div>';
+    }
     return '<div class="card">'
       +'<div class="icon pv-fbicon" style="display:none">'+(EMOJI[slug]||"🛍️")+'</div>'
       +'<img class="pv-img" data-timg="'+esc(p.img)+'" alt="'+esc(p.n)+'" loading="lazy">'
@@ -31,8 +37,9 @@ function start(){
       +'<h3>'+esc(p.n)+'</h3>'
       +'<p class="trend-why">'+esc(p.why)+'</p>'
       +'<div class="pv-price">'+esc(p.p)+' <span class="pv-at">at '+esc(p.m)+'</span></div>'
-      +'<div class="price-note">Listed price · checked '+esc(T.checked)+'</div>'
+      +'<div class="price-note">Listed price · checked '+esc(p.d||T.checked)+'</div>'
       +'<div class="price-note pv-ship">Shipping: shown at store</div>'
+      +stores
       +'<div class="pv-actions">'
       +'<a class="btn btn-sm" href="'+esc(p.u)+'" target="_blank" rel="noopener">View Deal →</a>'
       +'<button class="btn-ghost btn-sm" type="button" onclick="pvTrend('+i+')">Compare</button>'
@@ -64,20 +71,24 @@ function lazyImages(grid){
   },{rootMargin:"700px"});
   io.observe(imgs[0]);
 }
-/* Compare rows for a trending item — same layout as pvRowsHTML on the rest of
-   the site, but with the trending catalogue's own checked date. */
+/* Compare rows for a trending item — same offers-first layout as pvRowsHTML
+   on the rest of the site, with the trending catalogue's own checked date. */
+function pvNum(s){var m=/([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(s||"");return m?parseFloat(m[1].replace(/,/g,"")):null;}
 function rowsHTML(q,listed,checked){
   var sites=window.PV_SITES;
-  var listedSite=-1;
-  if(listed){for(var i=0;i<sites.length;i++){if(sites[i][0]===listed.m)listedSite=i;}}
   var rows="";
-  if(listed&&listedSite<0){
-    rows+='<div class="pv-row listed"><span class="pv-row-store">'+esc(listed.m)+'</span><span class="pv-row-tag">✅ Listed price (checked '+esc(checked)+')</span><span class="pv-row-price">'+esc(listed.p)+'</span><a href="'+esc(listed.u)+'" target="_blank" rel="noopener">View Deal →</a></div>';
+  if(listed){
+    var d=listed.d||checked;
+    var all=[{m:listed.m,p:listed.p,u:listed.u}].concat(listed.o||[]);
+    var byM={};
+    all.forEach(function(o){var k=(o.m||"").toLowerCase();if(!byM[k]||pvNum(o.p)<pvNum(byM[k].p))byM[k]=o;});
+    var offers=Object.keys(byM).map(function(k){return byM[k];}).sort(function(a,b){return pvNum(a.p)-pvNum(b.p);});
+    rows+=offers.map(function(o,i){
+      return '<div class="pv-row listed'+(i===0?" cheapest":"")+'"><span class="pv-row-store">'+esc(o.m)+'</span><span class="pv-row-tag">✅ Listed price (checked '+esc(d)+')</span><span class="pv-row-price">'+esc(o.p)+'</span>'+(i===0?'<span class="pv-cheap">🏆 Cheapest · Sab se sasta</span>':"")+'<a href="'+esc(o.u)+'" target="_blank" rel="noopener">Buy →</a></div>';
+    }).join("");
+    rows+='<div class="pv-row-ship">Aur stores par live price dekho:</div>';
   }
-  rows+=sites.map(function(st,i){
-    if(i===listedSite){
-      return '<div class="pv-row listed"><span class="pv-row-store">'+esc(st[0])+'</span><span class="pv-row-tag">✅ Listed price (checked '+esc(checked)+')</span><span class="pv-row-price">'+esc(listed.p)+'</span><a href="'+esc(listed.u)+'" target="_blank" rel="noopener">View Deal →</a></div>';
-    }
+  rows+=sites.map(function(st){
     return '<div class="pv-row"><span class="pv-row-store">'+esc(st[0])+'</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="'+esc(st[1](q))+'" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
   }).join("");
   return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for “'+esc(q)+'”</div>'+rows+'<div class="pv-row-ship">Shipping: shown at store</div></div>';
@@ -86,7 +97,7 @@ window.pvTrend=function(i){
   var T=window.PV_TRENDING, el=document.getElementById("trendCmp");
   if(!T||!el)return;
   var p=T.items[i];
-  var listed={m:p.m,p:p.p,u:p.u};
+  var listed={m:p.m,p:p.p,u:p.u,o:p.o||null,d:p.d||null};
   if(window.PV_SITES){el.innerHTML=rowsHTML(p.q,listed,T.checked);}
   else if(window.pvRender){window.pvRender(el,p.q,listed);}
   if(window.PVX&&window.PVX.apply)window.PVX.apply(el);

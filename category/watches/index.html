@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Best Watches — Compare Prices | PriceVista</title>
-<meta name="description" content="Compare prices on smartwatches and classic analog watches — real products with listed prices from merchant catalogues, checked 1 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
+<meta name="description" content="Compare prices on smartwatches and classic analog watches — real products with listed prices from merchant catalogues, checked 1–2 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
 <link rel="stylesheet" href="../../style.css">
 <style>
 .pv-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
@@ -43,106 +43,224 @@
     <div class="page-head">
       <p class="crumb"><a href="../../">Home</a> › <a href="../../#categories">Categories</a> › Watches</p>
       <h1>Best Watches</h1>
-      <p>Smartwatches and classic analog watches — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to check the live price at 6 stores first.</p>
+      <p>Smartwatches and classic analog watches — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to see every store's price first.</p>
     </div>
   </div>
   <section class="section" style="padding-top:16px">
     <div class="wrap">
-      <div class="grid">
-        <div class="card">
+      <div class="pv-subchips" role="group" aria-label="Filter by sub-category">
+        <button class="pv-subchip active" type="button" data-sub="" onclick="pvSubFilter(this)">All (16)</button>
+        <button class="pv-subchip" type="button" data-sub="GPS &amp; Sports Watches" onclick="pvSubFilter(this)">GPS &amp; Sports Watches (6)</button>
+        <button class="pv-subchip" type="button" data-sub="Smartwatches" onclick="pvSubFilter(this)">Smartwatches (5)</button>
+        <button class="pv-subchip" type="button" data-sub="Classic &amp; Analog" onclick="pvSubFilter(this)">Classic &amp; Analog (5)</button>
+      </div>
+      <div class="grid" id="pvGrid">
+        <div class="card" data-sub="Smartwatches">
           <img class="pv-img" data-cat="watches-0" alt="Galaxy Watch8 Classic, 46mm in Black, Wifi/Bluetooth" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
-          <span class="tag">Watches</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">Smartwatches</span>
           <h3>Samsung Galaxy Watch8 Classic 46mm</h3>
           <div class="pv-price">$499.99 <span class="pv-at">at Samsung</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">4 stores par hai · from $297</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.samsung.com/us/watches/galaxy-watch8-classic/buy/galaxy-watch8-classic-46mm-black-wi-fi-bluetooth-sku-sm-l500nzkaxaa/" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(0,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="GPS &amp; Sports Watches">
           <img class="pv-img" data-cat="watches-1" alt="Garmin - Forerunner 245 GPS Heart Rate Monitor Running Smartwatch - Slate" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
-          <span class="tag">Watches</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">GPS &amp; Sports Watches</span>
           <h3>Garmin Forerunner 245 GPS Running Watch</h3>
           <div class="pv-price">$299.99 <span class="pv-at">at Dell</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.dell.com/en-us/shop/garmin-forerunner-245-gps-heart-rate-monitor-running-smartwatch-slate/apd/aa705914/wearable-lifestyle-technology" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(1,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="GPS &amp; Sports Watches">
           <img class="pv-img" data-cat="watches-2" alt="Garmin - Forerunner 70 GPS Smartwatch 43 mm Fiber-Reinforced polymer - Cool Lavender - (2026)" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
-          <span class="tag">Watches</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">GPS &amp; Sports Watches</span>
           <h3>Garmin Forerunner 70 GPS Smartwatch 43mm</h3>
           <div class="pv-price">$249.99 <span class="pv-at">at Best Buy</span></div>
           <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $199.99</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bestbuy.com/product/garmin-forerunner-70-gps-smartwatch-43-mm-fiber-reinforced-polymer-cool-lavender-2026/JXF9YFVRP6/sku/12898826?fs=tpchsh" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(2,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Classic &amp; Analog">
           <img class="pv-img" data-cat="watches-3" alt="SLIM ELEANOR WATCH" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
-          <span class="tag">Watches</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">Classic &amp; Analog</span>
           <h3>Tory Burch Slim Eleanor Watch</h3>
           <div class="pv-price">$390 <span class="pv-at">at Tory Burch</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $210</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.toryburch.com/en-us/watches/strap-watches/slim-eleanor-watch/TBW1153.html?color=000" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(3,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="GPS &amp; Sports Watches">
           <img class="pv-img" data-cat="watches-4" alt="Garmin Forerunner 45 - GPS/GLONASS/Galileo watch - running 1.04-inch" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
-          <span class="tag">Watches</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">GPS &amp; Sports Watches</span>
           <h3>Garmin Forerunner 45 GPS Running Watch</h3>
           <div class="pv-price">$199.99 <span class="pv-at">at Dell</span></div>
           <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.dell.com/en-us/shop/garmin-forerunner-45-gps-glonass-galileo-watch-running-104-inch/apd/aa705908/wearable-lifestyle-technology" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(4,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Classic &amp; Analog">
           <img class="pv-img" data-cat="watches-5" alt="Casio - Women’s Tone Stainless Steel Analog Watch with Champagne Dial - LTP-1275G-9A - Gold" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
-          <span class="tag">Watches</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">Classic &amp; Analog</span>
           <h3>Casio Women&#x27;s Stainless Steel Analog Watch — Gold</h3>
           <div class="pv-price">$72.95 <span class="pv-at">at Best Buy</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $54.95</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bestbuy.com/product/casio-womens-tone-stainless-steel-analog-watch-with-champagne-dial-ltp-1275g-9a-gold/CGRRT6XSJ6/sku/12006459?fs=tpe86q" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(5,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Smartwatches">
           <img class="pv-img" data-cat="watches-6" alt="TAG Heuer Connected Calibre E5 45 mm Watch" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
-          <span class="tag">Watches</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">Smartwatches</span>
           <h3>TAG Heuer Connected Calibre E5 45mm Watch</h3>
           <div class="pv-price">$2,450 <span class="pv-at">at TAG Heuer</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $1,950</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.tagheuer.com/us/en/smartwatches/collections/tag-heuer-connected/45-mm/SBT8A80.BT6293.html" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(6,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Classic &amp; Analog">
           <img class="pv-img" data-cat="watches-7" alt="Casio - Women’s Stainless Steel Analog Watch White Dial - LTP-V004G-7BUDF - Gold" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
-          <span class="tag">Watches</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">Classic &amp; Analog</span>
           <h3>Casio Women&#x27;s Stainless Steel Analog Watch — White Dial</h3>
           <div class="pv-price">$67.95 <span class="pv-at">at Best Buy</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $54.95</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bestbuy.com/product/casio-womens-stainless-steel-analog-watch-white-dial-ltp-v004g-7budf-gold/CGRRTS2HT4/sku/12523965?fs=tpedm5" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(7,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Smartwatches">
+          <img class="pv-img" data-cat="watches-8" alt="Samsung Galaxy Watch9, 40 mm, Bluetooth in Graphite" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">Smartwatches</span>
+          <h3>Samsung Galaxy Watch9, 40 mm, Bluetooth in Graphite</h3>
+          <div class="pv-price">$379.99 <span class="pv-at">at Samsung</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $355</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.samsung.com/us/watches/galaxy-watch9/buy/galaxy-watch9-40mm-graphite-bluetooth-sku-sm-l340nzkdxaa/?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(8,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="GPS &amp; Sports Watches">
+          <img class="pv-img" data-cat="watches-9" alt="TOZO - GPS Smart Watch (Men Women) (Android iOS) 1.43&quot; AMOLED,15-Day Battery,100+ Sports Modes,Sleep/Health,Calls/Message,5ATM - Black - (2026)" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">GPS &amp; Sports Watches</span>
+          <h3>TOZO - GPS Smart Watch (Men Women) (Android iOS) 1.43&quot;</h3>
+          <div class="pv-price">$69.99 <span class="pv-at">at Best Buy</span></div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.bestbuy.com/product/tozo-gps-smart-watch-men-women-android-ios-1-43-amoled15-day-battery100-sports-modessleep-healthcalls-message5atm-black-2026/J3GWX6QFCJ/sku/13190451?utm_medium=feed&amp;fs=tpc6f3" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(9,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Classic &amp; Analog">
+          <img class="pv-img" data-cat="watches-10" alt="LONGINES MINI DOLCEVITA 21.5mm, quartz watch, stainless steel, silver &quot;flinqué&quot; dial, leather strap, woman" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">Classic &amp; Analog</span>
+          <h3>LONGINES MINI DOLCEVITA 21.5mm, quartz watch, stainless steel</h3>
+          <div class="pv-price">$4,300 <span class="pv-at">at Longines</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.longines.com/en-us/p/watch-longines-mini-dolcevita-l5-200-0-71-0?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(10,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Smartwatches">
+          <img class="pv-img" data-cat="watches-11" alt="Health Monitor SmartWatch" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">Smartwatches</span>
+          <h3>Health Monitor SmartWatch</h3>
+          <div class="pv-price">$62.99 <span class="pv-at">at Sharperimage</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $62.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://sharperimage.com/products/health-monitor-smartwatch?&amp;pc=FB30&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(11,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="GPS &amp; Sports Watches">
+          <img class="pv-img" data-cat="watches-12" alt="Amazfit Active Max GPS Smartwatch with 4GB Storage and Fitness Tracking - Black" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">GPS &amp; Sports Watches</span>
+          <h3>Amazfit Active Max GPS Smartwatch with 4GB Storage and Fitness</h3>
+          <div class="pv-price">$139.99 <span class="pv-at">at Target</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.target.com/p/amazfit-active-max-smartwatch/-/A-95286218?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(12,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Classic &amp; Analog">
+          <img class="pv-img" data-cat="watches-13" alt="LONGINES DOLCEVITA 27.7mm, automatic watch, stainless steel, silver &quot;flinqué&quot; dial, leather strap, man" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">Classic &amp; Analog</span>
+          <h3>LONGINES DOLCEVITA 27.7mm, automatic watch, stainless steel</h3>
+          <div class="pv-price">$2,000 <span class="pv-at">at Longines</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $2,000</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.longines.com/en-us/p/watch-longines-dolcevita-l5-757-4-71-0?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(13,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Smartwatches">
+          <img class="pv-img" data-cat="watches-14" alt="KOSPET MAGIC P10 Smartwatch" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">Smartwatches</span>
+          <h3>KOSPET MAGIC P10 Smartwatch</h3>
+          <div class="pv-price">$99.99 <span class="pv-at">at Kospet</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://kospet.com/products/magic-p10-smartwatch?variant=46995815825667&amp;utm_campaign=meta_catalog&amp;fbclid=IwAR528UGs2OMG6JjbiJ-2LiI1RjchMuodBGLJ43Sczh81mtATj3JyMu3pIBDeLQ_maisc_DSrg4R3aQl-hO0QnGvNVWw" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(14,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="GPS &amp; Sports Watches">
+          <img class="pv-img" data-cat="watches-15" alt="COROS Apex 2 GPS Watch" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">⌚</span>
+          <span class="tag">Watches</span><span class="tag pv-subtag">GPS &amp; Sports Watches</span>
+          <h3>COROS Apex 2 GPS Watch</h3>
+          <div class="pv-price">$349 <span class="pv-at">at Fleetfeet</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.fleetfeet.com/products/coros-apex-2-gps-watch?sku=WAPX2-BLK&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(15,'cmpOut')">Compare</button>
           </div>
         </div>
       </div>
@@ -150,7 +268,7 @@
       <p style="text-align:center;margin-top:26px"><a class="btn-ghost" href="../../store/">See all 36 categories in the Store →</a></p>
     </div>
   </section>
-  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
+  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1–2 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
 </main>
 
 <div class="pv-modal" id="pvSigninModal" role="dialog" aria-modal="true" aria-labelledby="pvSigninTitle">
@@ -174,9 +292,9 @@
       <a href="../../terms/">Terms of Use</a>
       <a href="../../disclosure/">Affiliate Disclosure</a>
     </nav>
-    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
+    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1–2 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
     <p class="fine">Free tools run 100% in your browser. Your files never leave your device.</p>
-    <p class="fine pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
+    <p class="fine pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
     <p class="fine">© 2026 PriceVista.</p>
   </div>
 </footer>
@@ -190,24 +308,31 @@ const PV_SITES=[
 ["AliExpress",q=>`https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`],
 ["Daraz",q=>`https://www.daraz.pk/catalog/?q=${encodeURIComponent(q)}`]
 ];
-var PVQ=[{"q": "Samsung Galaxy Watch8 Classic", "m": "Samsung", "p": "$499.99", "u": "https://www.samsung.com/us/watches/galaxy-watch8-classic/buy/galaxy-watch8-classic-46mm-black-wi-fi-bluetooth-sku-sm-l500nzkaxaa/"}, {"q": "Garmin Forerunner 245", "m": "Dell", "p": "$299.99", "u": "https://www.dell.com/en-us/shop/garmin-forerunner-245-gps-heart-rate-monitor-running-smartwatch-slate/apd/aa705914/wearable-lifestyle-technology"}, {"q": "Garmin Forerunner 70", "m": "Best Buy", "p": "$249.99", "u": "https://www.bestbuy.com/product/garmin-forerunner-70-gps-smartwatch-43-mm-fiber-reinforced-polymer-cool-lavender-2026/JXF9YFVRP6/sku/12898826?fs=tpchsh"}, {"q": "Tory Burch Eleanor watch", "m": "Tory Burch", "p": "$390", "u": "https://www.toryburch.com/en-us/watches/strap-watches/slim-eleanor-watch/TBW1153.html?color=000"}, {"q": "Garmin Forerunner 45", "m": "Dell", "p": "$199.99", "u": "https://www.dell.com/en-us/shop/garmin-forerunner-45-gps-glonass-galileo-watch-running-104-inch/apd/aa705908/wearable-lifestyle-technology"}, {"q": "Casio women analog watch", "m": "Best Buy", "p": "$72.95", "u": "https://www.bestbuy.com/product/casio-womens-tone-stainless-steel-analog-watch-with-champagne-dial-ltp-1275g-9a-gold/CGRRT6XSJ6/sku/12006459?fs=tpe86q"}, {"q": "TAG Heuer Connected E5", "m": "TAG Heuer", "p": "$2,450", "u": "https://www.tagheuer.com/us/en/smartwatches/collections/tag-heuer-connected/45-mm/SBT8A80.BT6293.html"}, {"q": "Casio women analog watch", "m": "Best Buy", "p": "$67.95", "u": "https://www.bestbuy.com/product/casio-womens-stainless-steel-analog-watch-white-dial-ltp-v004g-7budf-gold/CGRRTS2HT4/sku/12523965?fs=tpedm5"}];
+var PVQ=[{"q": "Samsung Galaxy Watch8 Classic", "m": "Samsung", "p": "$499.99", "u": "https://www.samsung.com/us/watches/galaxy-watch8-classic/buy/galaxy-watch8-classic-46mm-black-wi-fi-bluetooth-sku-sm-l500nzkaxaa/", "d": "2 Dec 2026", "o": [{"m": "Ayoubcomputers", "p": "$297", "u": "https://ayoubcomputers.com/samsung-galaxy-watch8-classic-46mm-bluetooth-white-sm-l500nzwaasa-sd25-k/?setCurrencyId=1&sku=4675820142102&fbclid=IwAR7_fQNPushaMichYHlMCryhRRGow6Yn_h2axb6HaZu1fN-Zl3ESIyy_qLnoYg_maisc_NgH6bohUQ9m78b-uLPCg9Q&utm_source=meta&utm_medium=social"}, {"m": "Kaystore", "p": "$350", "u": "https://kaystore.com/product/samsung-galaxy-watch8-classic/?fbclid=IwAR6Sf1tqcZ7dYkVUD1K9k3z0_F4ses3OVbFLt2mq5ZZzViW3ZLqTVWkYRXm-_A_maisc_igvn7YGgRcmPH-IIxnKXmQ&utm_source=meta&utm_medium=social"}, {"m": "Macy's", "p": "$409", "u": "https://www.macys.com/shop/product/samsung-galaxy-watch8-classic-stainless-steel-smartwatch-46mm-bt-2025-sm-l500nzwaxaa?ID=26857156&swatchColor=White&fbclid=IwAR6kQwMyKykI3qzw0WMYvWONANkQ3iE_RGStDRDED4HqTOj1Oso46OnqgaTS_A_maisc_VuuPnNnETfSnqNo89iMypw&utm_source=meta&utm_medium=social"}]}, {"q": "Garmin Forerunner 245", "m": "Dell", "p": "$299.99", "u": "https://www.dell.com/en-us/shop/garmin-forerunner-245-gps-heart-rate-monitor-running-smartwatch-slate/apd/aa705914/wearable-lifestyle-technology", "d": "2 Dec 2026"}, {"q": "Garmin Forerunner 70", "m": "Best Buy", "p": "$249.99", "u": "https://www.bestbuy.com/product/garmin-forerunner-70-gps-smartwatch-43-mm-fiber-reinforced-polymer-cool-lavender-2026/JXF9YFVRP6/sku/12898826?fs=tpchsh", "d": "1 Dec 2026", "o": [{"m": "Garmin", "p": "$199.99", "u": "https://www.garmin.com/en-US/p/1941179/pn/010-04307-05/?fbclid=IwAR58gM2GmBBnZZ6iw4IXxU1SBLh9rb7R_oKvYTJEOnkRcJoi5zJJjjTPXRC3UQ_maisc_1AUwQArrSQejOvSQsSmd2w&utm_source=meta&utm_medium=social"}]}, {"q": "Tory Burch Eleanor watch", "m": "Tory Burch", "p": "$390", "u": "https://www.toryburch.com/en-us/watches/strap-watches/slim-eleanor-watch/TBW1153.html?color=000", "d": "2 Dec 2026", "o": [{"m": "Daydream", "p": "$210", "u": "https://daydream.ing/product/df2adab5-0628-6062-3349-5c4796937a51?optionName=7d02e93e-b591-576b-678c-62cf463ab4f3&from=META_CATALOG&fbclid=IwAR7xhllp-nHkzryZwsdfjCZE6OY8eq-Do9do8bdFlchecnzkWFzsv70qBTg-tw_maisc_Z-ea6mjYR0qmbcMLJd5opQ&utm_source=meta&utm_medium=social"}, {"m": "Bloomingdales", "p": "$390", "u": "https://www.bloomingdales.com/shop/product/tory-burch-the-eleanor-watch-25mm-x-34mm?ID=5711223&pla_country=US&fbclid=IwAR6joGyBR-Wjbl3CKnKDSBrWcw9vhOAVqVEwDak3hDD6dd8t3Vlm12j1Bc_rAg_maisc_giK_u8ShR0GVRHMU5R8WqA&utm_source=meta&utm_medium=social"}]}, {"q": "Garmin Forerunner 45", "m": "Dell", "p": "$199.99", "u": "https://www.dell.com/en-us/shop/garmin-forerunner-45-gps-glonass-galileo-watch-running-104-inch/apd/aa705908/wearable-lifestyle-technology", "d": "1 Dec 2026"}, {"q": "Casio women analog watch", "m": "Best Buy", "p": "$72.95", "u": "https://www.bestbuy.com/product/casio-womens-tone-stainless-steel-analog-watch-with-champagne-dial-ltp-1275g-9a-gold/CGRRT6XSJ6/sku/12006459?fs=tpe86q", "d": "2 Dec 2026", "o": [{"m": "Casio", "p": "$54.95", "u": "https://www.casio.com/us/watches/casio/product.LTP-1215A-7A/?fbclid=IwAR6KkcxDmhDB67xaTWt1pv_pylpoiWalyAwNO9CeYMPLPLnwcj9bozmywKW-rA_maisc_wEMqNcECSjGyd5qiWiGV2w&utm_source=meta&utm_medium=social"}]}, {"q": "TAG Heuer Connected E5", "m": "TAG Heuer", "p": "$2,450", "u": "https://www.tagheuer.com/us/en/smartwatches/collections/tag-heuer-connected/45-mm/SBT8A80.BT6293.html", "d": "2 Dec 2026", "o": [{"m": "Benbridge", "p": "$1,950", "u": "https://www.benbridge.com/jewelry/tag-heuer-connected-calibre-e5-gray-dial-watch-45mm-60135569.html?fbclid=IwAR4vUuSqNHxA_vKRCJx7MxrYiuUQGjHbo2m1sg2B026V77hO2wyqeDjQgbD7oQ_maisc_5Hxh_TQrQ0C1uEFNGVxFMw&utm_source=meta&utm_medium=social"}]}, {"q": "Casio women analog watch", "m": "Best Buy", "p": "$67.95", "u": "https://www.bestbuy.com/product/casio-womens-stainless-steel-analog-watch-white-dial-ltp-v004g-7budf-gold/CGRRTS2HT4/sku/12523965?fs=tpedm5", "d": "2 Dec 2026", "o": [{"m": "Casio", "p": "$54.95", "u": "https://www.casio.com/us/watches/casio/product.LTP-1215A-7A/?fbclid=IwAR6KkcxDmhDB67xaTWt1pv_pylpoiWalyAwNO9CeYMPLPLnwcj9bozmywKW-rA_maisc_wEMqNcECSjGyd5qiWiGV2w&utm_source=meta&utm_medium=social"}]}, {"q": "Samsung Galaxy Watch9 40 mm Bluetooth", "m": "Samsung", "p": "$379.99", "u": "https://www.samsung.com/us/watches/galaxy-watch9/buy/galaxy-watch9-40mm-graphite-bluetooth-sku-sm-l340nzkdxaa/?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Walmart", "p": "$355", "u": "https://www.walmart.com/ip/20388054041?fbclid=IwAR54W5mCQhwhU9Cj3OuY41A_MKlHbgjVsYGt0v0tNQwOvRa5n7DXs6VflIOVcw_maisc_il8ELa5aS9O9aI1fJasGtQ&utm_source=meta&utm_medium=social"}, {"m": "Stienda", "p": "$499", "u": "https://stienda.uy/catalogo/galaxy-watch9-bluetooth-40-mm-black_SM-L340_8806099341893?fbclid=IwAR412zdU-qC57zdqEooM2sK1kaEQ66lO7PDOb8FIvP-RTj4o3148PUcMXitjdA_maisc_WxKpiqWlRBWvyVpFN872gA&utm_source=meta&utm_medium=social"}]}, {"q": "TOZO GPS Smart Watch 43", "m": "Best Buy", "p": "$69.99", "u": "https://www.bestbuy.com/product/tozo-gps-smart-watch-men-women-android-ios-1-43-amoled15-day-battery100-sports-modessleep-healthcalls-message5atm-black-2026/J3GWX6QFCJ/sku/13190451?utm_medium=feed&fs=tpc6f3", "d": "1 Dec 2026"}, {"q": "Longines MINI DOLCEVITA 21 5mm quartz", "m": "Longines", "p": "$4,300", "u": "https://www.longines.com/en-us/p/watch-longines-mini-dolcevita-l5-200-0-71-0?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Sharper Image Health Monitor SmartWatch", "m": "Sharperimage", "p": "$62.99", "u": "https://sharperimage.com/products/health-monitor-smartwatch?&pc=FB30&utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Shop", "p": "$89.99", "u": "https://shop.com/products/9969168974113?utm_source=Meta&utm_medium={{placement}}&utm_campaign={{campaign.id}}&utm_content={{ad.id}}&fbclid=IwAR5NWUCsLkGQFOkFf5qBZZDs6u1V7E_nUk-DHyMAcHh_IyhBNsvBHuT5zq8AEA_maisc_XQrG_3HZS-eQq9CV6Y4SUQ"}]}, {"q": "Amazfit Active Max GPS Smartwatch 4GB", "m": "Target", "p": "$139.99", "u": "https://www.target.com/p/amazfit-active-max-smartwatch/-/A-95286218?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Walmart", "p": "$99", "u": "https://www.walmart.com/ip/20289501112?fbclid=IwAR4Ooht-oHjrQi8vC0-rxBPTIGKe0hOD0apdHP8aExnxh_60dbzgRkVaAVqTKA_maisc_DL1BGu0ATOqMy7SyFcIRcQ&utm_source=meta&utm_medium=social"}]}, {"q": "Longines DOLCEVITA 27 7mm automatic watch", "m": "Longines", "p": "$2,000", "u": "https://www.longines.com/en-us/p/watch-longines-dolcevita-l5-757-4-71-0?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Reeds", "p": "$2,000", "u": "https://www.reeds.com/ladies-longines-dolcevita-27mm-automatic-watch-l57574716-plul57574716.html?fbclid=IwAR4rMv8F9ZC3dSHs_2w4AaSNbOXiHHrJGZuKUSaTsD0kfAA7FjSPZY_6WjEGbg_maisc_E3yPnMB3S7iFYY3h_OX11g&utm_source=meta&utm_medium=social"}]}, {"q": "KOSPET MAGIC P10 Smartwatch", "m": "Kospet", "p": "$99.99", "u": "https://kospet.com/products/magic-p10-smartwatch?variant=46995815825667&utm_campaign=meta_catalog&fbclid=IwAR528UGs2OMG6JjbiJ-2LiI1RjchMuodBGLJ43Sczh81mtATj3JyMu3pIBDeLQ_maisc_DSrg4R3aQl-hO0QnGvNVWw", "d": "2 Dec 2026"}, {"q": "COROS Apex GPS Watch", "m": "Fleetfeet", "p": "$349", "u": "https://www.fleetfeet.com/products/coros-apex-2-gps-watch?sku=WAPX2-BLK&utm_source=meta", "d": "2 Dec 2026"}];
 function pvImgFallback(img){
   img.onerror=null;
   img.style.display='none';
   var ic=img.parentNode.querySelector('.pv-fbicon');
   if(ic)ic.style.display='flex';
 }
+function pvPriceNum(s){var m=/([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(s||'');return m?parseFloat(m[1].replace(/,/g,'')):null;}
+function pvOfferList(listed){
+  var all=[{m:listed.m,p:listed.p,u:listed.u}];
+  (listed.o||[]).forEach(function(o){all.push({m:o.m,p:o.p,u:o.u});});
+  var byM={};
+  all.forEach(function(o){var k=(o.m||'').toLowerCase();if(!byM[k]||pvPriceNum(o.p)<pvPriceNum(byM[k].p))byM[k]=o;});
+  return Object.keys(byM).map(function(k){return byM[k];}).sort(function(a,b){return pvPriceNum(a.p)-pvPriceNum(b.p);});
+}
 function pvRowsHTML(q,listed){
-  var listedSite=-1;
-  if(listed){for(var i=0;i<PV_SITES.length;i++){if(PV_SITES[i][0]===listed.m)listedSite=i;}}
   var rows='';
-  if(listed&&listedSite<0){
-    rows+='<div class="pv-row listed"><span class="pv-row-store">'+listed.m+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
+  if(listed){
+    var d=listed.d||'1 Dec 2026';
+    rows+=pvOfferList(listed).map(function(o,i){
+      return '<div class="pv-row listed'+(i===0?' cheapest':'')+'"><span class="pv-row-store">'+o.m+'</span><span class="pv-row-tag">✅ Listed price (checked '+d+')</span><span class="pv-row-price">'+o.p+'</span>'+(i===0?'<span class="pv-cheap">🏆 Cheapest · Sab se sasta</span>':'')+'<a href="'+o.u+'" target="_blank" rel="noopener">Buy →</a></div>';
+    }).join('');
+    rows+='<div class="pv-row-ship">Aur stores par live price dekho:</div>';
   }
-  rows+=PV_SITES.map(function(st,i){
-    if(i===listedSite){
-      return '<div class="pv-row listed"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
-    }
+  rows+=PV_SITES.map(function(st){
     return '<div class="pv-row"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="'+st[1](q)+'" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
   }).join('');
   return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for “'+q+'”</div>'+rows+'<div class="pv-row-ship">Shipping: shown at store</div></div>';
@@ -219,6 +344,17 @@ function pvDeal(i,id){
   const el=document.getElementById(id);
   pvRender(el,PVQ[i].q,PVQ[i]);
   el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function pvSubFilter(btn){
+  var sub=btn.getAttribute('data-sub');
+  var cards=document.querySelectorAll('.card[data-sub]');
+  for(var i=0;i<cards.length;i++){
+    cards[i].style.display=(!sub||cards[i].getAttribute('data-sub')===sub)?'':'none';
+  }
+  var btns=document.querySelectorAll('.pv-subchip');
+  for(var j=0;j<btns.length;j++){btns[j].classList.toggle('active',btns[j]===btn);}
+  var grid=document.getElementById('pvGrid');
+  if(grid)grid.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function pvSignIn(){
   document.getElementById('pvSigninModal').classList.add('open');
@@ -259,7 +395,6 @@ document.addEventListener('keydown',function(e){
 <script src="../../lang.js"></script>
 <script src="../../pvx.js"></script>
 <script src="../../pv-config.js"></script>
-<script src="../../festival.js" defer></script>
 <script src="../../pv-show.js"></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='../../';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open PriceVista Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(46,124,246,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='../../assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Best Toys &amp; Games — Compare Prices | PriceVista</title>
-<meta name="description" content="Compare prices on lego sets, board games and toys for all ages — real products with listed prices from merchant catalogues, checked 1 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
+<meta name="description" content="Compare prices on lego sets, board games and toys for all ages — real products with listed prices from merchant catalogues, checked 1–2 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
 <link rel="stylesheet" href="../../style.css">
 <style>
 .pv-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
@@ -43,106 +43,226 @@
     <div class="page-head">
       <p class="crumb"><a href="../../">Home</a> › <a href="../../#categories">Categories</a> › Toys &amp; Games</p>
       <h1>Best Toys &amp; Games</h1>
-      <p>LEGO sets, board games and toys for all ages — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to check the live price at 6 stores first.</p>
+      <p>LEGO sets, board games and toys for all ages — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to see every store's price first.</p>
     </div>
   </div>
   <section class="section" style="padding-top:16px">
     <div class="wrap">
-      <div class="grid">
-        <div class="card">
+      <div class="pv-subchips" role="group" aria-label="Filter by sub-category">
+        <button class="pv-subchip active" type="button" data-sub="" onclick="pvSubFilter(this)">All (16)</button>
+        <button class="pv-subchip" type="button" data-sub="LEGO &amp; Building" onclick="pvSubFilter(this)">LEGO &amp; Building (5)</button>
+        <button class="pv-subchip" type="button" data-sub="Board Games" onclick="pvSubFilter(this)">Board Games (5)</button>
+        <button class="pv-subchip" type="button" data-sub="Educational &amp; STEM" onclick="pvSubFilter(this)">Educational &amp; STEM (2)</button>
+        <button class="pv-subchip" type="button" data-sub="Plush &amp; Figures" onclick="pvSubFilter(this)">Plush &amp; Figures (2)</button>
+        <button class="pv-subchip" type="button" data-sub="Puzzles" onclick="pvSubFilter(this)">Puzzles (2)</button>
+      </div>
+      <div class="grid" id="pvGrid">
+        <div class="card" data-sub="Board Games">
           <img class="pv-img" data-cat="toys-0" alt="Bluey, Scavenger Hunt Family Board Game, Ages 3+" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
-          <span class="tag">Toys &amp; Games</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Board Games</span>
           <h3>Bluey, Scavenger Hunt Family Board Game, Ages 3+</h3>
           <div class="pv-price">$33.61 <span class="pv-at">at Walmart</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.walmart.com/ip/350652091?utm_source=meta&amp;utm_medium=social" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(0,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="LEGO &amp; Building">
           <img class="pv-img" data-cat="toys-1" alt="LEGO - Botanicals Hibiscus Flower Building Set 10372" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
-          <span class="tag">Toys &amp; Games</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">LEGO &amp; Building</span>
           <h3>LEGO - Botanicals Hibiscus Flower Building Set 10372</h3>
           <div class="pv-price">$79.99 <span class="pv-at">at Best Buy</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $59.99</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bestbuy.com/product/lego-botanicals-hibiscus-flower-building-set-10372/JXPLL2TC37/sku/12649742?utm_source=meta&amp;utm_medium=feed&amp;fs=tpbgaa" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(1,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Board Games">
           <img class="pv-img" data-cat="toys-2" alt="Toy Time 7-in-1 Combo Board Game and Chess Set (Board Game) | 161241OYT" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
-          <span class="tag">Toys &amp; Games</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Board Games</span>
           <h3>Toy Time 7-in-1 Combo Board Game and Chess Set (Board Game)</h3>
           <div class="pv-price">$28.41 <span class="pv-at">at Lowe&#x27;s</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.lowes.com/pd/Toy-Time-Toy-Time-7-in-1-Combo-Game-Board-and-Piece-Set/5001851479?utm_source=meta&amp;utm_medium=social" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(2,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="LEGO &amp; Building">
           <img class="pv-img" data-cat="toys-3" alt="LEGO Icons Wildflower Bouquet 10313 Building Set 939 Pieces" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
-          <span class="tag">Toys &amp; Games</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">LEGO &amp; Building</span>
           <h3>LEGO Icons Wildflower Bouquet 10313 Building Set 939 Pieces</h3>
           <div class="pv-price">$59.99 <span class="pv-at">at 1800Flowers</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.1800flowers.com/marketplace/p/lego-icons-wildflower-bouquet-10313-building-set?utm_source=meta&amp;utm_medium=social" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(3,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Board Games">
           <img class="pv-img" data-cat="toys-4" alt="Learning Resources Code &amp; Go Robot Mouse Board Game" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
-          <span class="tag">Toys &amp; Games</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Board Games</span>
           <h3>Learning Resources Code &amp; Go Robot Mouse Board Game</h3>
           <div class="pv-price">$19.99 <span class="pv-at">at Learningresources</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $19.99</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.learningresources.com/product/code---go-mouse-mania-board-game-2863.do?utm_source=meta&amp;utm_medium=social" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(4,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="LEGO &amp; Building">
           <img class="pv-img" data-cat="toys-5" alt="LEGO Icons Tiny Plants Building Set For Adults 10329" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
-          <span class="tag">Toys &amp; Games</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">LEGO &amp; Building</span>
           <h3>LEGO Icons Tiny Plants Building Set For Adults 10329</h3>
           <div class="pv-price">$49.99 <span class="pv-at">at 1800Flowers</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://1800flowers.com/marketplace/p/lego-icon-tiny-plants-building-set-for-adults?utm_source=meta&amp;utm_medium=social" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(5,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Board Games">
           <img class="pv-img" data-cat="toys-6" alt="SpinMaster Games - Goosebumps The Game, Scary Monster Board Game for Kids &amp; Families, Cooperative Play, Ages 8+ - Multicolor" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
-          <span class="tag">Toys &amp; Games</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Board Games</span>
           <h3>SpinMaster Games - Goosebumps The Game, Scary Monster Board Game</h3>
           <div class="pv-price">$19.99 <span class="pv-at">at Best Buy</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bestbuy.com/product/spinmaster-games-goosebumps-the-game-scary-monster-board-game-for-kids-families-cooperative-play-ages-8-multicolor/J3CQWPRG4W/sku/12994534?utm_source=meta&amp;utm_medium=feed&amp;fs=tp068j" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(6,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="LEGO &amp; Building">
           <img class="pv-img" data-cat="toys-7" alt="LEGO Icons Bouquet Of Roses Building Set 10328" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
-          <span class="tag">Toys &amp; Games</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">LEGO &amp; Building</span>
           <h3>LEGO Icons Bouquet Of Roses Building Set 10328</h3>
           <div class="pv-price">$59.99 <span class="pv-at">at 1800Flowers</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://1800flowers.com/marketplace/p/lego-icons-bouquet-of-roses-building-set-10328?utm_source=meta&amp;utm_medium=social" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(7,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Educational &amp; STEM">
+          <img class="pv-img" data-cat="toys-8" alt="THE LORD OF THE RINGS: RIVENDELL" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Educational &amp; STEM</span>
+          <h3>THE LORD OF THE RINGS: RIVENDELL</h3>
+          <div class="pv-price">$499.99 <span class="pv-at">at Lego</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $499.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.lego.com/product/p=10316?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(8,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Plush &amp; Figures">
+          <img class="pv-img" data-cat="toys-9" alt="R2-D2 Plush" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Plush &amp; Figures</span>
+          <h3>R2-D2 Plush</h3>
+          <div class="pv-price">$29.39 <span class="pv-at">at Lego</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.lego.com/product/p=5007459?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(9,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Puzzles">
+          <img class="pv-img" data-cat="toys-10" alt="Smell the Roses 1,000-Piece Jigsaw Puzzle" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Puzzles</span>
+          <h3>Smell the Roses 1,000-Piece Jigsaw Puzzle</h3>
+          <div class="pv-price">$24.99 <span class="pv-at">at Hallmark</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.hallmark.com/lifestyle/puzzles-and-games/puzzles/smell-the-roses-1000-piece-jigsaw-puzzle-1PUZ1424.html?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(10,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="LEGO &amp; Building">
+          <img class="pv-img" data-cat="toys-11" alt="LEGO Botanicals Poinsettia Plant Building Set Multicolored 608 pc" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">LEGO &amp; Building</span>
+          <h3>LEGO Botanicals Poinsettia Plant Building Set Multicolored 608 pc</h3>
+          <div class="pv-price">$59.99 <span class="pv-at">at Acehardware</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $59.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.acehardware.com/departments/home-and-decor/novelty-items/toys-and-games/9106606?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(11,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Board Games">
+          <img class="pv-img" data-cat="toys-12" alt="Scurry Up Family Board Game For Ages 8+, From Asmodee" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Board Games</span>
+          <h3>Scurry Up Family Board Game For Ages 8+, From Asmodee</h3>
+          <div class="pv-price">$22.94 <span class="pv-at">at Walmart</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.walmart.com/ip/19680621948?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(12,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Educational &amp; STEM">
+          <img class="pv-img" data-cat="toys-13" alt="Antarctic Animals Science Kit" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Educational &amp; STEM</span>
+          <h3>Antarctic Animals Science Kit</h3>
+          <div class="pv-price">$49.99 <span class="pv-at">at Lego</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $49.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.lego.com/en-us/product/antarctic-animals-science-kit-45201?age-gate=grown_up&amp;consent-modal=show&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(13,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Plush &amp; Figures">
+          <img class="pv-img" data-cat="toys-14" alt="Razer Sneki Snek Plushie" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Plush &amp; Figures</span>
+          <h3>Razer Sneki Snek Plushie</h3>
+          <div class="pv-price">$39.99 <span class="pv-at">at Razer</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.razer.com/gear-accessories/razer-sneki-snek-plushie/RC81-03700111-R3M1?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(14,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Puzzles">
+          <img class="pv-img" data-cat="toys-15" alt="Official Pikachu &amp; Raichu Forest Puzzle (1,000 Pieces)" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🧸</span>
+          <span class="tag">Toys &amp; Games</span><span class="tag pv-subtag">Puzzles</span>
+          <h3>Official Pikachu &amp; Raichu Forest Puzzle (1,000 Pieces)</h3>
+          <div class="pv-price">$19.99 <span class="pv-at">at Pokemoncenter</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.pokemoncenter.com/product/73-10015-101?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(15,'cmpOut')">Compare</button>
           </div>
         </div>
       </div>
@@ -150,7 +270,7 @@
       <p style="text-align:center;margin-top:26px"><a class="btn-ghost" href="../../store/">See all 36 categories in the Store →</a></p>
     </div>
   </section>
-  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
+  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1–2 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
 </main>
 
 <div class="pv-modal" id="pvSigninModal" role="dialog" aria-modal="true" aria-labelledby="pvSigninTitle">
@@ -174,9 +294,9 @@
       <a href="../../terms/">Terms of Use</a>
       <a href="../../disclosure/">Affiliate Disclosure</a>
     </nav>
-    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
+    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1–2 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
     <p class="fine">Free tools run 100% in your browser. Your files never leave your device.</p>
-    <p class="fine pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
+    <p class="fine pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
     <p class="fine">© 2026 PriceVista.</p>
   </div>
 </footer>
@@ -190,24 +310,31 @@ const PV_SITES=[
 ["AliExpress",q=>`https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`],
 ["Daraz",q=>`https://www.daraz.pk/catalog/?q=${encodeURIComponent(q)}`]
 ];
-var PVQ=[{"q": "Bluey Scavenger Hunt Family Board Game", "m": "Walmart", "p": "$33.61", "u": "https://www.walmart.com/ip/350652091?utm_source=meta&utm_medium=social"}, {"q": "LEGO Botanicals Hibiscus Flower Building Set", "m": "Best Buy", "p": "$79.99", "u": "https://www.bestbuy.com/product/lego-botanicals-hibiscus-flower-building-set-10372/JXPLL2TC37/sku/12649742?utm_source=meta&utm_medium=feed&fs=tpbgaa"}, {"q": "Toy Time Combo Board Game Chess Set", "m": "Lowe's", "p": "$28.41", "u": "https://www.lowes.com/pd/Toy-Time-Toy-Time-7-in-1-Combo-Game-Board-and-Piece-Set/5001851479?utm_source=meta&utm_medium=social"}, {"q": "LEGO Icons Wildflower Bouquet 10313", "m": "1800Flowers", "p": "$59.99", "u": "https://www.1800flowers.com/marketplace/p/lego-icons-wildflower-bouquet-10313-building-set?utm_source=meta&utm_medium=social"}, {"q": "Learning Resources Code Go Robot Mouse Board", "m": "Learningresources", "p": "$19.99", "u": "https://www.learningresources.com/product/code---go-mouse-mania-board-game-2863.do?utm_source=meta&utm_medium=social"}, {"q": "LEGO Icons Tiny Plants 10329", "m": "1800Flowers", "p": "$49.99", "u": "https://1800flowers.com/marketplace/p/lego-icon-tiny-plants-building-set-for-adults?utm_source=meta&utm_medium=social"}, {"q": "Spin Master Games Goosebumps Game Scary Monster Board", "m": "Best Buy", "p": "$19.99", "u": "https://www.bestbuy.com/product/spinmaster-games-goosebumps-the-game-scary-monster-board-game-for-kids-families-cooperative-play-ages-8-multicolor/J3CQWPRG4W/sku/12994534?utm_source=meta&utm_medium=feed&fs=tp068j"}, {"q": "LEGO Icons Bouquet of Roses 10328", "m": "1800Flowers", "p": "$59.99", "u": "https://1800flowers.com/marketplace/p/lego-icons-bouquet-of-roses-building-set-10328?utm_source=meta&utm_medium=social"}];
+var PVQ=[{"q": "Bluey Scavenger Hunt Family Board Game", "m": "Walmart", "p": "$33.61", "u": "https://www.walmart.com/ip/350652091?utm_source=meta&utm_medium=social", "d": "2 Dec 2026"}, {"q": "LEGO Botanicals Hibiscus Flower Building Set", "m": "Best Buy", "p": "$79.99", "u": "https://www.bestbuy.com/product/lego-botanicals-hibiscus-flower-building-set-10372/JXPLL2TC37/sku/12649742?utm_source=meta&utm_medium=feed&fs=tpbgaa", "d": "2 Dec 2026", "o": [{"m": "Basspro", "p": "$59.99", "u": "https://www.basspro.com/p/lego-botanicals-wildflower-bouquet-set?fbclid=IwAR5yI4ICiRv2kWhfChb6n51tzxvSfq9UCCUKu1_ba5gGzy3VwoTivdN7yN41Aw_maisc_366mr0GSQLyA2UO4LN7CdA&utm_source=meta&utm_medium=social"}]}, {"q": "Toy Time Combo Board Game Chess Set", "m": "Lowe's", "p": "$28.41", "u": "https://www.lowes.com/pd/Toy-Time-Toy-Time-7-in-1-Combo-Game-Board-and-Piece-Set/5001851479?utm_source=meta&utm_medium=social", "d": "2 Dec 2026"}, {"q": "LEGO Icons Wildflower Bouquet 10313", "m": "1800Flowers", "p": "$59.99", "u": "https://www.1800flowers.com/marketplace/p/lego-icons-wildflower-bouquet-10313-building-set?utm_source=meta&utm_medium=social", "d": "2 Dec 2026"}, {"q": "Learning Resources Code Go Robot Mouse Board", "m": "Learningresources", "p": "$19.99", "u": "https://www.learningresources.com/product/code---go-mouse-mania-board-game-2863.do?utm_source=meta&utm_medium=social", "d": "2 Dec 2026", "o": [{"m": "Schooloutfitters", "p": "$40.99", "u": "https://www.schooloutfitters.com/catalog/product_info/pfam_id/PFAM53089/products_id/PRO71264?sc_cid=Meta_LEA-LER2841&fbclid=IwAR4e9HOBx6VgFhz1JZh1GgqjknSk9TLA0O_zzUJfKa87yqUsGviTjsH1iXPd_A_maisc_c7mGlAEcSs-Wv0vWbIp-Cw&utm_source=meta&utm_medium=social"}]}, {"q": "LEGO Icons Tiny Plants 10329", "m": "1800Flowers", "p": "$49.99", "u": "https://1800flowers.com/marketplace/p/lego-icon-tiny-plants-building-set-for-adults?utm_source=meta&utm_medium=social", "d": "2 Dec 2026"}, {"q": "Spin Master Games Goosebumps Game Scary Monster Board", "m": "Best Buy", "p": "$19.99", "u": "https://www.bestbuy.com/product/spinmaster-games-goosebumps-the-game-scary-monster-board-game-for-kids-families-cooperative-play-ages-8-multicolor/J3CQWPRG4W/sku/12994534?utm_source=meta&utm_medium=feed&fs=tp068j", "d": "2 Dec 2026"}, {"q": "LEGO Icons Bouquet of Roses 10328", "m": "1800Flowers", "p": "$59.99", "u": "https://1800flowers.com/marketplace/p/lego-icons-bouquet-of-roses-building-set-10328?utm_source=meta&utm_medium=social", "d": "2 Dec 2026"}, {"q": "LEGO LORD RINGS RIVENDELL", "m": "Lego", "p": "$499.99", "u": "https://www.lego.com/product/p=10316?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Walmart", "p": "$738.50", "u": "https://www.walmart.com/ip/2204252889?fbclid=IwAR5kAlCje4FJlzDR8ZT-hulAXPH-nKzNXttwi-cWwoNN-srR0hpXt8A_4IVaAg_maisc_KsIsghnXQ8-5D8Ps4FHH-w&utm_source=meta&utm_medium=social"}]}, {"q": "LEGO R2 D2 Plush", "m": "Lego", "p": "$29.39", "u": "https://www.lego.com/product/p=5007459?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Hallmark Smell Roses 000 Piece Jigsaw", "m": "Hallmark", "p": "$24.99", "u": "https://www.hallmark.com/lifestyle/puzzles-and-games/puzzles/smell-the-roses-1000-piece-jigsaw-puzzle-1PUZ1424.html?utm_source=meta", "d": "2 Dec 2026"}, {"q": "LEGO Botanicals Poinsettia Plant Building Set", "m": "Acehardware", "p": "$59.99", "u": "https://www.acehardware.com/departments/home-and-decor/novelty-items/toys-and-games/9106606?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Basspro", "p": "$59.99", "u": "https://www.basspro.com/p/lego-botanicals-wildflower-bouquet-set?fbclid=IwAR5yI4ICiRv2kWhfChb6n51tzxvSfq9UCCUKu1_ba5gGzy3VwoTivdN7yN41Aw_maisc_366mr0GSQLyA2UO4LN7CdA&utm_source=meta&utm_medium=social"}]}, {"q": "Asmodee Scurry Up Family Board Game", "m": "Walmart", "p": "$22.94", "u": "https://www.walmart.com/ip/19680621948?utm_source=meta", "d": "2 Dec 2026"}, {"q": "レゴ Antarctic Animals Science Kit", "m": "Lego", "p": "$49.99", "u": "https://www.lego.com/en-us/product/antarctic-animals-science-kit-45201?age-gate=grown_up&consent-modal=show&utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Shop", "p": "$99.99", "u": "https://shop.mallofamerica.com/product/arctic-animals-science-kit-lego-71ddf9?model=0&variant=0&fbclid=IwAR7mJszlwEcPNmjM9DV38kx4o9DjRdN5t8JG4lfwevNvtDlntGvfCJFY3m3hiw_maisc_fjeK5XbzTuixCfCmsAJBfQ&utm_source=meta&utm_medium=social"}]}, {"q": "Razer Sneki Snek Plushie", "m": "Razer", "p": "$39.99", "u": "https://www.razer.com/gear-accessories/razer-sneki-snek-plushie/RC81-03700111-R3M1?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Pokémon Official Pikachu Raichu Forest Puzzle", "m": "Pokemoncenter", "p": "$19.99", "u": "https://www.pokemoncenter.com/product/73-10015-101?utm_source=meta", "d": "2 Dec 2026"}];
 function pvImgFallback(img){
   img.onerror=null;
   img.style.display='none';
   var ic=img.parentNode.querySelector('.pv-fbicon');
   if(ic)ic.style.display='flex';
 }
+function pvPriceNum(s){var m=/([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(s||'');return m?parseFloat(m[1].replace(/,/g,'')):null;}
+function pvOfferList(listed){
+  var all=[{m:listed.m,p:listed.p,u:listed.u}];
+  (listed.o||[]).forEach(function(o){all.push({m:o.m,p:o.p,u:o.u});});
+  var byM={};
+  all.forEach(function(o){var k=(o.m||'').toLowerCase();if(!byM[k]||pvPriceNum(o.p)<pvPriceNum(byM[k].p))byM[k]=o;});
+  return Object.keys(byM).map(function(k){return byM[k];}).sort(function(a,b){return pvPriceNum(a.p)-pvPriceNum(b.p);});
+}
 function pvRowsHTML(q,listed){
-  var listedSite=-1;
-  if(listed){for(var i=0;i<PV_SITES.length;i++){if(PV_SITES[i][0]===listed.m)listedSite=i;}}
   var rows='';
-  if(listed&&listedSite<0){
-    rows+='<div class="pv-row listed"><span class="pv-row-store">'+listed.m+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
+  if(listed){
+    var d=listed.d||'1 Dec 2026';
+    rows+=pvOfferList(listed).map(function(o,i){
+      return '<div class="pv-row listed'+(i===0?' cheapest':'')+'"><span class="pv-row-store">'+o.m+'</span><span class="pv-row-tag">✅ Listed price (checked '+d+')</span><span class="pv-row-price">'+o.p+'</span>'+(i===0?'<span class="pv-cheap">🏆 Cheapest · Sab se sasta</span>':'')+'<a href="'+o.u+'" target="_blank" rel="noopener">Buy →</a></div>';
+    }).join('');
+    rows+='<div class="pv-row-ship">Aur stores par live price dekho:</div>';
   }
-  rows+=PV_SITES.map(function(st,i){
-    if(i===listedSite){
-      return '<div class="pv-row listed"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
-    }
+  rows+=PV_SITES.map(function(st){
     return '<div class="pv-row"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="'+st[1](q)+'" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
   }).join('');
   return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for “'+q+'”</div>'+rows+'<div class="pv-row-ship">Shipping: shown at store</div></div>';
@@ -219,6 +346,17 @@ function pvDeal(i,id){
   const el=document.getElementById(id);
   pvRender(el,PVQ[i].q,PVQ[i]);
   el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function pvSubFilter(btn){
+  var sub=btn.getAttribute('data-sub');
+  var cards=document.querySelectorAll('.card[data-sub]');
+  for(var i=0;i<cards.length;i++){
+    cards[i].style.display=(!sub||cards[i].getAttribute('data-sub')===sub)?'':'none';
+  }
+  var btns=document.querySelectorAll('.pv-subchip');
+  for(var j=0;j<btns.length;j++){btns[j].classList.toggle('active',btns[j]===btn);}
+  var grid=document.getElementById('pvGrid');
+  if(grid)grid.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function pvSignIn(){
   document.getElementById('pvSigninModal').classList.add('open');
@@ -259,7 +397,6 @@ document.addEventListener('keydown',function(e){
 <script src="../../lang.js"></script>
 <script src="../../pvx.js"></script>
 <script src="../../pv-config.js"></script>
-<script src="../../festival.js" defer></script>
 <script src="../../pv-show.js"></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='../../';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open PriceVista Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(46,124,246,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='../../assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Best Fashion — Compare Prices | PriceVista</title>
-<meta name="description" content="Compare prices on handbags and sunglasses from brands people actually search for — real products with listed prices from merchant catalogues, checked 1 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
+<meta name="description" content="Compare prices on handbags and sunglasses from brands people actually search for — real products with listed prices from merchant catalogues, checked 1–2 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
 <link rel="stylesheet" href="../../style.css">
 <style>
 .pv-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
@@ -43,106 +43,224 @@
     <div class="page-head">
       <p class="crumb"><a href="../../">Home</a> › <a href="../../#categories">Categories</a> › Fashion</p>
       <h1>Best Fashion</h1>
-      <p>Handbags and sunglasses from brands people actually search for — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to check the live price at 6 stores first.</p>
+      <p>Handbags and sunglasses from brands people actually search for — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to see every store's price first.</p>
     </div>
   </div>
   <section class="section" style="padding-top:16px">
     <div class="wrap">
-      <div class="grid">
-        <div class="card">
+      <div class="pv-subchips" role="group" aria-label="Filter by sub-category">
+        <button class="pv-subchip active" type="button" data-sub="" onclick="pvSubFilter(this)">All (16)</button>
+        <button class="pv-subchip" type="button" data-sub="Sunglasses" onclick="pvSubFilter(this)">Sunglasses (7)</button>
+        <button class="pv-subchip" type="button" data-sub="Backpacks" onclick="pvSubFilter(this)">Backpacks (3)</button>
+        <button class="pv-subchip" type="button" data-sub="Handbags" onclick="pvSubFilter(this)">Handbags (6)</button>
+      </div>
+      <div class="grid" id="pvGrid">
+        <div class="card" data-sub="Handbags">
           <img class="pv-img" data-cat="fashion-0" alt="Mini bag, C de Cartier - Leather" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
-          <span class="tag">Fashion</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Handbags</span>
           <h3>Mini Bag — C de Cartier Leather</h3>
           <div class="pv-price">$3,200 <span class="pv-at">at Cartier</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.cartier.com/en-us/bags-and-accessories/collections/c-de-cartier/mini-bag-c-de-cartier-CRL1002293.html" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(0,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Sunglasses">
           <img class="pv-img" data-cat="fashion-1" alt="Flower sunglasses" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
-          <span class="tag">Fashion</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Sunglasses</span>
           <h3>LOEWE Flower Sunglasses</h3>
           <div class="pv-price">$440 <span class="pv-at">at Loewe</span></div>
           <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.loewe.com/usa/en/variation?pid=G000270X03-4510&amp;dwvar_G000270X03-4510_Shared_size=null" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(1,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Handbags">
           <img class="pv-img" data-cat="fashion-2" alt="The Elisabetta Handbag, Sauvage Leather, Camel" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
-          <span class="tag">Fashion</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Handbags</span>
           <h3>Mark &amp; Graham Elisabetta Handbag — Camel Leather</h3>
           <div class="pv-price">$399 <span class="pv-at">at Mark &amp; Graham</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.markandgraham.com/products/elisabetta-handbag/?catalogId=11&amp;sku=4979744&amp;cm_ven=organicsocial&amp;cm_cat=InstagramFacebook&amp;cm_pla=shoppable&amp;cm_ite=skuname%2F" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(2,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Sunglasses">
           <img class="pv-img" data-cat="fashion-3" alt="Tiffany Eyewear Sunglasses in Clear Acetate with Dark Blue Lenses" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
-          <span class="tag">Fashion</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Sunglasses</span>
           <h3>Tiffany Eyewear Sunglasses — Clear Acetate</h3>
           <div class="pv-price">$405 <span class="pv-at">at Tiffany &amp; Co.</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $391</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.tiffany.com/73228689.html" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(3,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Handbags">
           <img class="pv-img" data-cat="fashion-4" alt="Women&#x27;s Genuine Leather Handbag - Artisan Leather Shoulder Bag - Vintage Chic Style - Multiple Color" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
-          <span class="tag">Fashion</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Handbags</span>
           <h3>Women&#x27;s Genuine Leather Handbag — Vintage Chic</h3>
           <div class="pv-price">$148.31 <span class="pv-at">at Etsy</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.etsy.com/listing/4461770202/womens-genuine-leather-handbag-artisan" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(4,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Sunglasses">
           <img class="pv-img" data-cat="fashion-5" alt="Oakley latch™ sunglasses" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
-          <span class="tag">Fashion</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Sunglasses</span>
           <h3>Oakley Latch Sunglasses</h3>
           <div class="pv-price">$174.30 <span class="pv-at">at Oakley</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.oakley.com/en-us/product/W0OO9265?variant=888392618818" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(5,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Handbags">
           <img class="pv-img" data-cat="fashion-6" alt="Gathered leather handbag" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
-          <span class="tag">Fashion</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Handbags</span>
           <h3>ZARA Gathered Leather Handbag</h3>
           <div class="pv-price">$149 <span class="pv-at">at Zara</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.zara.com/us/en/gathered-leather-handbag-p16303810.html?v1=586069605" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(6,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Sunglasses">
           <img class="pv-img" data-cat="fashion-7" alt="Tiffany T True Sunglasses in White Acetate with Tiffany Blue® Lenses" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
-          <span class="tag">Fashion</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Sunglasses</span>
           <h3>Tiffany T True Sunglasses — White Acetate</h3>
           <div class="pv-price">$490 <span class="pv-at">at Tiffany &amp; Co.</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $367</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.tiffany.com/home-accessories/eyewear/tiffany-t-plastic-eyewear-2891382289.html" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(7,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Backpacks">
+          <img class="pv-img" data-cat="fashion-8" alt="Elle - Roamer 22L Vegan Leather Backpack - Nude" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Backpacks</span>
+          <h3>Elle - Roamer 22L Vegan Leather Backpack - Nude</h3>
+          <div class="pv-price">$79.99 <span class="pv-at">at Best Buy</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $79.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.bestbuy.com/product/elle-roamer-22l-vegan-leather-backpack-nude/J3R7YKXZQK/sku/10188279?utm_medium=feed&amp;fs=tpd86j" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(8,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Sunglasses">
+          <img class="pv-img" data-cat="fashion-9" alt="Tiffany T True Sunglasses in Violet Acetate with Violet Lenses" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Sunglasses</span>
+          <h3>Tiffany T True Sunglasses in Violet Acetate with Violet Lenses</h3>
+          <div class="pv-price">$490 <span class="pv-at">at Tiffany &amp; Co.</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.tiffany.com/73916585.html?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(9,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Handbags">
+          <img class="pv-img" data-cat="fashion-10" alt="Rb3588 Brown On Gold Frame Brown Lenses" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Handbags</span>
+          <h3>Rb3588 Brown On Gold Frame Brown Lenses</h3>
+          <div class="pv-price">$194 <span class="pv-at">at Ray-Ban</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $194</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.ray-ban.com/usa/sunglasses/RB3588rb3588-brown%20on%20gold/8053672837001?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(10,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Backpacks">
+          <img class="pv-img" data-cat="fashion-11" alt="Hirioo Optical Zebra Illusion For Womens Backpack Leather Backpack For Women Travel Fashion Bags,perfect For Work, School, Or Casual Outings" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Backpacks</span>
+          <h3>Hirioo Optical Zebra Illusion For Womens Backpack Leather</h3>
+          <div class="pv-price">$59.99 <span class="pv-at">at Walmart</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.walmart.com/ip/16595116708?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(11,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Sunglasses">
+          <img class="pv-img" data-cat="fashion-12" alt="ELEANOR PILOT SUNGLASSES" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Sunglasses</span>
+          <h3>ELEANOR PILOT SUNGLASSES</h3>
+          <div class="pv-price">$210 <span class="pv-at">at Tory Burch</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $210</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.toryburch.com/en-us/accessories/sunglasses-eyewear/eleanor-pilot-sunglasses/TY6114.html?color=232&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(12,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Handbags">
+          <img class="pv-img" data-cat="fashion-13" alt="Anh Bio-based Gunmetal Frame Pink Lenses" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Handbags</span>
+          <h3>Anh Bio-based Gunmetal Frame Pink Lenses</h3>
+          <div class="pv-price">$80 <span class="pv-at">at Ray-Ban</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $80</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.ray-ban.com/usa/sunglasses/RB3731anh%20bio-based-gunmetal/8056262017104?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(13,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Backpacks">
+          <img class="pv-img" data-cat="fashion-14" alt="Hirioo Jungle Leopard Yellow For Womens Backpack Leather Backpack For Women Travel Fashion Bags,perfect For Work, School, Or Casual Outings" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Backpacks</span>
+          <h3>Hirioo Jungle Leopard Yellow For Womens Backpack Leather Backpack</h3>
+          <div class="pv-price">$59.99 <span class="pv-at">at Walmart</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.walmart.com/ip/16613722873?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(14,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Sunglasses">
+          <img class="pv-img" data-cat="fashion-15" alt="Monte Carlo Sunglasses" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">👕</span>
+          <span class="tag">Fashion</span><span class="tag pv-subtag">Sunglasses</span>
+          <h3>Monte Carlo Sunglasses</h3>
+          <div class="pv-price">$104.25 <span class="pv-at">at Michael Kors</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">4 stores par hai · from $98</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.michaelkors.com/monte-carlo-sunglasses/MK-1161.html?skuId=512552723&amp;ecid=MKO_US_En_Shoppable_IG_NA&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(15,'cmpOut')">Compare</button>
           </div>
         </div>
       </div>
@@ -150,7 +268,7 @@
       <p style="text-align:center;margin-top:26px"><a class="btn-ghost" href="../../store/">See all 36 categories in the Store →</a></p>
     </div>
   </section>
-  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
+  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1–2 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
 </main>
 
 <div class="pv-modal" id="pvSigninModal" role="dialog" aria-modal="true" aria-labelledby="pvSigninTitle">
@@ -174,9 +292,9 @@
       <a href="../../terms/">Terms of Use</a>
       <a href="../../disclosure/">Affiliate Disclosure</a>
     </nav>
-    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
+    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1–2 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
     <p class="fine">Free tools run 100% in your browser. Your files never leave your device.</p>
-    <p class="fine pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
+    <p class="fine pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
     <p class="fine">© 2026 PriceVista.</p>
   </div>
 </footer>
@@ -190,24 +308,31 @@ const PV_SITES=[
 ["AliExpress",q=>`https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`],
 ["Daraz",q=>`https://www.daraz.pk/catalog/?q=${encodeURIComponent(q)}`]
 ];
-var PVQ=[{"q": "Cartier mini bag", "m": "Cartier", "p": "$3,200", "u": "https://www.cartier.com/en-us/bags-and-accessories/collections/c-de-cartier/mini-bag-c-de-cartier-CRL1002293.html"}, {"q": "Loewe sunglasses", "m": "Loewe", "p": "$440", "u": "https://www.loewe.com/usa/en/variation?pid=G000270X03-4510&dwvar_G000270X03-4510_Shared_size=null"}, {"q": "Mark and Graham Elisabetta handbag", "m": "Mark & Graham", "p": "$399", "u": "https://www.markandgraham.com/products/elisabetta-handbag/?catalogId=11&sku=4979744&cm_ven=organicsocial&cm_cat=InstagramFacebook&cm_pla=shoppable&cm_ite=skuname%2F"}, {"q": "Tiffany sunglasses", "m": "Tiffany & Co.", "p": "$405", "u": "https://www.tiffany.com/73228689.html"}, {"q": "women leather handbag", "m": "Etsy", "p": "$148.31", "u": "https://www.etsy.com/listing/4461770202/womens-genuine-leather-handbag-artisan"}, {"q": "Oakley Latch sunglasses", "m": "Oakley", "p": "$174.30", "u": "https://www.oakley.com/en-us/product/W0OO9265?variant=888392618818"}, {"q": "Zara leather handbag", "m": "Zara", "p": "$149", "u": "https://www.zara.com/us/en/gathered-leather-handbag-p16303810.html?v1=586069605"}, {"q": "Tiffany T sunglasses", "m": "Tiffany & Co.", "p": "$490", "u": "https://www.tiffany.com/home-accessories/eyewear/tiffany-t-plastic-eyewear-2891382289.html"}];
+var PVQ=[{"q": "Cartier mini bag", "m": "Cartier", "p": "$3,200", "u": "https://www.cartier.com/en-us/bags-and-accessories/collections/c-de-cartier/mini-bag-c-de-cartier-CRL1002293.html", "d": "2 Dec 2026"}, {"q": "Loewe sunglasses", "m": "Loewe", "p": "$440", "u": "https://www.loewe.com/usa/en/variation?pid=G000270X03-4510&dwvar_G000270X03-4510_Shared_size=null", "d": "1 Dec 2026"}, {"q": "Mark and Graham Elisabetta handbag", "m": "Mark & Graham", "p": "$399", "u": "https://www.markandgraham.com/products/elisabetta-handbag/?catalogId=11&sku=4979744&cm_ven=organicsocial&cm_cat=InstagramFacebook&cm_pla=shoppable&cm_ite=skuname%2F", "d": "2 Dec 2026"}, {"q": "Tiffany sunglasses", "m": "Tiffany & Co.", "p": "$405", "u": "https://www.tiffany.com/73228689.html", "d": "2 Dec 2026", "o": [{"m": "Farfetch", "p": "$391", "u": "https://www.farfetch.com/shopping/women/tiffany-co-eyewear-t-motif-rimless-geometric-frame-sunglasses-item-38397836.aspx?lang=en-US&&size=36&fbclid=IwAR5F_M1STWgmufBUhmFRxLl4w-h8bnQKEQIENEdcErW7AU2soSL1-Guiz79ghA_maisc_nGcIbitWQWOc5Zw0f7VhRQ&utm_source=meta&utm_medium=social"}]}, {"q": "women leather handbag", "m": "Etsy", "p": "$148.31", "u": "https://www.etsy.com/listing/4461770202/womens-genuine-leather-handbag-artisan", "d": "2 Dec 2026"}, {"q": "Oakley Latch sunglasses", "m": "Oakley", "p": "$174.30", "u": "https://www.oakley.com/en-us/product/W0OO9265?variant=888392618818", "d": "2 Dec 2026"}, {"q": "Zara leather handbag", "m": "Zara", "p": "$149", "u": "https://www.zara.com/us/en/gathered-leather-handbag-p16303810.html?v1=586069605", "d": "2 Dec 2026"}, {"q": "Tiffany T sunglasses", "m": "Tiffany & Co.", "p": "$490", "u": "https://www.tiffany.com/home-accessories/eyewear/tiffany-t-plastic-eyewear-2891382289.html", "d": "2 Dec 2026", "o": [{"m": "Modesens", "p": "$367", "u": "https://modesens.com/product/tiffany-and-co-0tf4224d-black-acetate-sunglasses-white-142695008/?country=us&language=en&refinfo=fb_fbfTiffafa-ApAcClAcSu142695008&fbclid=IwAR67d13Y2d0L-q98hx5XgRZCRfq-gtqnlHRetAhirFq8wKlulCzDTD_OXTwG-g_maisc_7Y7OTMJ4SziS31ZYTXEY_A&utm_source=meta&utm_medium=social"}, {"m": "Farfetch", "p": "$391", "u": "https://www.farfetch.com/shopping/women/tiffany-co-eyewear-t-motif-rimless-geometric-frame-sunglasses-item-38397836.aspx?lang=en-US&&size=36&fbclid=IwAR5F_M1STWgmufBUhmFRxLl4w-h8bnQKEQIENEdcErW7AU2soSL1-Guiz79ghA_maisc_nGcIbitWQWOc5Zw0f7VhRQ&utm_source=meta&utm_medium=social"}]}, {"q": "ELLE Roamer 22L Vegan Leather Backpack", "m": "Best Buy", "p": "$79.99", "u": "https://www.bestbuy.com/product/elle-roamer-22l-vegan-leather-backpack-nude/J3R7YKXZQK/sku/10188279?utm_medium=feed&fs=tpd86j", "d": "2 Dec 2026", "o": [{"m": "HSN", "p": "$159.99", "u": "https://www.hsn.com/products/elle-roamer-22l-vegan-leather-backpack/23756901?fbclid=IwAR6uBK0R9gORrEl_ui9zKocTrNoi2pzVOqKut2BHz8JGVMHE6UclfWAfVcw2sA_maisc_8rYhY4YRR9K0_3FO9jPSYg&utm_source=meta&utm_medium=social"}]}, {"q": "Tiffany & Co. True Sunglasses Violet Acetate Lenses", "m": "Tiffany & Co.", "p": "$490", "u": "https://www.tiffany.com/73916585.html?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Ray-Ban Rb3588 Brown On Gold Frame", "m": "Ray-Ban", "p": "$194", "u": "https://www.ray-ban.com/usa/sunglasses/RB3588rb3588-brown%20on%20gold/8053672837001?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Miaburton", "p": "$194", "u": "https://miaburton.com/en/sunglasses/ray-ban/rb3588-905513?eye=55&country=US&fbclid=IwAR6Z-AqQLnYiTXQ7MZjrvKfauIukN1z2rnAywr1v7fjXjolNCynyAxjgEErcGg_maisc_yRJAevVbSnmwitvsCXM92A&utm_source=meta&utm_medium=social"}]}, {"q": "Hirioo Optical Zebra Illusion Backpack Leather", "m": "Walmart", "p": "$59.99", "u": "https://www.walmart.com/ip/16595116708?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Tory Burch ELEANOR PILOT SUNGLASSES", "m": "Tory Burch", "p": "$210", "u": "https://www.toryburch.com/en-us/accessories/sunglasses-eyewear/eleanor-pilot-sunglasses/TY6114.html?color=232&utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Daydream", "p": "$210", "u": "https://daydream.ing/product/df2adab5-0628-6062-3349-5c4796937a51?optionName=7d02e93e-b591-576b-678c-62cf463ab4f3&from=META_CATALOG&fbclid=IwAR7xhllp-nHkzryZwsdfjCZE6OY8eq-Do9do8bdFlchecnzkWFzsv70qBTg-tw_maisc_Z-ea6mjYR0qmbcMLJd5opQ&utm_source=meta&utm_medium=social"}]}, {"q": "Ray-Ban Anh Bio based Gunmetal Frame", "m": "Ray-Ban", "p": "$80", "u": "https://www.ray-ban.com/usa/sunglasses/RB3731anh%20bio-based-gunmetal/8056262017104?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Modesens", "p": "$133", "u": "https://modesens.com/product/ray-ban-anh-biobased-sunglasses-gunmetal-frame-green-lenses-6315-89458964/?country=us&language=en&refinfo=fb_fbfRayBanua-ApAcClAcSu89458964&fbclid=IwAR4DEVu3J0oydoV0ZaqNwHm6Z6wv90lwTpC6d5eImw8BgXfD9W3bulRsjdrL1w_maisc_e0CpfAzvQtWj4RIpHjNCtA&utm_source=meta&utm_medium=social"}]}, {"q": "Hirioo Jungle Leopard Yellow Backpack Leather", "m": "Walmart", "p": "$59.99", "u": "https://www.walmart.com/ip/16613722873?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Michael Kors Monte Carlo Sunglasses", "m": "Michael Kors", "p": "$104.25", "u": "https://www.michaelkors.com/monte-carlo-sunglasses/MK-1161.html?skuId=512552723&ecid=MKO_US_En_Shoppable_IG_NA&utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Macy's", "p": "$98", "u": "https://www.macys.com/shop/product/michael-kors-womens-sunglasses-monte-carlo-mk1161?ID=19216728&swatchColor=Silver&swatchSize=56mm&fbclid=IwAR6RAkODq_lEhK5NR-buts2tArK6A8KMxhNa_LdHSmKDRGh0IPDaMASzfefQWg_maisc_q3tcz82NRxa7DlFhK7TWOg&utm_source=meta&utm_medium=social"}, {"m": "Farfetch", "p": "$98", "u": "https://www.farfetch.com/shopping/women/michael-kors-monte-carlo-geometric-frame-sunglasses-item-24846269.aspx?lang=en-US&&size=31&fbclid=IwAR5cHR_L86pNJgpEU-CKXsaWE72sEy0oHzOjEpu0CEma_RGy72oJS6bClFgdeA_maisc__jHbvKD7TTCPYqhpoFoWWQ&utm_source=meta&utm_medium=social"}, {"m": "Modesens", "p": "$140", "u": "https://modesens.com/product/michael-kors-monte-carlo-oval-sunglasses-gold-140315905/?country=us&language=en&refinfo=fb_fbfMichaKorsfa-ApAcClAcSu140315905&fbclid=IwAR5UPmv3qZs8jHlaXJihfAIj8SAmlQRfHSnRudFc-aBnYLlifphVprHCsiHqJQ_maisc_VqbmWLEMRgyIU_5a3EUbpw&utm_source=meta&utm_medium=social"}]}];
 function pvImgFallback(img){
   img.onerror=null;
   img.style.display='none';
   var ic=img.parentNode.querySelector('.pv-fbicon');
   if(ic)ic.style.display='flex';
 }
+function pvPriceNum(s){var m=/([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(s||'');return m?parseFloat(m[1].replace(/,/g,'')):null;}
+function pvOfferList(listed){
+  var all=[{m:listed.m,p:listed.p,u:listed.u}];
+  (listed.o||[]).forEach(function(o){all.push({m:o.m,p:o.p,u:o.u});});
+  var byM={};
+  all.forEach(function(o){var k=(o.m||'').toLowerCase();if(!byM[k]||pvPriceNum(o.p)<pvPriceNum(byM[k].p))byM[k]=o;});
+  return Object.keys(byM).map(function(k){return byM[k];}).sort(function(a,b){return pvPriceNum(a.p)-pvPriceNum(b.p);});
+}
 function pvRowsHTML(q,listed){
-  var listedSite=-1;
-  if(listed){for(var i=0;i<PV_SITES.length;i++){if(PV_SITES[i][0]===listed.m)listedSite=i;}}
   var rows='';
-  if(listed&&listedSite<0){
-    rows+='<div class="pv-row listed"><span class="pv-row-store">'+listed.m+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
+  if(listed){
+    var d=listed.d||'1 Dec 2026';
+    rows+=pvOfferList(listed).map(function(o,i){
+      return '<div class="pv-row listed'+(i===0?' cheapest':'')+'"><span class="pv-row-store">'+o.m+'</span><span class="pv-row-tag">✅ Listed price (checked '+d+')</span><span class="pv-row-price">'+o.p+'</span>'+(i===0?'<span class="pv-cheap">🏆 Cheapest · Sab se sasta</span>':'')+'<a href="'+o.u+'" target="_blank" rel="noopener">Buy →</a></div>';
+    }).join('');
+    rows+='<div class="pv-row-ship">Aur stores par live price dekho:</div>';
   }
-  rows+=PV_SITES.map(function(st,i){
-    if(i===listedSite){
-      return '<div class="pv-row listed"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
-    }
+  rows+=PV_SITES.map(function(st){
     return '<div class="pv-row"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="'+st[1](q)+'" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
   }).join('');
   return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for “'+q+'”</div>'+rows+'<div class="pv-row-ship">Shipping: shown at store</div></div>';
@@ -219,6 +344,17 @@ function pvDeal(i,id){
   const el=document.getElementById(id);
   pvRender(el,PVQ[i].q,PVQ[i]);
   el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function pvSubFilter(btn){
+  var sub=btn.getAttribute('data-sub');
+  var cards=document.querySelectorAll('.card[data-sub]');
+  for(var i=0;i<cards.length;i++){
+    cards[i].style.display=(!sub||cards[i].getAttribute('data-sub')===sub)?'':'none';
+  }
+  var btns=document.querySelectorAll('.pv-subchip');
+  for(var j=0;j<btns.length;j++){btns[j].classList.toggle('active',btns[j]===btn);}
+  var grid=document.getElementById('pvGrid');
+  if(grid)grid.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function pvSignIn(){
   document.getElementById('pvSigninModal').classList.add('open');
@@ -259,7 +395,6 @@ document.addEventListener('keydown',function(e){
 <script src="../../lang.js"></script>
 <script src="../../pvx.js"></script>
 <script src="../../pv-config.js"></script>
-<script src="../../festival.js" defer></script>
 <script src="../../pv-show.js"></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='../../';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open PriceVista Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(46,124,246,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='../../assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 </body>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Best Pet Supplies — Compare Prices | PriceVista</title>
-<meta name="description" content="Compare prices on dog beds, pet carriers and crates — real products with listed prices from merchant catalogues, checked 1 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
+<meta name="description" content="Compare prices on dog beds, pet carriers and crates — real products with listed prices from merchant catalogues, checked 1–2 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
 <link rel="stylesheet" href="../../style.css">
 <style>
 .pv-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
@@ -43,106 +43,225 @@
     <div class="page-head">
       <p class="crumb"><a href="../../">Home</a> › <a href="../../#categories">Categories</a> › Pet Supplies</p>
       <h1>Best Pet Supplies</h1>
-      <p>Dog beds, pet carriers and crates — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to check the live price at 6 stores first.</p>
+      <p>Dog beds, pet carriers and crates — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to see every store's price first.</p>
     </div>
   </div>
   <section class="section" style="padding-top:16px">
     <div class="wrap">
-      <div class="grid">
-        <div class="card">
+      <div class="pv-subchips" role="group" aria-label="Filter by sub-category">
+        <button class="pv-subchip active" type="button" data-sub="" onclick="pvSubFilter(this)">All (16)</button>
+        <button class="pv-subchip" type="button" data-sub="Cat Furniture" onclick="pvSubFilter(this)">Cat Furniture (2)</button>
+        <button class="pv-subchip" type="button" data-sub="Dog Beds" onclick="pvSubFilter(this)">Dog Beds (6)</button>
+        <button class="pv-subchip" type="button" data-sub="Crates &amp; Carriers" onclick="pvSubFilter(this)">Crates &amp; Carriers (6)</button>
+        <button class="pv-subchip" type="button" data-sub="Toys &amp; Play" onclick="pvSubFilter(this)">Toys &amp; Play (2)</button>
+      </div>
+      <div class="grid" id="pvGrid">
+        <div class="card" data-sub="Dog Beds">
           <img class="pv-img" data-cat="pets-0" alt="Orvis RecoveryZone® Couch Dog Bed | Brown | Size Large" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
-          <span class="tag">Pet Supplies</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Dog Beds</span>
           <h3>Orvis RecoveryZone® Couch Dog Bed</h3>
           <div class="pv-price">$321.75 <span class="pv-at">at Orvis</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">4 stores par hai · from $169</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.orvis.com/product/orvis-recoveryzone-couch-dog-bed/3FC25553.html?utm_source=meta&amp;utm_medium=social" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(0,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Crates &amp; Carriers">
           <img class="pv-img" data-cat="pets-1" alt="Songmics Home - Dog Crate, Collapsible Pet Carrier, L, Portable Soft Dog Crate, Oxford Fabric, Mesh, Metal Frame, with Handle - Gray" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
-          <span class="tag">Pet Supplies</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Crates &amp; Carriers</span>
           <h3>Songmics Home - Dog Crate, Collapsible Pet Carrier, L, Portable</h3>
           <div class="pv-price">$59.99 <span class="pv-at">at Best Buy</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bestbuy.com/product/songmics-home-dog-crate-collapsible-pet-carrier-l-portable-soft-dog-crate-oxford-fabric-mesh-metal-frame-with-handle-gray/JJ847K6PPT/sku/13076275?utm_source=meta&amp;utm_medium=feed&amp;fs=tpdonk" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(1,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Dog Beds">
           <img class="pv-img" data-cat="pets-2" alt="Orvis ComfortFill-Eco™ Couch Dog Bed | Slate | Size Large | Recycled Materials" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
-          <span class="tag">Pet Supplies</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Dog Beds</span>
           <h3>Orvis ComfortFill-Eco™ Couch Dog Bed</h3>
           <div class="pv-price">$216.75 <span class="pv-at">at Orvis</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">4 stores par hai · from $169</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.orvis.com/product/orvis-comfortfill-eco-couch-dog-bed/20BA0953.html?utm_source=meta&amp;utm_medium=social" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(2,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Crates &amp; Carriers">
           <img class="pv-img" data-cat="pets-3" alt="Songmics Home - Dog Crate, Collapsible Pet Carrier, XXXL, Portable Soft Dog Crate, Oxford Fabric, Mesh, Metal Frame, with Handle - Black" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
-          <span class="tag">Pet Supplies</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Crates &amp; Carriers</span>
           <h3>Songmics Home - Dog Crate, Collapsible Pet Carrier, XXXL</h3>
           <div class="pv-price">$82.99 <span class="pv-at">at Best Buy</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bestbuy.com/product/songmics-home-dog-crate-collapsible-pet-carrier-xxxl-portable-soft-dog-crate-oxford-fabric-mesh-metal-frame-with-handle-black/JJ847KPV66/sku/13076301?utm_source=meta&amp;utm_medium=feed&amp;fs=tpccdh" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(3,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Dog Beds">
           <img class="pv-img" data-cat="pets-4" alt="Veronica Coastal Beach | Chestnut Handwoven Rattan Dog Bed" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
-          <span class="tag">Pet Supplies</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Dog Beds</span>
           <h3>Veronica Coastal Beach Rattan Dog Bed</h3>
           <div class="pv-price">$283 <span class="pv-at">at Kathy Kuo Home</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.kathykuohome.com/Product/Detail/132300-Veronica-Coastal-Beach-Chestnut-Handwoven-Rattan-Dog-Bed?utm_source=meta&amp;utm_medium=social" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(4,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Crates &amp; Carriers">
           <img class="pv-img" data-cat="pets-5" alt="Mirapet - Pet Carrier, Collapsible Crate for Large Dogs or Cats, 35&quot;, Brown/Beige" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
-          <span class="tag">Pet Supplies</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Crates &amp; Carriers</span>
           <h3>Mirapet - Pet Carrier, Collapsible Crate for Large Dogs or Cats</h3>
           <div class="pv-price">$223.99 <span class="pv-at">at Best Buy</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $223.99</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bestbuy.com/product/mirapet-pet-carrier-collapsible-crate-for-large-dogs-or-cats-35-brown-beige/J7XSSQTPZJ/sku/12921558?utm_source=meta&amp;utm_medium=feed&amp;fs=tpafiu" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(5,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Dog Beds">
           <img class="pv-img" data-cat="pets-6" alt="Orvis ComfortFill-Eco™ Deluxe Dog Bed | Brown Tweed | Size Large | Recycled Materials" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
-          <span class="tag">Pet Supplies</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Dog Beds</span>
           <h3>Orvis ComfortFill-Eco™ Deluxe Dog Bed</h3>
           <div class="pv-price">$261.75 <span class="pv-at">at Orvis</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">4 stores par hai · from $169</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.orvis.com/product/orvis-comfortfill-eco-deluxe-dog-bed/20FF0253.html?utm_source=meta&amp;utm_medium=social" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(6,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Crates &amp; Carriers">
           <img class="pv-img" data-cat="pets-7" alt="Songmics Home - Collapsible Dog Crate, 42-Inch Portable Dog Travel Crate for Extra Large Dogs, Oxford Fabric Pet Carrier - Ink Black" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
-          <span class="tag">Pet Supplies</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Crates &amp; Carriers</span>
           <h3>Songmics Home - Collapsible Dog Crate, 42-Inch Portable Dog</h3>
           <div class="pv-price">$99.99 <span class="pv-at">at Best Buy</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bestbuy.com/product/songmics-home-collapsible-dog-crate-42-inch-portable-dog-travel-crate-for-extra-large-dogs-oxford-fabric-pet-carrier-ink-black/JJ847K78H3/sku/13076298?utm_source=meta&amp;utm_medium=feed&amp;fs=tpecbd" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(7,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Cat Furniture">
+          <img class="pv-img" data-cat="pets-8" alt="Eco-Scratcher" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Cat Furniture</span>
+          <h3>Eco-Scratcher</h3>
+          <div class="pv-price">$59 <span class="pv-at">at Petpalsgroup</span></div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.petpalsgroup.com/product-page/petpals-eco-scratcher?variantId=4290f3a2-1f69-4ad0-a366-6af11f0574ac&amp;utm_medium=wix_meta_feed&amp;fbclid=IwAR6Bch6VrWRbP3DuVWh_8UiOR7Ablalu7paKweiFOx_wNCjIOCALC5gFAdncKA_maisc_MbpqtQbASD2OkWz1a19lDA" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(8,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Toys &amp; Play">
+          <img class="pv-img" data-cat="pets-9" alt="Cat Toy Variety Set – 20/21/24/26 Piece Interactive Kitten Toy Bundle with Teaser Wands, Mice, Crinkle Balls &amp; Springs, Select Sets Include Foldable Tunnel (Multicolor)" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Toys &amp; Play</span>
+          <h3>Cat Toy Variety Set – 20/21/24/26 Piece Interactive Kitten Toy</h3>
+          <div class="pv-price">$29.99 <span class="pv-at">at Wayfair</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.wayfair.com/Trinx--Cat-Toy-Variety-Set-%E2%80%93-20212426-Piece-Interactive-Kitten-Toy-Bundle-with-Teaser-Wands-Mice-Crinkle-Balls-and-Springs-Select-Sets-Include-Foldable-Tunnel-Multicolor--X232877021-L1116-K~W121766910.html?refid=FBMS49-W121766910_1661599930&amp;PiID%5B%5D=1661599930&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(9,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Dog Beds">
+          <img class="pv-img" data-cat="pets-10" alt="Tara Coastal Beach | Natural Handwoven Rattan Dog Bed" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Dog Beds</span>
+          <h3>Tara Coastal Beach</h3>
+          <div class="pv-price">$437 <span class="pv-at">at Kathy Kuo Home</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.kathykuohome.com/Product/Detail/132299-Tara-Coastal-Beach-Natural-Handwoven-Rattan-Dog-Bed?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(10,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Crates &amp; Carriers">
+          <img class="pv-img" data-cat="pets-11" alt="Foldable Dog Crate Pet Carrier 4 Door Indoor And Outdoor Use" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Crates &amp; Carriers</span>
+          <h3>Foldable Dog Crate Pet Carrier 4 Door Indoor And Outdoor Use</h3>
+          <div class="pv-price">$66.99 <span class="pv-at">at Wayfair</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.wayfair.com/Tucker-Murphy-Pet%E2%84%A2--Foldable-Dog-Crate-Pet-Carrier-4-Door-Indoor-And-Outdoor-Use-X222893329-L1008-K~W111782218.html?refid=FBMS49-W111782218_1476763398&amp;PiID%5B%5D=1476763398&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(11,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Cat Furniture">
+          <img class="pv-img" data-cat="pets-12" alt="Cozito Cat Tree Solid Wood Modern Tower with Condo Perch - Natural" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Cat Furniture</span>
+          <h3>Cozito Cat Tree Solid Wood Modern Tower with Condo Perch - Natural</h3>
+          <div class="pv-price">$206.98 <span class="pv-at">at Macy&#x27;s</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.macys.com/shop/product/cozito-cat-tree-solid-wood-modern-tower-with-condo-perch?ID=26911779&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(12,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Toys &amp; Play">
+          <img class="pv-img" data-cat="pets-13" alt="Qopr 55 Pcs Cat Toys For Indoor Cats, Interactive Kitten Toy Set With Balls, Mice, Springs, Feather Wand &amp; Bell Toys" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Toys &amp; Play</span>
+          <h3>Qopr 55 Pcs Cat Toys For Indoor Cats, Interactive Kitten Toy Set</h3>
+          <div class="pv-price">$31.99 <span class="pv-at">at Walmart</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.walmart.com/ip/20100056901?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(13,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Dog Beds">
+          <img class="pv-img" data-cat="pets-14" alt="Saatva Dog Bed | L / XL | Slate" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Dog Beds</span>
+          <h3>Saatva Dog Bed</h3>
+          <div class="pv-price">$295 <span class="pv-at">at Saatva</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.saatva.com/mattresses/dog-bed?sku=SPTBED-TGR-L&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(14,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Crates &amp; Carriers">
+          <img class="pv-img" data-cat="pets-15" alt="Pet Life 360 Vista View Collapsible Metal Framed Pet Dog Crate Carrier, SM, Navy" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🐾</span>
+          <span class="tag">Pet Supplies</span><span class="tag pv-subtag">Crates &amp; Carriers</span>
+          <h3>Pet Life 360 Vista View Collapsible Metal Framed Pet Dog Crate</h3>
+          <div class="pv-price">$52.99 <span class="pv-at">at Target</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $52.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.target.com/p/pet-life-360-vista-view-collapsible-metal-framed-pet-dog-crate-carrier-sm-navy/-/A-1013460746?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(15,'cmpOut')">Compare</button>
           </div>
         </div>
       </div>
@@ -150,7 +269,7 @@
       <p style="text-align:center;margin-top:26px"><a class="btn-ghost" href="../../store/">See all 36 categories in the Store →</a></p>
     </div>
   </section>
-  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
+  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1–2 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
 </main>
 
 <div class="pv-modal" id="pvSigninModal" role="dialog" aria-modal="true" aria-labelledby="pvSigninTitle">
@@ -174,9 +293,9 @@
       <a href="../../terms/">Terms of Use</a>
       <a href="../../disclosure/">Affiliate Disclosure</a>
     </nav>
-    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
+    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1–2 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
     <p class="fine">Free tools run 100% in your browser. Your files never leave your device.</p>
-    <p class="fine pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
+    <p class="fine pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
     <p class="fine">© 2026 PriceVista.</p>
   </div>
 </footer>
@@ -190,24 +309,31 @@ const PV_SITES=[
 ["AliExpress",q=>`https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`],
 ["Daraz",q=>`https://www.daraz.pk/catalog/?q=${encodeURIComponent(q)}`]
 ];
-var PVQ=[{"q": "Orvis RecoveryZone Couch Dog Bed", "m": "Orvis", "p": "$321.75", "u": "https://www.orvis.com/product/orvis-recoveryzone-couch-dog-bed/3FC25553.html?utm_source=meta&utm_medium=social"}, {"q": "SONGMICS HOME Dog Crate Collapsible Pet Carrier", "m": "Best Buy", "p": "$59.99", "u": "https://www.bestbuy.com/product/songmics-home-dog-crate-collapsible-pet-carrier-l-portable-soft-dog-crate-oxford-fabric-mesh-metal-frame-with-handle-gray/JJ847K6PPT/sku/13076275?utm_source=meta&utm_medium=feed&fs=tpdonk"}, {"q": "Orvis ComfortFill Eco Couch Dog Bed", "m": "Orvis", "p": "$216.75", "u": "https://www.orvis.com/product/orvis-comfortfill-eco-couch-dog-bed/20BA0953.html?utm_source=meta&utm_medium=social"}, {"q": "SONGMICS dog crate XXXL collapsible pet carrier", "m": "Best Buy", "p": "$82.99", "u": "https://www.bestbuy.com/product/songmics-home-dog-crate-collapsible-pet-carrier-xxxl-portable-soft-dog-crate-oxford-fabric-mesh-metal-frame-with-handle-black/JJ847KPV66/sku/13076301?utm_source=meta&utm_medium=feed&fs=tpccdh"}, {"q": "Veronica rattan dog bed", "m": "Kathy Kuo Home", "p": "$283", "u": "https://www.kathykuohome.com/Product/Detail/132300-Veronica-Coastal-Beach-Chestnut-Handwoven-Rattan-Dog-Bed?utm_source=meta&utm_medium=social"}, {"q": "Mirapet Pet Carrier Collapsible Crate Large", "m": "Best Buy", "p": "$223.99", "u": "https://www.bestbuy.com/product/mirapet-pet-carrier-collapsible-crate-for-large-dogs-or-cats-35-brown-beige/J7XSSQTPZJ/sku/12921558?utm_source=meta&utm_medium=feed&fs=tpafiu"}, {"q": "Orvis ComfortFill Eco Deluxe Dog Bed", "m": "Orvis", "p": "$261.75", "u": "https://www.orvis.com/product/orvis-comfortfill-eco-deluxe-dog-bed/20FF0253.html?utm_source=meta&utm_medium=social"}, {"q": "SONGMICS dog crate 42 inch portable", "m": "Best Buy", "p": "$99.99", "u": "https://www.bestbuy.com/product/songmics-home-collapsible-dog-crate-42-inch-portable-dog-travel-crate-for-extra-large-dogs-oxford-fabric-pet-carrier-ink-black/JJ847K78H3/sku/13076298?utm_source=meta&utm_medium=feed&fs=tpecbd"}];
+var PVQ=[{"q": "Orvis RecoveryZone Couch Dog Bed", "m": "Orvis", "p": "$321.75", "u": "https://www.orvis.com/product/orvis-recoveryzone-couch-dog-bed/3FC25553.html?utm_source=meta&utm_medium=social", "d": "2 Dec 2026", "o": [{"m": "Sportsmans", "p": "$169", "u": "https://www.sportsmans.com/hunting-gear-supplies/dog-supplies-equipment/crates-beds/dog-beds-pads/orvis-comfortfill-eco-wraparound-dog-bed-with-fleece/p/1902745?fbclid=IwAR4UdhCZKJX-y0r9OkcKcI66Ct54ilMBjiVy_x0yryYON7Lu_oZtXFbrFqF8Gg_maisc_AOCHN6e3TrGuDqoQk55X1g&utm_source=meta&utm_medium=social"}, {"m": "Thesportingshoppe", "p": "$259", "u": "https://thesportingshoppe.com/product/orvis-recoveryzone-couch-dog-bed-granite-large/?fbclid=IwAR4ICtT6C9-fMEpGlsUbb2q5HC1xGT-X9V7jHBJ3cVR9WB_44RYgCz8xW000bg_maisc_FP3hmmnNQ86WSIjg8NIOWA&utm_source=meta&utm_medium=social"}, {"m": "Cabelas", "p": "$298", "u": "https://www.cabelas.com/p/orvis-comfortfill-eco-couch-dog-bed?fbclid=IwAR7N2qmOlzyZ6oeic9zvLVMaM8kswOxBJ2SXLnyQsx6cEewTlzwUnM0FY3--zw_maisc__cG57QHHT3yeHKp6upVRiA&utm_source=meta&utm_medium=social"}]}, {"q": "SONGMICS HOME Dog Crate Collapsible Pet Carrier", "m": "Best Buy", "p": "$59.99", "u": "https://www.bestbuy.com/product/songmics-home-dog-crate-collapsible-pet-carrier-l-portable-soft-dog-crate-oxford-fabric-mesh-metal-frame-with-handle-gray/JJ847K6PPT/sku/13076275?utm_source=meta&utm_medium=feed&fs=tpdonk", "d": "2 Dec 2026"}, {"q": "Orvis ComfortFill Eco Couch Dog Bed", "m": "Orvis", "p": "$216.75", "u": "https://www.orvis.com/product/orvis-comfortfill-eco-couch-dog-bed/20BA0953.html?utm_source=meta&utm_medium=social", "d": "2 Dec 2026", "o": [{"m": "Sportsmans", "p": "$169", "u": "https://www.sportsmans.com/hunting-gear-supplies/dog-supplies-equipment/crates-beds/dog-beds-pads/orvis-comfortfill-eco-wraparound-dog-bed-with-fleece/p/1902745?fbclid=IwAR4UdhCZKJX-y0r9OkcKcI66Ct54ilMBjiVy_x0yryYON7Lu_oZtXFbrFqF8Gg_maisc_AOCHN6e3TrGuDqoQk55X1g&utm_source=meta&utm_medium=social"}, {"m": "Thesportingshoppe", "p": "$259", "u": "https://thesportingshoppe.com/product/orvis-recoveryzone-couch-dog-bed-granite-large/?fbclid=IwAR4ICtT6C9-fMEpGlsUbb2q5HC1xGT-X9V7jHBJ3cVR9WB_44RYgCz8xW000bg_maisc_FP3hmmnNQ86WSIjg8NIOWA&utm_source=meta&utm_medium=social"}, {"m": "Cabelas", "p": "$298", "u": "https://www.cabelas.com/p/orvis-comfortfill-eco-couch-dog-bed?fbclid=IwAR7N2qmOlzyZ6oeic9zvLVMaM8kswOxBJ2SXLnyQsx6cEewTlzwUnM0FY3--zw_maisc__cG57QHHT3yeHKp6upVRiA&utm_source=meta&utm_medium=social"}]}, {"q": "SONGMICS dog crate XXXL collapsible pet carrier", "m": "Best Buy", "p": "$82.99", "u": "https://www.bestbuy.com/product/songmics-home-dog-crate-collapsible-pet-carrier-xxxl-portable-soft-dog-crate-oxford-fabric-mesh-metal-frame-with-handle-black/JJ847KPV66/sku/13076301?utm_source=meta&utm_medium=feed&fs=tpccdh", "d": "2 Dec 2026"}, {"q": "Veronica rattan dog bed", "m": "Kathy Kuo Home", "p": "$283", "u": "https://www.kathykuohome.com/Product/Detail/132300-Veronica-Coastal-Beach-Chestnut-Handwoven-Rattan-Dog-Bed?utm_source=meta&utm_medium=social", "d": "2 Dec 2026"}, {"q": "Mirapet Pet Carrier Collapsible Crate Large", "m": "Best Buy", "p": "$223.99", "u": "https://www.bestbuy.com/product/mirapet-pet-carrier-collapsible-crate-for-large-dogs-or-cats-35-brown-beige/J7XSSQTPZJ/sku/12921558?utm_source=meta&utm_medium=feed&fs=tpafiu", "d": "2 Dec 2026", "o": [{"m": "Target", "p": "$223.99", "u": "https://www.target.com/p/mirapet-pet-carrier-collapsible-crate-for-large-dogs-or-cats-35-brown-beige/-/A-1012551696?fbclid=IwAR5FeuETNukavU5AfymoFwopotLtyz08PjypPaP3H-cyLpr92XLx9639nOR5pA_maisc_g0au4yLfS-yI0wyPQjEwLg&utm_source=meta&utm_medium=social"}]}, {"q": "Orvis ComfortFill Eco Deluxe Dog Bed", "m": "Orvis", "p": "$261.75", "u": "https://www.orvis.com/product/orvis-comfortfill-eco-deluxe-dog-bed/20FF0253.html?utm_source=meta&utm_medium=social", "d": "2 Dec 2026", "o": [{"m": "Sportsmans", "p": "$169", "u": "https://www.sportsmans.com/hunting-gear-supplies/dog-supplies-equipment/crates-beds/dog-beds-pads/orvis-comfortfill-eco-wraparound-dog-bed-with-fleece/p/1902745?fbclid=IwAR4UdhCZKJX-y0r9OkcKcI66Ct54ilMBjiVy_x0yryYON7Lu_oZtXFbrFqF8Gg_maisc_AOCHN6e3TrGuDqoQk55X1g&utm_source=meta&utm_medium=social"}, {"m": "Cabelas", "p": "$298", "u": "https://www.cabelas.com/p/orvis-comfortfill-eco-couch-dog-bed?fbclid=IwAR7N2qmOlzyZ6oeic9zvLVMaM8kswOxBJ2SXLnyQsx6cEewTlzwUnM0FY3--zw_maisc__cG57QHHT3yeHKp6upVRiA&utm_source=meta&utm_medium=social"}, {"m": "Basspro", "p": "$298", "u": "https://www.basspro.com/p/orvis-comfortfill-eco-couch-dog-bed?fbclid=IwAR46OcjvRJeNrJpoj7HCtNMn0VnEw-Ws3jNrI9SyGGWd0Gm6Mq06vSsMy9_HKQ_maisc_X-eeG7qMTrK3B--rFlwiEA&utm_source=meta&utm_medium=social"}]}, {"q": "SONGMICS dog crate 42 inch portable", "m": "Best Buy", "p": "$99.99", "u": "https://www.bestbuy.com/product/songmics-home-collapsible-dog-crate-42-inch-portable-dog-travel-crate-for-extra-large-dogs-oxford-fabric-pet-carrier-ink-black/JJ847K78H3/sku/13076298?utm_source=meta&utm_medium=feed&fs=tpecbd", "d": "2 Dec 2026"}, {"q": "PetPals Eco Scratcher", "m": "Petpalsgroup", "p": "$59", "u": "https://www.petpalsgroup.com/product-page/petpals-eco-scratcher?variantId=4290f3a2-1f69-4ad0-a366-6af11f0574ac&utm_medium=wix_meta_feed&fbclid=IwAR6Bch6VrWRbP3DuVWh_8UiOR7Ablalu7paKweiFOx_wNCjIOCALC5gFAdncKA_maisc_MbpqtQbASD2OkWz1a19lDA", "d": "1 Dec 2026"}, {"q": "Trinx Cat Toy Variety Set 20", "m": "Wayfair", "p": "$29.99", "u": "https://www.wayfair.com/Trinx--Cat-Toy-Variety-Set-%E2%80%93-20212426-Piece-Interactive-Kitten-Toy-Bundle-with-Teaser-Wands-Mice-Crinkle-Balls-and-Springs-Select-Sets-Include-Foldable-Tunnel-Multicolor--X232877021-L1116-K~W121766910.html?refid=FBMS49-W121766910_1661599930&PiID%5B%5D=1661599930&utm_source=meta", "d": "2 Dec 2026"}, {"q": "Kathy Kuo Home Tara Coastal Beach", "m": "Kathy Kuo Home", "p": "$437", "u": "https://www.kathykuohome.com/Product/Detail/132299-Tara-Coastal-Beach-Natural-Handwoven-Rattan-Dog-Bed?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Tucker Murphy Pet Foldable Dog Crate Carrier Door", "m": "Wayfair", "p": "$66.99", "u": "https://www.wayfair.com/Tucker-Murphy-Pet%E2%84%A2--Foldable-Dog-Crate-Pet-Carrier-4-Door-Indoor-And-Outdoor-Use-X222893329-L1008-K~W111782218.html?refid=FBMS49-W111782218_1476763398&PiID%5B%5D=1476763398&utm_source=meta", "d": "2 Dec 2026"}, {"q": "Cozito Cat Tree Solid Wood Modern", "m": "Macy's", "p": "$206.98", "u": "https://www.macys.com/shop/product/cozito-cat-tree-solid-wood-modern-tower-with-condo-perch?ID=26911779&utm_source=meta", "d": "2 Dec 2026"}, {"q": "QOPR 55 Pcs Cat Toys Indoor", "m": "Walmart", "p": "$31.99", "u": "https://www.walmart.com/ip/20100056901?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Saatva Dog Bed", "m": "Saatva", "p": "$295", "u": "https://www.saatva.com/mattresses/dog-bed?sku=SPTBED-TGR-L&utm_source=meta", "d": "2 Dec 2026"}, {"q": "Pet Life 360 Vista View Collapsible Metal", "m": "Target", "p": "$52.99", "u": "https://www.target.com/p/pet-life-360-vista-view-collapsible-metal-framed-pet-dog-crate-carrier-sm-navy/-/A-1013460746?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Retail", "p": "$56.75", "u": "https://retail.petlifebrand.com/products/pet-life-easy-folding-zippered-folding-collapsible-wire-framed-lightweight-pet-dog-crate-carrier?variant=21327676309588&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&fbclid=IwAR44HdAsmJTS6Jpodwvcp6PqpHUUZguTVr8HeehzcMOre79fXNUsR8zUpAdgig_maisc_aDBm7az7Qkms3001dH4QcA&utm_source=meta"}, {"m": "Modesens", "p": "$104", "u": "https://modesens.com/product/pet-life-360-vista-view-zippered-soft-folding-collapsible-durable-metal-framed-pet-dog-crate-house-carrier-metallic-135287627/?country=us&language=en&refinfo=fb_fbfPetLifeua-HeBePeCaViCaEy135287627&fbclid=IwAR7U_YddO6KL4w0-qiIFYDM-A2GTzfhzaWEEDSkLfoD8Sm2JrLJ9UnwJzo9EZQ_maisc_bcstVisaQ4GUO_6gg-Gwdg&utm_source=meta&utm_medium=social"}]}];
 function pvImgFallback(img){
   img.onerror=null;
   img.style.display='none';
   var ic=img.parentNode.querySelector('.pv-fbicon');
   if(ic)ic.style.display='flex';
 }
+function pvPriceNum(s){var m=/([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(s||'');return m?parseFloat(m[1].replace(/,/g,'')):null;}
+function pvOfferList(listed){
+  var all=[{m:listed.m,p:listed.p,u:listed.u}];
+  (listed.o||[]).forEach(function(o){all.push({m:o.m,p:o.p,u:o.u});});
+  var byM={};
+  all.forEach(function(o){var k=(o.m||'').toLowerCase();if(!byM[k]||pvPriceNum(o.p)<pvPriceNum(byM[k].p))byM[k]=o;});
+  return Object.keys(byM).map(function(k){return byM[k];}).sort(function(a,b){return pvPriceNum(a.p)-pvPriceNum(b.p);});
+}
 function pvRowsHTML(q,listed){
-  var listedSite=-1;
-  if(listed){for(var i=0;i<PV_SITES.length;i++){if(PV_SITES[i][0]===listed.m)listedSite=i;}}
   var rows='';
-  if(listed&&listedSite<0){
-    rows+='<div class="pv-row listed"><span class="pv-row-store">'+listed.m+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
+  if(listed){
+    var d=listed.d||'1 Dec 2026';
+    rows+=pvOfferList(listed).map(function(o,i){
+      return '<div class="pv-row listed'+(i===0?' cheapest':'')+'"><span class="pv-row-store">'+o.m+'</span><span class="pv-row-tag">✅ Listed price (checked '+d+')</span><span class="pv-row-price">'+o.p+'</span>'+(i===0?'<span class="pv-cheap">🏆 Cheapest · Sab se sasta</span>':'')+'<a href="'+o.u+'" target="_blank" rel="noopener">Buy →</a></div>';
+    }).join('');
+    rows+='<div class="pv-row-ship">Aur stores par live price dekho:</div>';
   }
-  rows+=PV_SITES.map(function(st,i){
-    if(i===listedSite){
-      return '<div class="pv-row listed"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
-    }
+  rows+=PV_SITES.map(function(st){
     return '<div class="pv-row"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="'+st[1](q)+'" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
   }).join('');
   return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for “'+q+'”</div>'+rows+'<div class="pv-row-ship">Shipping: shown at store</div></div>';
@@ -219,6 +345,17 @@ function pvDeal(i,id){
   const el=document.getElementById(id);
   pvRender(el,PVQ[i].q,PVQ[i]);
   el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function pvSubFilter(btn){
+  var sub=btn.getAttribute('data-sub');
+  var cards=document.querySelectorAll('.card[data-sub]');
+  for(var i=0;i<cards.length;i++){
+    cards[i].style.display=(!sub||cards[i].getAttribute('data-sub')===sub)?'':'none';
+  }
+  var btns=document.querySelectorAll('.pv-subchip');
+  for(var j=0;j<btns.length;j++){btns[j].classList.toggle('active',btns[j]===btn);}
+  var grid=document.getElementById('pvGrid');
+  if(grid)grid.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function pvSignIn(){
   document.getElementById('pvSigninModal').classList.add('open');
@@ -259,7 +396,6 @@ document.addEventListener('keydown',function(e){
 <script src="../../lang.js"></script>
 <script src="../../pvx.js"></script>
 <script src="../../pv-config.js"></script>
-<script src="../../festival.js" defer></script>
 <script src="../../pv-show.js"></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='../../';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open PriceVista Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(46,124,246,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='../../assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 </body>

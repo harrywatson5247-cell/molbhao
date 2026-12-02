@@ -83,7 +83,8 @@
     ["sports", ["sport", "fitnes", "yoga", "dumbbell", "gym", "exercise", "khelkood", "warzish"]],
     ["baby", ["baby", "babie", "stroller", "crib", "nursery", "infant", "bacha", "bachay", "bachon"]],
     ["perfumes", ["perfume", "perfumes", "cologne", "fragrance", "attar", "khushbu", "khushboo"]],
-    ["pets", ["pets", "pet", "dog", "cat", "dogs", "cats", "kutta", "billi", "janwar"]]
+    ["pets", ["pets", "pet", "dog", "cat", "dogs", "cats", "kutta", "billi", "janwar"]],
+    ["digital", ["digital", "gift", "card", "giftcard", "software", "ebook", "e-book", "licence", "license", "antivirus", "roblox", "steam"]]
   ];
   function pvaFindCategory(DATA, qtoks) {
     for (var i = 0; i < PVA_CAT_KEYS.length; i++) {
@@ -178,16 +179,29 @@
   function pvaCardHTML(p, DATA) {
     return '<div class="pva-card"><div class="pva-card-name">' + pvaEsc(p.n) + '</div>' +
       '<div class="pva-card-meta"><span class="pva-card-price">' + pvaEsc(p.p) + '</span> at ' +
-      pvaEsc(p.m) + ' · Listed price · checked ' + pvaEsc(DATA.checked) + '</div>' +
+      pvaEsc(p.m) + ' · Listed price · checked ' + pvaEsc(p.d || DATA.checked) + '</div>' +
       '<div class="pva-card-btns"><a class="pva-btn" href="' + pvaEsc(p.u) + '" target="_blank" rel="noopener">View Deal →</a>' +
       '<button type="button" class="pva-btn ghost pva-cmp" data-q="' + pvaEsc(p.q) + '" data-m="' +
-      pvaEsc(p.m) + '" data-p="' + pvaEsc(p.p) + '" data-u="' + pvaEsc(p.u) + '">Compare</button></div></div>';
+      pvaEsc(p.m) + '" data-p="' + pvaEsc(p.p) + '" data-u="' + pvaEsc(p.u) + '"' +
+      (p.o ? ' data-o="' + pvaEsc(JSON.stringify(p.o)) + '"' : '') +
+      (p.d ? ' data-d="' + pvaEsc(p.d) + '"' : '') + '>Compare</button></div></div>';
   }
   function pvaCatBtnHTML(cat) {
     return '<div class="pva-card-btns"><a class="pva-btn" href="' + pvaEsc(cat.path) + '" data-pva-root="' +
       pvaEsc(cat.path) + '">View all ' + pvaEsc(cat.title) + ' products →</a></div>';
   }
-  function pvaListedOf(p) { return { m: p.m, p: p.p, u: p.u }; }
+  function pvaListedOf(p) { return { m: p.m, p: p.p, u: p.u, o: p.o || null, d: p.d || null }; }
+  function pvaCheapestParts(p) {
+    if (!p.o || !p.o.length) return null;
+    var all = [{ m: p.m, p: p.p }].concat(p.o);
+    var best = all[0];
+    for (var i = 1; i < all.length; i++)
+      if (pvaPriceNum(all[i].p) < pvaPriceNum(best.p)) best = all[i];
+    return {
+      en: " Cheapest: " + best.p + " at " + best.m + " — " + all.length + " stores have it.",
+      rom: " Sab se sasta: " + best.m + " par " + best.p + " — kul " + all.length + " stores par hai."
+    };
+  }
 
   /* Knowledge base — wording mirrors the site's FAQ / legal / service pages. */
   function pvaKB(rom) {
@@ -292,7 +306,7 @@
         var where = poolLabel ? " (" + poolLabel + ")" : "";
         var say = (cheap ? tt("The cheapest", "Sab se sasta") : tt("The most expensive", "Sab se mehnga")) +
           where + ": " + pick.n + " — " + pick.p + " at " + pick.m +
-          tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").");
+          tt(" (listed price, checked " + (pick.d || DATA.checked) + ").", " (listed price, checked " + (pick.d || DATA.checked) + ").");
         return done(say, pvaEsc(say) + pvaCardHTML(pick, DATA), null);
       }
     }
@@ -384,7 +398,7 @@
     if (strongProd && !hasPriceWord && !wantCompare && (showWord || (qtoks.length >= 1 && qtoks.length <= 4))) {
       var np = scored[0].p;
       var priceLineN = np.n + " — " + np.p + " at " + np.m +
-        tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").");
+        tt(" (listed price, checked " + (np.d || DATA.checked) + ").", " (listed price, checked " + (np.d || DATA.checked) + ").");
       var confirmN = np.n + " — " + np.p + " at " + np.m + tt(". Opening it for you…",
         ". Isko khol raha hoon…");
       return doneNav(confirmN, pvaEsc(priceLineN) + pvaCardHTML(np, DATA), { path: np.cp, show: np.q });
@@ -415,8 +429,10 @@
         return done(say2, pvaEsc(say2) + pvaCardHTML(top.p, DATA) + pvaCardHTML(scored[1].p, DATA),
           wantCompare ? { q: top.p.q, listed: pvaListedOf(top.p) } : null);
       }
+      var cpParts = pvaCheapestParts(top.p);
       var sayP = top.p.n + " — " + top.p.p + " at " + top.p.m +
-        tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").") +
+        tt(" (listed price, checked " + (top.p.d || DATA.checked) + ").", " (listed price, checked " + (top.p.d || DATA.checked) + ").") +
+        (cpParts ? tt(cpParts.en, cpParts.rom) : "") +
         (wantCompare ? tt(" Here is the 6-store comparison below.", " Neeche 6 stores ki comparison de raha hoon.") : "");
       return done(sayP, pvaEsc(sayP) + pvaCardHTML(top.p, DATA),
         wantCompare ? { q: top.p.q, listed: pvaListedOf(top.p) } : null);
@@ -552,30 +568,38 @@
     }
   }
 
-  /* compare rows: prefer the page's own pvRowsHTML, else internal copy */
+  /* compare rows: prefer the page's own pvRowsHTML, else internal copy —
+     same offers-first layout: every real listed price (primary + alternate
+     merchants) as a Buy row, cheapest first, then the 6 store search rows. */
   function rowsHTML(q, listed) {
     if (typeof window.pvRowsHTML === "function") return window.pvRowsHTML(q, listed);
-    var listedSite = -1, i;
-    if (listed) for (i = 0; i < PVA_SITES.length; i++) if (PVA_SITES[i][0] === listed.m) listedSite = i;
     var rows = "";
-    if (listed && listedSite < 0) {
-      rows += '<div class="pv-row listed"><span class="pv-row-store">' + pvaEsc(listed.m) +
-        '</span><span class="pv-row-tag">Listed price · checked ' + pvaEsc(DATA ? DATA.checked : "") +
-        '</span><span class="pv-row-price">' + pvaEsc(listed.p) + '</span><a href="' + pvaEsc(listed.u) +
-        '" target="_blank" rel="noopener">View Deal →</a></div>';
+    if (listed) {
+      var d = listed.d || (DATA ? DATA.checked : "");
+      var all = [{ m: listed.m, p: listed.p, u: listed.u }].concat(listed.o || []);
+      var byM = {};
+      all.forEach(function (o) {
+        var k = (o.m || "").toLowerCase();
+        if (!byM[k] || pvaPriceNum(o.p) < pvaPriceNum(byM[k].p)) byM[k] = o;
+      });
+      var offers = Object.keys(byM).map(function (k) { return byM[k]; })
+        .sort(function (a, b) { return pvaPriceNum(a.p) - pvaPriceNum(b.p); });
+      rows += offers.map(function (o, i) {
+        return '<div class="pv-row listed' + (i === 0 ? " cheapest" : "") + '"><span class="pv-row-store">' + pvaEsc(o.m) +
+          '</span><span class="pv-row-tag">✅ Listed price (checked ' + pvaEsc(d) + ')</span>' +
+          '<span class="pv-row-price">' + pvaEsc(o.p) + '</span>' +
+          (i === 0 ? '<span class="pv-cheap">🏆 Cheapest · Sab se sasta</span>' : "") +
+          '<a href="' + pvaEsc(o.u) + '" target="_blank" rel="noopener">Buy →</a></div>';
+      }).join("");
+      rows += '<div class="pv-row-ship">Aur stores par live price dekho:</div>';
     }
-    rows += PVA_SITES.map(function (st, idx) {
-      if (idx === listedSite) {
-        return '<div class="pv-row listed"><span class="pv-row-store">' + st[0] +
-          '</span><span class="pv-row-tag">Listed price · checked ' + pvaEsc(DATA.checked) +
-          '</span><span class="pv-row-price">' + pvaEsc(listed.p) + '</span><a href="' + pvaEsc(listed.u) +
-          '" target="_blank" rel="noopener">View Deal →</a></div>';
-      }
+    rows += PVA_SITES.map(function (st) {
       return '<div class="pv-row"><span class="pv-row-store">' + st[0] +
-        '</span><span class="pv-row-tag">Live price</span><a href="' + st[1](q) +
+        '</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="' + st[1](q) +
         '" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
     }).join("");
-    return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for &ldquo;' + pvaEsc(q) + '&rdquo;</div>' + rows + '</div>';
+    return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for &ldquo;' + pvaEsc(q) + '&rdquo;</div>' + rows +
+      '<div class="pv-row-ship">Shipping: shown at store</div></div>';
   }
 
   /* voice out — speaks in the REPLY language when one is given (Fix 2) */
@@ -700,7 +724,9 @@
   msgsEl.addEventListener("click", function (e) {
     var b = e.target.closest ? e.target.closest(".pva-cmp") : null;
     if (!b) return;
-    var listed = { m: b.getAttribute("data-m"), p: b.getAttribute("data-p"), u: b.getAttribute("data-u") };
+    var listed = { m: b.getAttribute("data-m"), p: b.getAttribute("data-p"), u: b.getAttribute("data-u"),
+      d: b.getAttribute("data-d") || null, o: null };
+    try { var oj = b.getAttribute("data-o"); if (oj) listed.o = JSON.parse(oj); } catch (e) {}
     var wrap = document.createElement("div");
     wrap.innerHTML = rowsHTML(b.getAttribute("data-q"), listed);
     b.closest(".pva-msg").appendChild(wrap);

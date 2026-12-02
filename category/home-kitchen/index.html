@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Best Home &amp; Kitchen — Compare Prices | PriceVista</title>
-<meta name="description" content="Compare prices on cookware sets and espresso machines — real products with listed prices from merchant catalogues, checked 1 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
+<meta name="description" content="Compare prices on cookware sets and espresso machines — real products with listed prices from merchant catalogues, checked 1–2 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
 <link rel="stylesheet" href="../../style.css">
 <style>
 .pv-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
@@ -43,106 +43,225 @@
     <div class="page-head">
       <p class="crumb"><a href="../../">Home</a> › <a href="../../#categories">Categories</a> › Home &amp; Kitchen</p>
       <h1>Best Home &amp; Kitchen</h1>
-      <p>Cookware sets and espresso machines — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to check the live price at 6 stores first.</p>
+      <p>Cookware sets and espresso machines — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to see every store's price first.</p>
     </div>
   </div>
   <section class="section" style="padding-top:16px">
     <div class="wrap">
-      <div class="grid">
-        <div class="card">
+      <div class="pv-subchips" role="group" aria-label="Filter by sub-category">
+        <button class="pv-subchip active" type="button" data-sub="" onclick="pvSubFilter(this)">All (16)</button>
+        <button class="pv-subchip" type="button" data-sub="Espresso &amp; Coffee" onclick="pvSubFilter(this)">Espresso &amp; Coffee (4)</button>
+        <button class="pv-subchip" type="button" data-sub="Knife Sets" onclick="pvSubFilter(this)">Knife Sets (2)</button>
+        <button class="pv-subchip" type="button" data-sub="Cookware Sets" onclick="pvSubFilter(this)">Cookware Sets (8)</button>
+        <button class="pv-subchip" type="button" data-sub="Small Appliances" onclick="pvSubFilter(this)">Small Appliances (2)</button>
+      </div>
+      <div class="grid" id="pvGrid">
+        <div class="card" data-sub="Cookware Sets">
           <img class="pv-img" data-cat="home-kitchen-0" alt="Zwilling Clad CFX Modern Silver Stainless Steel Nonstick 10 Piece Cookware Set" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
-          <span class="tag">Home &amp; Kitchen</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Cookware Sets</span>
           <h3>Zwilling Clad CFX 10-Piece Cookware Set</h3>
           <div class="pv-price">$500 <span class="pv-at">at Kathy Kuo Home</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.kathykuohome.com/Product/Detail/111467-Zwilling-Clad-CFX-Modern-Silver-Stainless-Steel-Nonstick-Piece-Cookware-Set" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(0,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Espresso &amp; Coffee">
           <img class="pv-img" data-cat="home-kitchen-1" alt="Semi-Automatic Espresso Machine with Free Automatic Milk Frother Attachment - Black Matte" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
-          <span class="tag">Home &amp; Kitchen</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Espresso &amp; Coffee</span>
           <h3>KitchenAid Semi-Automatic Espresso Machine</h3>
           <div class="pv-price">$249.99 <span class="pv-at">at KitchenAid</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $249.99</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.kitchenaid.com/countertop-appliances/coffee-products/espresso-machine/semi-automatic-machines/p.semi-automatic-espresso-machine-with-free-automatic-milk-frother-attachment.KES6404BM.html?frt=34&amp;productcategory=unset" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(1,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Espresso &amp; Coffee">
           <img class="pv-img" data-cat="home-kitchen-2" alt="30&quot; Series 9 Minimal Coffee Maker" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
-          <span class="tag">Home &amp; Kitchen</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Espresso &amp; Coffee</span>
           <h3>Fisher &amp; Paykel 30&quot; Series 9 Coffee Maker</h3>
           <div class="pv-price">$4,599 <span class="pv-at">at Fisher &amp; Paykel</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.fisherpaykel.com/us/cooking/companions/minimal-companions/30in-series-9-minimal-coffee-maker-eb30msb3-84219.html" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(2,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Cookware Sets">
           <img class="pv-img" data-cat="home-kitchen-3" alt="D3 Stainless 3-ply Bonded Cookware Set, 14 piece Set" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
-          <span class="tag">Home &amp; Kitchen</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Cookware Sets</span>
           <h3>All-Clad D3 Stainless Cookware Set, 14-Piece</h3>
           <div class="pv-price">$1,299.99 <span class="pv-at">at All-Clad</span></div>
           <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.all-clad.com/d3-stainless-3-ply-bonded-cookware-set-14-piece.html" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(3,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Cookware Sets">
           <img class="pv-img" data-cat="home-kitchen-4" alt="KitchenAid Stainless Steel 3-Ply Base 10-Piece Cookware Set" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
-          <span class="tag">Home &amp; Kitchen</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Cookware Sets</span>
           <h3>KitchenAid Stainless Steel 10-Piece Cookware Set</h3>
           <div class="pv-price">$279.99 <span class="pv-at">at KitchenAid</span></div>
           <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $199.98</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.kitchenaid.com/countertop-appliances/kitchenware/cookware/cookware-sets/p.kitchenaid-stainless-steel-3-ply-base-10-piece-cookware-set.71014.html?productcategory=cookware&amp;frt=41" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(4,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Cookware Sets">
           <img class="pv-img" data-cat="home-kitchen-5" alt="KitchenAid Hard-Anodized Ceramic 12-Piece Cookware Set - Empire Red" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
-          <span class="tag">Home &amp; Kitchen</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Cookware Sets</span>
           <h3>KitchenAid Hard-Anodized Ceramic 12-Piece Cookware Set</h3>
           <div class="pv-price">$188.99 <span class="pv-at">at KitchenAid</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $188.99</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.kitchenaid.com/countertop-appliances/kitchenware/cookware/cookware-sets/p.kitchenaid-hard-anodized-ceramic-12-piece-cookware-set.84852.html?productcategory=cookware&amp;frt=41" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(5,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Cookware Sets">
           <img class="pv-img" data-cat="home-kitchen-6" alt="Anolon - 75818 Nouvelle Copper Stainless Steel Cookware Pots and Pans Set, 10-Piece - Silver" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
-          <span class="tag">Home &amp; Kitchen</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Cookware Sets</span>
           <h3>Anolon Nouvelle Copper Cookware Set, 10-Piece</h3>
           <div class="pv-price">$329.95 <span class="pv-at">at Best Buy</span></div>
           <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $329.95</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bestbuy.com/product/anolon-75818-nouvelle-copper-stainless-steel-cookware-pots-and-pans-set-10-piece-silver/J7LY62Q6C6/sku/13139398?fs=tpax44" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(6,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Cookware Sets">
           <img class="pv-img" data-cat="home-kitchen-7" alt="Create Delicious Nonstick Cookware Pots And Pans Set, 13 Piece, Gray Shimmer" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
-          <span class="tag">Home &amp; Kitchen</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Cookware Sets</span>
           <h3>Create Delicious Nonstick Cookware Set, 13-Piece</h3>
           <div class="pv-price">$280.85 <span class="pv-at">at Walmart</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.walmart.com/ip/20266501788" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(7,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Knife Sets">
+          <img class="pv-img" data-cat="home-kitchen-8" alt="Victorinox (USA) Wood Steak Knife Set" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Knife Sets</span>
+          <h3>Victorinox (USA) Wood Steak Knife Set</h3>
+          <div class="pv-price">$96.99 <span class="pv-at">at Victorinox</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $79.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.victorinox.com/en-US/Products/Cutlery/Steak-Knives/Wood-Steak-Knife-Set-2-pieces/p/5.1120.2G?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(8,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Small Appliances">
+          <img class="pv-img" data-cat="home-kitchen-9" alt="Victorinox (USA) 3-Piece Wood Flat Set" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Small Appliances</span>
+          <h3>Victorinox (USA) 3-Piece Wood Flat Set</h3>
+          <div class="pv-price">$148.99 <span class="pv-at">at Victorinox</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.victorinox.com/en-US/Products/Cutlery/Knife-Blocks-Sets/3-Piece-Wood-Flat-Set/p/5.2060.20R.3US3?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(9,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Espresso &amp; Coffee">
+          <img class="pv-img" data-cat="home-kitchen-10" alt="Nutrichef 12 Piece Kitchenware Pots &amp; Pans Set - Stylish Kitchen Cookware, Non-stick Coating Inside &amp; Outside + Heat Resistant Lacquer Outside, Coffee" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Espresso &amp; Coffee</span>
+          <h3>Nutrichef 12 Piece Kitchenware Pots &amp; Pans Set - Stylish Kitchen</h3>
+          <div class="pv-price">$119.99 <span class="pv-at">at Walmart</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $119.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.walmart.com/ip/312019394?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(10,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Cookware Sets">
+          <img class="pv-img" data-cat="home-kitchen-11" alt="Cook N Home Professional Pots And Pans Kitchen Cookware Set - Includes Saucepans With Lid, Stockpot With Lid, Frying Pans, Heavy Nonstick, 8-piece, Bl" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Cookware Sets</span>
+          <h3>Cook N Home Professional Pots And Pans Kitchen Cookware Set -</h3>
+          <div class="pv-price">$79.99 <span class="pv-at">at Walmart</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $79.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.walmart.com/ip/737690434?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(11,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Knife Sets">
+          <img class="pv-img" data-cat="home-kitchen-12" alt="Woodbury Modern Black Handle Stainless Steel Cheese Knife Set" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Knife Sets</span>
+          <h3>Woodbury Modern Black Handle Stainless Steel Cheese Knife Set</h3>
+          <div class="pv-price">$90 <span class="pv-at">at Kathy Kuo Home</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.kathykuohome.com/Product/Detail/73241-Simon-Pearce-Woodbury-Modern-Black-Handle-Stainless-Steel-Cheese-Knife-Set?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(12,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Small Appliances">
+          <img class="pv-img" data-cat="home-kitchen-13" alt="Victorinox (USA) Swiss Classic 7-Piece Block Set" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Small Appliances</span>
+          <h3>Victorinox (USA) Swiss Classic 7-Piece Block Set</h3>
+          <div class="pv-price">$239.99 <span class="pv-at">at Victorinox</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $239.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.victorinox.com/en-US/Products/Cutlery/Knife-Blocks-Sets/Swiss-Classic-7-Piece-Block-Set/p/6.7000.7US1?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(13,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Espresso &amp; Coffee">
+          <img class="pv-img" data-cat="home-kitchen-14" alt="Breville Bambino Plus Espresso Machine, Damson Blue" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Espresso &amp; Coffee</span>
+          <h3>Breville Bambino Plus Espresso Machine, Damson Blue</h3>
+          <div class="pv-price">$399.95 <span class="pv-at">at Williams Sonoma</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.williams-sonoma.com/products/breville-the-bambino-plus/?catalogId=79&amp;sku=3302893&amp;cm_ven=organicsocial&amp;cm_cat=InstagramFacebook&amp;cm_pla=shoppable&amp;cm_ite=skuname/&amp;utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(14,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Cookware Sets">
+          <img class="pv-img" data-cat="home-kitchen-15" alt="Cooks Standard Stainless Steel Cookware Set, 8-piece Kitchen Pots And Pans Set With Glass Lid For Cooking, Induction &amp; Dishwasher Safe" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🏠</span>
+          <span class="tag">Home &amp; Kitchen</span><span class="tag pv-subtag">Cookware Sets</span>
+          <h3>Cooks Standard Stainless Steel Cookware Set, 8-piece Kitchen Pots</h3>
+          <div class="pv-price">$149.99 <span class="pv-at">at Walmart</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.walmart.com/ip/571088052?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(15,'cmpOut')">Compare</button>
           </div>
         </div>
       </div>
@@ -150,7 +269,7 @@
       <p style="text-align:center;margin-top:26px"><a class="btn-ghost" href="../../store/">See all 36 categories in the Store →</a></p>
     </div>
   </section>
-  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
+  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1–2 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
 </main>
 
 <div class="pv-modal" id="pvSigninModal" role="dialog" aria-modal="true" aria-labelledby="pvSigninTitle">
@@ -174,9 +293,9 @@
       <a href="../../terms/">Terms of Use</a>
       <a href="../../disclosure/">Affiliate Disclosure</a>
     </nav>
-    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
+    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1–2 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
     <p class="fine">Free tools run 100% in your browser. Your files never leave your device.</p>
-    <p class="fine pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
+    <p class="fine pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
     <p class="fine">© 2026 PriceVista.</p>
   </div>
 </footer>
@@ -190,24 +309,31 @@ const PV_SITES=[
 ["AliExpress",q=>`https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`],
 ["Daraz",q=>`https://www.daraz.pk/catalog/?q=${encodeURIComponent(q)}`]
 ];
-var PVQ=[{"q": "Zwilling cookware set 10 piece", "m": "Kathy Kuo Home", "p": "$500", "u": "https://www.kathykuohome.com/Product/Detail/111467-Zwilling-Clad-CFX-Modern-Silver-Stainless-Steel-Nonstick-Piece-Cookware-Set"}, {"q": "KitchenAid espresso machine", "m": "KitchenAid", "p": "$249.99", "u": "https://www.kitchenaid.com/countertop-appliances/coffee-products/espresso-machine/semi-automatic-machines/p.semi-automatic-espresso-machine-with-free-automatic-milk-frother-attachment.KES6404BM.html?frt=34&productcategory=unset"}, {"q": "Fisher Paykel coffee maker", "m": "Fisher & Paykel", "p": "$4,599", "u": "https://www.fisherpaykel.com/us/cooking/companions/minimal-companions/30in-series-9-minimal-coffee-maker-eb30msb3-84219.html"}, {"q": "All-Clad D3 cookware set", "m": "All-Clad", "p": "$1,299.99", "u": "https://www.all-clad.com/d3-stainless-3-ply-bonded-cookware-set-14-piece.html"}, {"q": "KitchenAid cookware set 10 piece", "m": "KitchenAid", "p": "$279.99", "u": "https://www.kitchenaid.com/countertop-appliances/kitchenware/cookware/cookware-sets/p.kitchenaid-stainless-steel-3-ply-base-10-piece-cookware-set.71014.html?productcategory=cookware&frt=41"}, {"q": "KitchenAid ceramic cookware set", "m": "KitchenAid", "p": "$188.99", "u": "https://www.kitchenaid.com/countertop-appliances/kitchenware/cookware/cookware-sets/p.kitchenaid-hard-anodized-ceramic-12-piece-cookware-set.84852.html?productcategory=cookware&frt=41"}, {"q": "Anolon Nouvelle Copper cookware set", "m": "Best Buy", "p": "$329.95", "u": "https://www.bestbuy.com/product/anolon-75818-nouvelle-copper-stainless-steel-cookware-pots-and-pans-set-10-piece-silver/J7LY62Q6C6/sku/13139398?fs=tpax44"}, {"q": "nonstick cookware set 13 piece", "m": "Walmart", "p": "$280.85", "u": "https://www.walmart.com/ip/20266501788"}];
+var PVQ=[{"q": "Zwilling cookware set 10 piece", "m": "Kathy Kuo Home", "p": "$500", "u": "https://www.kathykuohome.com/Product/Detail/111467-Zwilling-Clad-CFX-Modern-Silver-Stainless-Steel-Nonstick-Piece-Cookware-Set", "d": "2 Dec 2026"}, {"q": "KitchenAid espresso machine", "m": "KitchenAid", "p": "$249.99", "u": "https://www.kitchenaid.com/countertop-appliances/coffee-products/espresso-machine/semi-automatic-machines/p.semi-automatic-espresso-machine-with-free-automatic-milk-frother-attachment.KES6404BM.html?frt=34&productcategory=unset", "d": "2 Dec 2026", "o": [{"m": "Walmart", "p": "$349.99", "u": "https://www.walmart.com/ip/745562213?fbclid=IwAR7GhLHs8y3uWj_HCJVSUuXOCNqis0kNFiLia4sigFQY5TD007qfJrU9gELuFw_maisc_WKfJb4mxR6GBlp5I0DaIsQ&utm_source=meta&utm_medium=social"}, {"m": "Ayoubcomputers", "p": "$398", "u": "https://ayoubcomputers.com/kitchenaid-espresso-machine-5kes6403e/?setCurrencyId=1&sku=25082026111&fbclid=IwAR5CCm7ZiQP4oQ2-RXBgSDvhQB_I1B5_m2cRRCmcZG5iC4P7jp3jn7Cv9ReViw_maisc_nOpSTseqRrKtFXCq2vovGg&utm_source=meta&utm_medium=social"}]}, {"q": "Fisher Paykel coffee maker", "m": "Fisher & Paykel", "p": "$4,599", "u": "https://www.fisherpaykel.com/us/cooking/companions/minimal-companions/30in-series-9-minimal-coffee-maker-eb30msb3-84219.html", "d": "2 Dec 2026"}, {"q": "All-Clad D3 cookware set", "m": "All-Clad", "p": "$1,299.99", "u": "https://www.all-clad.com/d3-stainless-3-ply-bonded-cookware-set-14-piece.html", "d": "1 Dec 2026"}, {"q": "KitchenAid cookware set 10 piece", "m": "KitchenAid", "p": "$279.99", "u": "https://www.kitchenaid.com/countertop-appliances/kitchenware/cookware/cookware-sets/p.kitchenaid-stainless-steel-3-ply-base-10-piece-cookware-set.71014.html?productcategory=cookware&frt=41", "d": "1 Dec 2026", "o": [{"m": "Samsclub", "p": "$199.98", "u": "https://www.samsclub.com/ip/17032058066?fbclid=IwAR5oILXWNVbSCs-GQjE90e3YJVyv7qqRAjGNbAp8IOyPjA78MLPmv9jlai-LnQ_maisc_ToLFN1tXRS2njmQtKBu9dg&utm_source=meta&utm_medium=social"}, {"m": "Birchlane", "p": "$700", "u": "https://www.birchlane.com/KitchenAid%C2%AE--KitchenAid%C2%AE-TriPly-Stainless-10Piece-Set-KC2PS10CP-KC2TS10ST-L749-K~KAD2614.html?refid=FBDPA422-KAD2614_36339063&PiID%5B%5D=36339063&fbclid=IwAR6QS2UZdVe3RbnmXe20LzyvRjxggRYuSq_nb3YM_EWhQrDhWRdH0Ozp2wMcjg_maisc_ZYP8VsT3S_uwRTqHwhextA&utm_source=meta&utm_medium=social"}]}, {"q": "KitchenAid ceramic cookware set", "m": "KitchenAid", "p": "$188.99", "u": "https://www.kitchenaid.com/countertop-appliances/kitchenware/cookware/cookware-sets/p.kitchenaid-hard-anodized-ceramic-12-piece-cookware-set.84852.html?productcategory=cookware&frt=41", "d": "2 Dec 2026", "o": [{"m": "Crate & Barrel", "p": "$429.95", "u": "https://www.crateandbarrel.com/kitchenaid-design-series-evergreen-ceramic-nonstick-induction-12-piece-cookware-set/s448831?fbclid=IwAR6AaiYmHAYlyy8C2zIrRruGPtzzxKwczHkKhR7L2xvM7-tOr0V1y_KO_vnHqA_maisc_I7S7cUOaTOeAKqL9bq9EsA&utm_source=meta&utm_medium=social"}]}, {"q": "Anolon Nouvelle Copper cookware set", "m": "Best Buy", "p": "$329.95", "u": "https://www.bestbuy.com/product/anolon-75818-nouvelle-copper-stainless-steel-cookware-pots-and-pans-set-10-piece-silver/J7LY62Q6C6/sku/13139398?fs=tpax44", "d": "1 Dec 2026", "o": [{"m": "Macy's", "p": "$329.99", "u": "https://www.macys.com/shop/product/anolon-nouvelle-copper-stainless-steel-cookware-set-10-piece?ID=905878&swatchColor=Stainless+Steel&swatchSize=10%20piece&fbclid=IwAR637pFgsXbNcHS_82h-sKdMzYKctHJMYuhFzurp4ekrQjP5AwgVrnBdoU435g_maisc_r5lejOccQmKxmIig5hTv-g&utm_source=meta&utm_medium=social"}, {"m": "Bloomingdales", "p": "$449.99", "u": "https://www.bloomingdales.com/shop/product/anolon-x-10-piece-cookware-set?ID=4415761&cm_mmc=Social-_-Instagram-_-Organic-_-4415761&fbclid=IwAR5yNxtDm9m3-891UHbXFx2VegMGa0hdxXCiD0neOcuhe_IuSZh8Yo-Ack2IjQ_maisc_z6bK_TQ3QnSa1wmIqITIFA&utm_source=meta&utm_medium=social"}]}, {"q": "nonstick cookware set 13 piece", "m": "Walmart", "p": "$280.85", "u": "https://www.walmart.com/ip/20266501788", "d": "2 Dec 2026"}, {"q": "Victorinox Wood Steak Knife Set", "m": "Victorinox", "p": "$96.99", "u": "https://www.victorinox.com/en-US/Products/Cutlery/Steak-Knives/Wood-Steak-Knife-Set-2-pieces/p/5.1120.2G?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Dillards", "p": "$79.99", "u": "https://www.dillards.com/p/victorinox-swiss-army-wood-steak-knife-set-2-piece/517855776?googleShop=Y&fbclid=IwAR5tRKs3EMc5DG9dqmVHhklsqtH0ny-Yvx14SV7KYgMfLUpIjhIqIKe1GTAkxg_maisc_DpU7Qm71SRCaaPPk4MvkeQ&utm_source=meta&utm_medium=social"}, {"m": "Electronicexpress", "p": "$79.99", "u": "https://www.electronicexpress.com/catalog/203571/victorinox-5120012g-2-piece-wood-steak-knife-set-straight-edge?fbclid=IwAR5ZPZWEuKbMZyj7wkXxvHBb_tscEs6jJUlc--sblvPDukiwQuFyDY3DLlLA3w_maisc_LlHnRgM4QeiGeF21VaHloA&utm_source=meta&utm_medium=social"}]}, {"q": "Victorinox Piece Wood Flat Set", "m": "Victorinox", "p": "$148.99", "u": "https://www.victorinox.com/en-US/Products/Cutlery/Knife-Blocks-Sets/3-Piece-Wood-Flat-Set/p/5.2060.20R.3US3?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Nutrichef 12 Piece Kitchenware Pots Pans", "m": "Walmart", "p": "$119.99", "u": "https://www.walmart.com/ip/312019394?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Newegg", "p": "$237.99", "u": "https://www.newegg.com/p/0DU-01JH-000F8?item=9SIBXY4KDJ9430&utm_source=facebook&utm_medium=organic+shopping&utm_campaign=snc-facebook-api-dpa-_-hl%20-%20cookware-_-nutrichef%20usa-_-9SIBXY4KDJ9430&source=region&negg_topt=1&fbclid=IwAR6V2A7_ohX3qQ1bOi7yb42WRbgXzhcFAXhtO4bPbZJFgVj6_hlo3Ivd5iD7jg_maisc_djKYZW91Si-gwuXYlGF6LQ"}]}, {"q": "Cook N Home Professional Pots Pans Kitchen Cookware", "m": "Walmart", "p": "$79.99", "u": "https://www.walmart.com/ip/737690434?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Best Buy", "p": "$149.99", "u": "https://www.bestbuy.com/product/cook-n-home-10-pcs-ceramic-pots-and-pans-cookware-set-non-stick-non-toxic-health-kitchen-cook-ware-sets-yellow/J3L335ZKY4/sku/12828134?utm_source=meta&utm_medium=feed&fs=tpd86j&fbclid=IwAR5WDc2mIxtZKf4FJDAEZ_W1DlzE9h1r7-G6dWyB62Pc-ReSYOCjMLYnrsKvHg_maisc_Tu2M1s5kR12G49zoe2ZZPA"}]}, {"q": "Simon Pearce Woodbury Modern Black Handle Stainless", "m": "Kathy Kuo Home", "p": "$90", "u": "https://www.kathykuohome.com/Product/Detail/73241-Simon-Pearce-Woodbury-Modern-Black-Handle-Stainless-Steel-Cheese-Knife-Set?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Victorinox Swiss Classic Piece Block Set", "m": "Victorinox", "p": "$239.99", "u": "https://www.victorinox.com/en-US/Products/Cutlery/Knife-Blocks-Sets/Swiss-Classic-7-Piece-Block-Set/p/6.7000.7US1?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Katom", "p": "$396.99", "u": "https://www.katom.com/037-46054.html?fbclid=IwAR4LsfevPzj4guO6bS4e845GXNYiMhzepS-r5i86cRMAb-qmkejPx5AMDAqbJg_maisc_YdcAfIQlR8yCUaK8_-R09Q&utm_source=meta&utm_medium=social"}]}, {"q": "Williams-Sonoma Breville Bambino Plus Espresso Machine", "m": "Williams Sonoma", "p": "$399.95", "u": "https://www.williams-sonoma.com/products/breville-the-bambino-plus/?catalogId=79&sku=3302893&cm_ven=organicsocial&cm_cat=InstagramFacebook&cm_pla=shoppable&cm_ite=skuname/&utm_source=meta", "d": "2 Dec 2026"}, {"q": "Cooks Standard Stainless Steel Cookware Set piece", "m": "Walmart", "p": "$149.99", "u": "https://www.walmart.com/ip/571088052?utm_source=meta", "d": "2 Dec 2026"}];
 function pvImgFallback(img){
   img.onerror=null;
   img.style.display='none';
   var ic=img.parentNode.querySelector('.pv-fbicon');
   if(ic)ic.style.display='flex';
 }
+function pvPriceNum(s){var m=/([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(s||'');return m?parseFloat(m[1].replace(/,/g,'')):null;}
+function pvOfferList(listed){
+  var all=[{m:listed.m,p:listed.p,u:listed.u}];
+  (listed.o||[]).forEach(function(o){all.push({m:o.m,p:o.p,u:o.u});});
+  var byM={};
+  all.forEach(function(o){var k=(o.m||'').toLowerCase();if(!byM[k]||pvPriceNum(o.p)<pvPriceNum(byM[k].p))byM[k]=o;});
+  return Object.keys(byM).map(function(k){return byM[k];}).sort(function(a,b){return pvPriceNum(a.p)-pvPriceNum(b.p);});
+}
 function pvRowsHTML(q,listed){
-  var listedSite=-1;
-  if(listed){for(var i=0;i<PV_SITES.length;i++){if(PV_SITES[i][0]===listed.m)listedSite=i;}}
   var rows='';
-  if(listed&&listedSite<0){
-    rows+='<div class="pv-row listed"><span class="pv-row-store">'+listed.m+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
+  if(listed){
+    var d=listed.d||'1 Dec 2026';
+    rows+=pvOfferList(listed).map(function(o,i){
+      return '<div class="pv-row listed'+(i===0?' cheapest':'')+'"><span class="pv-row-store">'+o.m+'</span><span class="pv-row-tag">✅ Listed price (checked '+d+')</span><span class="pv-row-price">'+o.p+'</span>'+(i===0?'<span class="pv-cheap">🏆 Cheapest · Sab se sasta</span>':'')+'<a href="'+o.u+'" target="_blank" rel="noopener">Buy →</a></div>';
+    }).join('');
+    rows+='<div class="pv-row-ship">Aur stores par live price dekho:</div>';
   }
-  rows+=PV_SITES.map(function(st,i){
-    if(i===listedSite){
-      return '<div class="pv-row listed"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
-    }
+  rows+=PV_SITES.map(function(st){
     return '<div class="pv-row"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="'+st[1](q)+'" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
   }).join('');
   return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for “'+q+'”</div>'+rows+'<div class="pv-row-ship">Shipping: shown at store</div></div>';
@@ -219,6 +345,17 @@ function pvDeal(i,id){
   const el=document.getElementById(id);
   pvRender(el,PVQ[i].q,PVQ[i]);
   el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function pvSubFilter(btn){
+  var sub=btn.getAttribute('data-sub');
+  var cards=document.querySelectorAll('.card[data-sub]');
+  for(var i=0;i<cards.length;i++){
+    cards[i].style.display=(!sub||cards[i].getAttribute('data-sub')===sub)?'':'none';
+  }
+  var btns=document.querySelectorAll('.pv-subchip');
+  for(var j=0;j<btns.length;j++){btns[j].classList.toggle('active',btns[j]===btn);}
+  var grid=document.getElementById('pvGrid');
+  if(grid)grid.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function pvSignIn(){
   document.getElementById('pvSigninModal').classList.add('open');
@@ -259,7 +396,6 @@ document.addEventListener('keydown',function(e){
 <script src="../../lang.js"></script>
 <script src="../../pvx.js"></script>
 <script src="../../pv-config.js"></script>
-<script src="../../festival.js" defer></script>
 <script src="../../pv-show.js"></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='../../';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open PriceVista Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(46,124,246,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='../../assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 </body>

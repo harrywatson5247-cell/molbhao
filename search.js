@@ -5,7 +5,7 @@
    6 stores via the existing compare builder. Lazy-loaded by the homepage. */
 (function(){
 "use strict";
-var EMOJI={"electronics":"🎧","smartphones":"📱","laptops":"💻","computers":"🖥️","tvs":"📺","home-appliances":"🔌","fashion":"👕","shoes":"👟","gaming":"🎮","home-kitchen":"🍽️","beauty":"💄","watches":"⌚","clothing":"👗","eyewear":"🕶️","jewellery":"💍","toys":"🧸","sports":"🏋️","baby":"👶","perfumes":"🌸","pets":"🐾"};
+var EMOJI={"electronics":"🎧","smartphones":"📱","laptops":"💻","computers":"🖥️","tvs":"📺","home-appliances":"🔌","fashion":"👕","shoes":"👟","gaming":"🎮","home-kitchen":"🍽️","beauty":"💄","watches":"⌚","clothing":"👗","eyewear":"🕶️","jewellery":"💍","toys":"🧸","sports":"🏋️","baby":"👶","perfumes":"🌸","pets":"🐾","digital":"💾"};
 var state={q:"",matched:[],rendered:[]};
 var hpMap=null;         /* merchant_url -> products-data.js key (hp0..) */
 var catImgCache={};     /* slug -> {key: dataURI} captured from category images-data.js */
@@ -112,6 +112,7 @@ function cardHTML(p,i){
     +'<div class="pv-price">'+esc(p.p)+' <span class="pv-at">at '+esc(p.m)+'</span></div>'
     +'<div class="price-note">Listed price · checked '+(p.d||window.PVA_DATA.checked||"1 Dec 2026")+'</div>'
     +'<div class="price-note pv-ship">Shipping: shown at store</div>'
+    +(p.o&&p.o.length?'<div class="price-note pv-stores">'+(p.o.length+1)+' stores par hai · from '+esc([p].concat(p.o).sort(function(a,b){return priceNum(a)-priceNum(b);})[0].p)+'</div>':"")
     +'<div class="pv-actions">'
     +'<a class="btn btn-sm" href="'+esc(p.u)+'" target="_blank" rel="noopener">View Deal →</a>'
     +'<button class="btn-ghost btn-sm" type="button" onclick="pvSearchCompare('+i+')">Compare</button>'
@@ -210,7 +211,7 @@ function go(q){
 window.pvSearchCompare=function(i){
   var p=state.rendered[i]; if(!p||!window.pvRowsHTML)return;
   var el=document.getElementById("srch-cmp");
-  el.innerHTML=window.pvRowsHTML(p.q,{q:p.q,m:p.m,p:p.p,u:p.u});
+  el.innerHTML=window.pvRowsHTML(p.q,{q:p.q,m:p.m,p:p.p,u:p.u,o:p.o||null,d:p.d||null});
   if(window.PVX)window.PVX.apply(el);
   el.scrollIntoView({behavior:"smooth",block:"nearest"});
 };

@@ -681,3 +681,13 @@ html[data-festival="christmas"] #pv-welcome .pv-w-logo::after{
 .trend-chip:active{transform:scale(.96)}
 .card .trend-why{color:var(--muted);font-size:.88rem;line-height:1.45;margin:0}
 #trendCmp{margin-top:20px}
+
+/* Pass V: sub-category chips + labels, stores line, cheapest badge */
+.pv-subchips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.pv-subchip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:.88rem;font-weight:600;cursor:pointer;box-shadow:var(--shadow)}
+.pv-subchip:hover{border-color:var(--indigo);color:var(--indigo)}
+.pv-subchip.active{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.pv-subtag{background:#EEF4FF;color:var(--indigo);margin-inline-start:6px}
+.pv-stores{color:#0B6B45;font-weight:700}
+.pv-cheap{background:#FFE9A8;color:#6B5310;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:800;white-space:nowrap}
+.pv-row.cheapest{background:#DFF7EA}

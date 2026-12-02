@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Best Gaming — Compare Prices | PriceVista</title>
-<meta name="description" content="Compare prices on consoles, controllers and gaming headsets — real products with listed prices from merchant catalogues, checked 1 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
+<meta name="description" content="Compare prices on consoles, controllers and gaming headsets — real products with listed prices from merchant catalogues, checked 1–2 Dec 2026. View the deal at the store or compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz.">
 <link rel="stylesheet" href="../../style.css">
 <style>
 .pv-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
@@ -43,106 +43,224 @@
     <div class="page-head">
       <p class="crumb"><a href="../../">Home</a> › <a href="../../#categories">Categories</a> › Gaming</p>
       <h1>Best Gaming</h1>
-      <p>Consoles, controllers and gaming headsets — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to check the live price at 6 stores first.</p>
+      <p>Consoles, controllers and gaming headsets — real products with listed prices from merchant catalogues. Tap <strong>View Deal</strong> to buy at the store, or <strong>Compare</strong> to see every store's price first.</p>
     </div>
   </div>
   <section class="section" style="padding-top:16px">
     <div class="wrap">
-      <div class="grid">
-        <div class="card">
+      <div class="pv-subchips" role="group" aria-label="Filter by sub-category">
+        <button class="pv-subchip active" type="button" data-sub="" onclick="pvSubFilter(this)">All (16)</button>
+        <button class="pv-subchip" type="button" data-sub="Controllers" onclick="pvSubFilter(this)">Controllers (6)</button>
+        <button class="pv-subchip" type="button" data-sub="Consoles" onclick="pvSubFilter(this)">Consoles (5)</button>
+        <button class="pv-subchip" type="button" data-sub="Headsets" onclick="pvSubFilter(this)">Headsets (5)</button>
+      </div>
+      <div class="grid" id="pvGrid">
+        <div class="card" data-sub="Controllers">
           <img class="pv-img" data-cat="gaming-0" alt="Sony DualSense - Gamepad - wireless - Bluetooth - galactic purple - for Sony PlayStation 5" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
-          <span class="tag">Gaming</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Controllers</span>
           <h3>Sony DualSense Wireless Controller (PS5)</h3>
           <div class="pv-price">$74.99 <span class="pv-at">at Dell</span></div>
           <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $53.99</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.dell.com/en-us/shop/sony-dualsense-gamepad-wireless-bluetooth-galactic-purple-for-sony-playstation-5/apd/ac083822/gaming-gaming-accessories" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(0,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Consoles">
           <img class="pv-img" data-cat="gaming-1" alt="Switch OLED 64GB Console" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
-          <span class="tag">Gaming</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Consoles</span>
           <h3>Nintendo Switch OLED Console 64GB</h3>
           <div class="pv-price">$374.99 <span class="pv-at">at Macy&#x27;s</span></div>
           <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">4 stores par hai · from $374.99</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.macys.com/shop/product/switch-oled-gaming-console-model?ID=17089229&amp;tdp=cm_app~zMCOM-NAVAPP~xcm_zone~zHP_ZONE_B~xcm_choiceId~zcidM3IRUU-86a397fa-e8ca-42be-98fe-1c6cddda4709%40HDX%40Continue+Shopping%24168342%2415458684~xcm_pos~zPos4~xcm_srcCatID~z325963" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(1,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Consoles">
           <img class="pv-img" data-cat="gaming-2" alt="Hyperkin RetroN 5: HD Gaming Console" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
-          <span class="tag">Gaming</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Consoles</span>
           <h3>Hyperkin RetroN 5 HD Gaming Console</h3>
           <div class="pv-price">$179.99 <span class="pv-at">at GameStop</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.gamestop.com/consoles-hardware/retro-consoles/products/hyperkin-retron-5-hd-gaming-console-hyper-beach/427615.html" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(2,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Controllers">
           <img class="pv-img" data-cat="gaming-3" alt="VITURE × 8BitDo Ultimate 2C Wireless Controller — Xbox Layout" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
-          <span class="tag">Gaming</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Controllers</span>
           <h3>VITURE × 8BitDo Ultimate 2C Wireless Controller</h3>
           <div class="pv-price">$31 <span class="pv-at">at VITURE</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.viture.com/product/viture-8bitdo-ultimate-2c-wireless-controller-xbox-layout?fbadid=120248055182550218&amp;tw_adid=120248055182550218&amp;tw_source=fb" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(3,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Headsets">
           <img class="pv-img" data-cat="gaming-4" alt="Razer BlackShark V2 X - Wired Gaming Headset - White" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
-          <span class="tag">Gaming</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Headsets</span>
           <h3>Razer BlackShark V2 X Wired Gaming Headset</h3>
           <div class="pv-price">$59.99 <span class="pv-at">at Razer</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.razer.com/gaming-headsets/razer-blackshark-v2-x/RZ04-03240700-R3U1" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(4,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Consoles">
           <img class="pv-img" data-cat="gaming-5" alt="Nintendo switch 2 mario kart world bundle" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
-          <span class="tag">Gaming</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Consoles</span>
           <h3>Nintendo Switch 2 — Mario Kart World Bundle</h3>
           <div class="pv-price">$674.99 <span class="pv-at">at Dell</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.dell.com/en-us/shop/gaming-consoles/apd/ad573604/gaming-gaming-accessories?tfcid=53216079" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(5,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Controllers">
           <img class="pv-img" data-cat="gaming-6" alt="Razer Kishi V2 - Gaming Controller for iPhone (Xbox)" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
-          <span class="tag">Gaming</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Controllers</span>
           <h3>Razer Kishi V2 Controller for iPhone</h3>
           <div class="pv-price">$49.99 <span class="pv-at">at Razer</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $49.99</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.razer.com/mobile-controllers/razer-kishi-v2/RZ06-04190200-R3U1" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(6,'cmpOut')">Compare</button>
           </div>
         </div>
-        <div class="card">
+        <div class="card" data-sub="Headsets">
           <img class="pv-img" data-cat="gaming-7" alt="Razer Barracuda - Wireless Multi-platform Gaming and Mobile Headset" loading="lazy" onerror="pvImgFallback(this)">
           <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
-          <span class="tag">Gaming</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Headsets</span>
           <h3>Razer Barracuda Wireless Headset</h3>
-          <div class="pv-price">$84.99 <span class="pv-at">at Razer</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="pv-price">$68.99 <span class="pv-at">at Razer</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $68.99</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.razer.com/gaming-headsets/razer-barracuda/RZ04-03790100-R3U1" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(7,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Headsets">
+          <img class="pv-img" data-cat="gaming-8" alt="Logitech G733 Wireless Gaming Headset in White" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Headsets</span>
+          <h3>Logitech G733 Wireless Gaming Headset in White</h3>
+          <div class="pv-price">$89.99 <span class="pv-at">at Logitechg</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $89.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.logitechg.com/en-us/shop/p/g733-rgb-wireless-headset.981-000882?utm_source=Meta&amp;fbclid=IwAR6x389jtPhE5TnVHGyV5hgYnqSG2n3IgBrVL2qgnoeUMSBuHH9Yq051p3FoUw_maisc_8McQmcFDTs-vC3eBSyMITA" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(8,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Controllers">
+          <img class="pv-img" data-cat="gaming-9" alt="Old Arcade Retro Classic Game Console, Nostalgia Gaming System With Controllers" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Controllers</span>
+          <h3>Old Arcade Retro Classic Game Console, Nostalgia Gaming System</h3>
+          <div class="pv-price">$43.99 <span class="pv-at">at Walmart</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $38</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.walmart.com/ip/11921722730?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(9,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Consoles">
+          <img class="pv-img" data-cat="gaming-10" alt="SCUF Envision Pro V2 With Hall Effect TeeP" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Consoles</span>
+          <h3>SCUF Envision Pro V2 With Hall Effect TeeP</h3>
+          <div class="pv-price">$169.99 <span class="pv-at">at SCUF Gaming</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $129.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.scufgaming.com/us/en/p/scuf-envision-pro-with-anti-drift-teep?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(10,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Headsets">
+          <img class="pv-img" data-cat="gaming-11" alt="Logitech G432 7.1 Surround Sound Gaming Headset in Black" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Headsets</span>
+          <h3>Logitech G432 7.1 Surround Sound Gaming Headset in Black</h3>
+          <div class="pv-price">$79.99 <span class="pv-at">at Logitechg</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $79.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.logitechg.com/en-us/shop/p/g432-7-1-surround-sound-gaming-headset.981-000769?utm_source=Meta&amp;fbclid=IwAR5DwkTVkX_AMK4e1MxogzDUCh3-o2Ag602YHnd7XIy4V-xqBmalVEqN4pRaWA_maisc_v6EUX_LZSXa1w1u7ToaFpg" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(11,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Controllers">
+          <img class="pv-img" data-cat="gaming-12" alt="Salange Game Console Double High-definition Wireless &amp; Wired Controller For Smart Tv, Laptop, Desktop Computer, Tv Box, Projector" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Controllers</span>
+          <h3>Salange Game Console Double High-definition Wireless &amp; Wired</h3>
+          <div class="pv-price">$32.99 <span class="pv-at">at Walmart</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.walmart.com/ip/20567215440?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(12,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Consoles">
+          <img class="pv-img" data-cat="gaming-13" alt="Bose Portable Smart Speaker - Triple Black" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Consoles</span>
+          <h3>Bose Portable Smart Speaker - Triple Black</h3>
+          <div class="pv-price">$279 <span class="pv-at">at Bose</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $279</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://bose.com/p/party/bose-portable-smart-speaker/PORTSS-SPEAKERWIRELESS-TRPBLK-120V-US.html?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(13,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Headsets">
+          <img class="pv-img" data-cat="gaming-14" alt="Logitech G Pro X Wired Gaming Headset in Black" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Headsets</span>
+          <h3>Logitech G Pro X Wired Gaming Headset in Black</h3>
+          <div class="pv-price">$129.99 <span class="pv-at">at Logitechg</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">2 stores par hai · from $99.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.logitechg.com/en-us/shop/p/pro-x-gaming-headset-blue-voice-mic-tech.981-000817?utm_source=Meta&amp;fbclid=IwAR5ScM5CdoAxCAMOUlNbn_MuU_OrslRd9qbYceifTpr1-vQAJjDwT6c10EYKlA_maisc_ySk1vOM5Sg--01fjm2ieIA" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(14,'cmpOut')">Compare</button>
+          </div>
+        </div>
+        <div class="card" data-sub="Controllers">
+          <img class="pv-img" data-cat="gaming-15" alt="Sony DualSense Edge Wireless Controller, White" loading="lazy" onerror="pvImgFallback(this)">
+          <span class="pv-fbicon" style="display:none" aria-hidden="true">🎮</span>
+          <span class="tag">Gaming</span><span class="tag pv-subtag">Controllers</span>
+          <h3>Sony DualSense Edge Wireless Controller, White</h3>
+          <div class="pv-price">$168.99 <span class="pv-at">at Lenovo</span></div>
+          <div class="price-note">Listed price · checked 2 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
+          <div class="price-note pv-stores">3 stores par hai · from $54.99</div>
+          <div class="pv-actions">
+            <a class="btn btn-sm" href="https://www.lenovo.com/us/en/p/accessories-and-software/game-consoles/gaming-consoles_gaming-console-accessories/78807723?utm_source=meta" target="_blank" rel="noopener">View Deal →</a>
+            <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(15,'cmpOut')">Compare</button>
           </div>
         </div>
       </div>
@@ -150,7 +268,7 @@
       <p style="text-align:center;margin-top:26px"><a class="btn-ghost" href="../../store/">See all 36 categories in the Store →</a></p>
     </div>
   </section>
-  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
+  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1–2 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
 </main>
 
 <div class="pv-modal" id="pvSigninModal" role="dialog" aria-modal="true" aria-labelledby="pvSigninTitle">
@@ -174,9 +292,9 @@
       <a href="../../terms/">Terms of Use</a>
       <a href="../../disclosure/">Affiliate Disclosure</a>
     </nav>
-    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
+    <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1–2 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
     <p class="fine">Free tools run 100% in your browser. Your files never leave your device.</p>
-    <p class="fine pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
+    <p class="fine pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
     <p class="fine">© 2026 PriceVista.</p>
   </div>
 </footer>
@@ -190,24 +308,31 @@ const PV_SITES=[
 ["AliExpress",q=>`https://www.aliexpress.com/wholesale?SearchText=${encodeURIComponent(q)}`],
 ["Daraz",q=>`https://www.daraz.pk/catalog/?q=${encodeURIComponent(q)}`]
 ];
-var PVQ=[{"q": "Sony DualSense controller", "m": "Dell", "p": "$74.99", "u": "https://www.dell.com/en-us/shop/sony-dualsense-gamepad-wireless-bluetooth-galactic-purple-for-sony-playstation-5/apd/ac083822/gaming-gaming-accessories"}, {"q": "Nintendo Switch OLED", "m": "Macy's", "p": "$374.99", "u": "https://www.macys.com/shop/product/switch-oled-gaming-console-model?ID=17089229&tdp=cm_app~zMCOM-NAVAPP~xcm_zone~zHP_ZONE_B~xcm_choiceId~zcidM3IRUU-86a397fa-e8ca-42be-98fe-1c6cddda4709%40HDX%40Continue+Shopping%24168342%2415458684~xcm_pos~zPos4~xcm_srcCatID~z325963"}, {"q": "Hyperkin RetroN 5", "m": "GameStop", "p": "$179.99", "u": "https://www.gamestop.com/consoles-hardware/retro-consoles/products/hyperkin-retron-5-hd-gaming-console-hyper-beach/427615.html"}, {"q": "8BitDo Ultimate 2C controller", "m": "VITURE", "p": "$31", "u": "https://www.viture.com/product/viture-8bitdo-ultimate-2c-wireless-controller-xbox-layout?fbadid=120248055182550218&tw_adid=120248055182550218&tw_source=fb"}, {"q": "Razer BlackShark V2 X", "m": "Razer", "p": "$59.99", "u": "https://www.razer.com/gaming-headsets/razer-blackshark-v2-x/RZ04-03240700-R3U1"}, {"q": "Nintendo Switch 2 Mario Kart bundle", "m": "Dell", "p": "$674.99", "u": "https://www.dell.com/en-us/shop/gaming-consoles/apd/ad573604/gaming-gaming-accessories?tfcid=53216079"}, {"q": "Razer Kishi V2", "m": "Razer", "p": "$49.99", "u": "https://www.razer.com/mobile-controllers/razer-kishi-v2/RZ06-04190200-R3U1"}, {"q": "Razer Barracuda headset", "m": "Razer", "p": "$84.99", "u": "https://www.razer.com/gaming-headsets/razer-barracuda/RZ04-03790100-R3U1"}];
+var PVQ=[{"q": "Sony DualSense controller", "m": "Dell", "p": "$74.99", "u": "https://www.dell.com/en-us/shop/sony-dualsense-gamepad-wireless-bluetooth-galactic-purple-for-sony-playstation-5/apd/ac083822/gaming-gaming-accessories", "d": "1 Dec 2026", "o": [{"m": "Lenovo", "p": "$53.99", "u": "https://www.lenovo.com/us/en/p/accessories-and-software/game-consoles/gaming-consoles_gaming-console-accessories/78814089?fbclid=IwAR44q2qIXifGnRgViUhm4ihw9zbhhWEsue4r6LD0v2JBomO7znK_4K7p1MTiYw_maisc_7kwipZ_kSHCV7HcJheVSRw&utm_source=meta&utm_medium=social"}]}, {"q": "Nintendo Switch OLED", "m": "Macy's", "p": "$374.99", "u": "https://www.macys.com/shop/product/switch-oled-gaming-console-model?ID=17089229&tdp=cm_app~zMCOM-NAVAPP~xcm_zone~zHP_ZONE_B~xcm_choiceId~zcidM3IRUU-86a397fa-e8ca-42be-98fe-1c6cddda4709%40HDX%40Continue+Shopping%24168342%2415458684~xcm_pos~zPos4~xcm_srcCatID~z325963", "d": "1 Dec 2026", "o": [{"m": "Dell", "p": "$449.99", "u": "https://www.dell.com/en-us/shop/gaming-consoles/apd/ad592229/gaming-gaming-accessories?tfcid=53216079&fbclid=IwAR5BEBWxpCcOPJkLry5wkdEjdCDAhm4xHD8m98u6ZuHHoIL1Xm0An7mkBEtnLg_maisc_dW8MnEAvSpuAziXknC_I5Q&utm_source=meta&utm_medium=social"}, {"m": "GameStop", "p": "$499.99", "u": "https://www.gamestop.com/consoles-hardware/nintendo-switch-2/products/nintendo-switch-2-console-and-mario-kart-world-bundle/424542.html?fbclid=IwAR5ceJZSScLRWwiw5U5oqoAVzWm0P_VcKiEXR_ohH4fT9VieTYDdv2YoGjhjCg_maisc_gnKyPODtS4yjdcuRXyz00g&utm_source=meta&utm_medium=social"}, {"m": "Bjs", "p": "$499.99", "u": "https://www.bjs.com/product/nintendo-switch-2-system-console/3000000000005662797/?trc=pdso%7Cfbad%7Cdpa%7Comni%7Coeg%7Ctvsandelectronics%7Cfb_{{campaign.id}}_{{adset.id}}_{{ad.id}}%7Cna.&fbclid=IwAR6HlhrP43ppxZ1BvHxanE0zBcFxN6zRKF7MIL3v56LN4rzLvfxPgKVNgbKbug_maisc_96Op3RdyR6KRIe7-0Yjeug&utm_source=meta&utm_medium=social"}]}, {"q": "Hyperkin RetroN 5", "m": "GameStop", "p": "$179.99", "u": "https://www.gamestop.com/consoles-hardware/retro-consoles/products/hyperkin-retron-5-hd-gaming-console-hyper-beach/427615.html", "d": "2 Dec 2026"}, {"q": "8BitDo Ultimate 2C controller", "m": "VITURE", "p": "$31", "u": "https://www.viture.com/product/viture-8bitdo-ultimate-2c-wireless-controller-xbox-layout?fbadid=120248055182550218&tw_adid=120248055182550218&tw_source=fb", "d": "2 Dec 2026"}, {"q": "Razer BlackShark V2 X", "m": "Razer", "p": "$59.99", "u": "https://www.razer.com/gaming-headsets/razer-blackshark-v2-x/RZ04-03240700-R3U1", "d": "2 Dec 2026"}, {"q": "Nintendo Switch 2 Mario Kart bundle", "m": "Dell", "p": "$674.99", "u": "https://www.dell.com/en-us/shop/gaming-consoles/apd/ad573604/gaming-gaming-accessories?tfcid=53216079", "d": "2 Dec 2026"}, {"q": "Razer Kishi V2", "m": "Razer", "p": "$49.99", "u": "https://www.razer.com/mobile-controllers/razer-kishi-v2/RZ06-04190200-R3U1", "d": "2 Dec 2026", "o": [{"m": "Best Buy", "p": "$58.96", "u": "https://www.bestbuy.com/product/razer-kishi-v2-wireless-gaming-controller-for-android-black/J3GTVWWLCV/sku/11082161?utm_source=meta&utm_medium=feed&fs=tpe12s&fbclid=IwAR6C-bHGvDX5GPp7RxInUPJ1fhp-MTHMGbTMW5qBDAk2KX49xl-j-pzg-zUY1g_maisc_TfwNtZpARZKy_wSbnkNEbQ"}, {"m": "GameStop", "p": "$64.03", "u": "https://www.gamestop.com/pc-gaming/pc-gaming-controllers/products/razer-kishi-v2-wired-mobile-gaming-controller-for-android/345823.html?fbclid=IwAR4LJErHf59mcfeT8oIef8epecUrl0NtMVFk9XlakdbJZp01zYRl7LTZY1q9HQ_maisc_vnt3TnScQBGFGf2XcL3MWw&utm_source=meta&utm_medium=social"}]}, {"q": "Razer Barracuda headset", "m": "Razer", "p": "$68.99", "u": "https://www.razer.com/gaming-headsets/razer-barracuda/RZ04-03790100-R3U1", "d": "2 Dec 2026", "o": [{"m": "Pcrichard", "p": "$69.99", "u": "https://www.pcrichard.com/razer-barracuda-x-2022-edition-wireless-gaming-headset-for-pc-ps5-ps4-switch-and-mobile-black/BARRACUDAX.html?fbclid=IwAR5xFKARb8EZFAXYoNiuenvd-gnxGtJ0luJQ0Cei6Vv74Is4us_JRVPkK8Pz0w_maisc_HKGgUS42SgWGVsnWn0VJ4g&utm_source=meta&utm_medium=social"}, {"m": "Walmart", "p": "$79.99", "u": "https://www.walmart.com/ip/2126892826?fbclid=IwAR4XC0S2Nf2g7CBXjJUhw3uGe5ipu81EwIcHQmbVHHiaxGx85LFtLpEdKD7bFQ_maisc_HkeredfwQPmU6EXIrSZAcw&utm_source=meta&utm_medium=social"}]}, {"q": "Logitech G G733 Wireless Gaming Headset White", "m": "Logitechg", "p": "$89.99", "u": "https://www.logitechg.com/en-us/shop/p/g733-rgb-wireless-headset.981-000882?utm_source=Meta&fbclid=IwAR6x389jtPhE5TnVHGyV5hgYnqSG2n3IgBrVL2qgnoeUMSBuHH9Yq051p3FoUw_maisc_8McQmcFDTs-vC3eBSyMITA", "d": "2 Dec 2026", "o": [{"m": "Electronicexpress", "p": "$129.99", "u": "https://www.electronicexpress.com/catalog/201911/logitech-981000863-g-series-g733-black-wireless-over-the-ear-gaming-headset?fbclid=IwAR5wJmGRxrKsirCtUMCyBUFi4J6b7TIoJh68JuosylKbws4freePjf7Y5_67nQ_maisc_jcMswKR_TKC8mebvucpd4Q&utm_source=meta&utm_medium=social"}, {"m": "Newegg", "p": "$199.99", "u": "https://www.newegg.com/p/1VH-000J-006A2?item=9SIBP4YKAV0810&source=region&negg_topt=1&fbclid=IwAR4gKFEYy0as_GcGOTOh-XKU-J7K7qZ28z88lkOybFLYmqAjh3GhGoblugC_qA_maisc_hYwAE57kSS2qvGigxAX67Q&utm_source=meta&utm_medium=social"}]}, {"q": "Old Arcade Retro Classic Game Console Nostalgia", "m": "Walmart", "p": "$43.99", "u": "https://www.walmart.com/ip/11921722730?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Uncommongoods", "p": "$38", "u": "https://www.uncommongoods.com/product/retro-arcade-quoridor-strategy-game?utm_source=facebook&utm_medium=paid%20social&campaign_id={{campaign.id}}&ad_id={{ad.id}}&adset_id={{adset.id}}&placement={{placement}}&site_source={{site_source_name}}&social&utm_term=62839&fbclid=IwAR6nY1CYR44KUI7WAgSfLYknUKxNZ-xWtzoxMY8qGwfJg97WlFZbSa-OKov6Rg_maisc_sHpRRZQ3RbysY3rFgfwHww"}]}, {"q": "Scuf Gaming Envision Pro V2 Hall Effect", "m": "SCUF Gaming", "p": "$169.99", "u": "https://www.scufgaming.com/us/en/p/scuf-envision-pro-with-anti-drift-teep?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Best Buy", "p": "$129.99", "u": "https://www.bestbuy.com/product/scuf-envision-v2-wired-hall-effect-gaming-controller-for-pc-with-anti-drift-thumbsticks-black/J39T25ZS8W/sku/6579257?utm_source=meta&utm_medium=feed&fs=tpdv3j&fbclid=IwAR595Txfzz8ihZBx1EHvmMyX7m1Lgtla5wE376SPOtpdHEanrWOAb-P4AQ1EcQ_maisc_0s-_DcWpT3Kb1RL0HOia6g"}, {"m": "Checkout", "p": "$169.99", "u": "https://checkout.scufgaming.com/products/scuf-envision-pro-blue-he?variant=46766664974499&utm_medium=feed&utm_campaign=meta_catalog&utm_content=product_card&fbclid=IwAR5fun5nHxBMElofS1BqSggqdIIV3VSUfvogouuEDWDz4Zredir-DBP9LI3tFw_maisc_lVLTHaDbThSCJaxOj0eoQw&utm_source=meta"}]}, {"q": "Logitech G G432 Surround Sound Gaming Headset", "m": "Logitechg", "p": "$79.99", "u": "https://www.logitechg.com/en-us/shop/p/g432-7-1-surround-sound-gaming-headset.981-000769?utm_source=Meta&fbclid=IwAR5DwkTVkX_AMK4e1MxogzDUCh3-o2Ag602YHnd7XIy4V-xqBmalVEqN4pRaWA_maisc_v6EUX_LZSXa1w1u7ToaFpg", "d": "2 Dec 2026", "o": [{"m": "Dell", "p": "$99.99", "u": "https://www.dell.com/en-us/shop/logitech-gaming-headset-g433-headset-71-channel-full-size-wired-black/apd/a9769566/gaming-gaming-accessories?fbclid=IwAR6r41A0WbXyLoYnrpbnznuz1DdrdurIP7Fjlqu607ZaJ3IdaAGMAeF7HKsZwg_maisc_pTrpNCueQbC9QDwug2h4qA&utm_source=meta&utm_medium=social"}]}, {"q": "SALANGE Game Console Double High definition", "m": "Walmart", "p": "$32.99", "u": "https://www.walmart.com/ip/20567215440?utm_source=meta", "d": "2 Dec 2026"}, {"q": "Bose Portable Smart Speaker Triple Black", "m": "Bose", "p": "$279", "u": "https://bose.com/p/party/bose-portable-smart-speaker/PORTSS-SPEAKERWIRELESS-TRPBLK-120V-US.html?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "Walts", "p": "$399", "u": "https://walts.com/product/portable-smart-speaker-bk?gad_campaignid=23532646546&gad_source=1&region_code=4e359ee1-32ed-4620-a85d-0548fbe0d6be&seller_code=WALTS_E_COMM&seller_sku=PORTABLE-SMART-SPEAKER-BK&store=01&fbclid=IwAR5ZPupVteGo5vl-FWYCnc0ZDCqBcv05HyCyNk6vCQpUVRcMDFb8H09DV2nVgw_maisc_Me_9jZAdSryQaUHyIbqreA&utm_source=meta&utm_medium=social"}, {"m": "Ayoubcomputers", "p": "$489", "u": "https://ayoubcomputers.com/bose-portable-smart-speaker-luxe-silver-829393-2300?fbclid=IwAR5neBog6INY1WDQkuYBEfx7NqTQN6tccYMy_vltxsUFZ-4vlku9j-ojxNTzQg_maisc_RIE_DtJ-SneDGnUJPF4hCg&utm_source=meta&utm_medium=social"}]}, {"q": "Logitech G Pro Wired Gaming Headset Black", "m": "Logitechg", "p": "$129.99", "u": "https://www.logitechg.com/en-us/shop/p/pro-x-gaming-headset-blue-voice-mic-tech.981-000817?utm_source=Meta&fbclid=IwAR5ScM5CdoAxCAMOUlNbn_MuU_OrslRd9qbYceifTpr1-vQAJjDwT6c10EYKlA_maisc_ySk1vOM5Sg--01fjm2ieIA", "d": "2 Dec 2026", "o": [{"m": "Dell", "p": "$99.99", "u": "https://www.dell.com/en-us/shop/logitech-g-pro-wired-gaming-headset-windows-black/apd/aa736019/gaming-gaming-accessories?fbclid=IwAR5lqG5K3itQx6EMwFkFTt4ud1yPBLxqxlGSKPHV3Ou3kHM7o9kngfh2tWVmqA_maisc_ZChxL4xVQuC73mx0KAUGvA&utm_source=meta&utm_medium=social"}]}, {"q": "Sony DualSense Edge Wireless Controller White", "m": "Lenovo", "p": "$168.99", "u": "https://www.lenovo.com/us/en/p/accessories-and-software/game-consoles/gaming-consoles_gaming-console-accessories/78807723?utm_source=meta", "d": "2 Dec 2026", "o": [{"m": "GameStop", "p": "$54.99", "u": "https://www.gamestop.com/gaming-accessories/controllers/playstation-5/products/sony-dualsense-wireless-controller-for-playstation-5---white/222310.html?fbclid=IwAR6LOcrLWTSYxDKo17WxismvqcQOLJD5OxMAXd11NWZQ9I0WY__M2_QBolapIQ_maisc_g8At6HIbQXeZe1yfW8fJaQ&utm_source=meta&utm_medium=social"}, {"m": "Rcwilley", "p": "$169.99", "u": "https://www.rcwilley.com/Electronics/Gaming/Controllers/PS5-DUALSENSE-EDGE/112990215/Sony-DualSense-Edge-Wireless-Controller-PS5---Black-and-White-View?fbclid=IwAR5QOAt8jGPfAjjzx0OYFFdTcpfUhGs56Kwa4NJzFqEJBp7ffFBAJ43kyi8t0g_maisc_4kHF6r74TZaSaJbK3V8xvw&utm_source=meta&utm_medium=social"}]}];
 function pvImgFallback(img){
   img.onerror=null;
   img.style.display='none';
   var ic=img.parentNode.querySelector('.pv-fbicon');
   if(ic)ic.style.display='flex';
 }
+function pvPriceNum(s){var m=/([0-9][0-9,]*(?:\.[0-9]+)?)/.exec(s||'');return m?parseFloat(m[1].replace(/,/g,'')):null;}
+function pvOfferList(listed){
+  var all=[{m:listed.m,p:listed.p,u:listed.u}];
+  (listed.o||[]).forEach(function(o){all.push({m:o.m,p:o.p,u:o.u});});
+  var byM={};
+  all.forEach(function(o){var k=(o.m||'').toLowerCase();if(!byM[k]||pvPriceNum(o.p)<pvPriceNum(byM[k].p))byM[k]=o;});
+  return Object.keys(byM).map(function(k){return byM[k];}).sort(function(a,b){return pvPriceNum(a.p)-pvPriceNum(b.p);});
+}
 function pvRowsHTML(q,listed){
-  var listedSite=-1;
-  if(listed){for(var i=0;i<PV_SITES.length;i++){if(PV_SITES[i][0]===listed.m)listedSite=i;}}
   var rows='';
-  if(listed&&listedSite<0){
-    rows+='<div class="pv-row listed"><span class="pv-row-store">'+listed.m+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
+  if(listed){
+    var d=listed.d||'1 Dec 2026';
+    rows+=pvOfferList(listed).map(function(o,i){
+      return '<div class="pv-row listed'+(i===0?' cheapest':'')+'"><span class="pv-row-store">'+o.m+'</span><span class="pv-row-tag">✅ Listed price (checked '+d+')</span><span class="pv-row-price">'+o.p+'</span>'+(i===0?'<span class="pv-cheap">🏆 Cheapest · Sab se sasta</span>':'')+'<a href="'+o.u+'" target="_blank" rel="noopener">Buy →</a></div>';
+    }).join('');
+    rows+='<div class="pv-row-ship">Aur stores par live price dekho:</div>';
   }
-  rows+=PV_SITES.map(function(st,i){
-    if(i===listedSite){
-      return '<div class="pv-row listed"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
-    }
+  rows+=PV_SITES.map(function(st){
     return '<div class="pv-row"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="'+st[1](q)+'" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
   }).join('');
   return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for “'+q+'”</div>'+rows+'<div class="pv-row-ship">Shipping: shown at store</div></div>';
@@ -219,6 +344,17 @@ function pvDeal(i,id){
   const el=document.getElementById(id);
   pvRender(el,PVQ[i].q,PVQ[i]);
   el.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function pvSubFilter(btn){
+  var sub=btn.getAttribute('data-sub');
+  var cards=document.querySelectorAll('.card[data-sub]');
+  for(var i=0;i<cards.length;i++){
+    cards[i].style.display=(!sub||cards[i].getAttribute('data-sub')===sub)?'':'none';
+  }
+  var btns=document.querySelectorAll('.pv-subchip');
+  for(var j=0;j<btns.length;j++){btns[j].classList.toggle('active',btns[j]===btn);}
+  var grid=document.getElementById('pvGrid');
+  if(grid)grid.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function pvSignIn(){
   document.getElementById('pvSigninModal').classList.add('open');
@@ -259,7 +395,6 @@ document.addEventListener('keydown',function(e){
 <script src="../../lang.js"></script>
 <script src="../../pvx.js"></script>
 <script src="../../pv-config.js"></script>
-<script src="../../festival.js" defer></script>
 <script src="../../pv-show.js"></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='../../';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open PriceVista Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(46,124,246,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='../../assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 </body>
