@@ -3,8 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Store — Compare Prices on Amazon, Walmart, eBay & More | PriceVista</title>
-<meta name="description" content="Compare the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz in one place. Kids to seniors, every category — see where it is cheapest and buy in one click.">
+<title>Store — Compare Prices Across 6 Stores | PriceVista</title>
+<meta name="description" content="Compare the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz — every category, see where it is cheapest and buy in one click.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/molbhao/store/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PriceVista">
+<meta property="og:title" content="Store — Compare Prices Across 6 Stores | PriceVista">
+<meta property="og:description" content="Compare the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz — every category, see where it is cheapest and buy in one click.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/molbhao/store/">
+<meta property="og:image" content="https://harrywatson5247-cell.github.io/molbhao/og-cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Store — Compare Prices Across 6 Stores | PriceVista">
+<meta name="twitter:description" content="Compare the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz — every category, see where it is cheapest and buy in one click.">
+<meta name="twitter:image" content="https://harrywatson5247-cell.github.io/molbhao/og-cover.svg">
+<meta name="theme-color" content="#0A1633">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="PriceVista — Trending Now" href="../feed.xml">
 <link rel="stylesheet" href="../style.css">
 <style>
 .searchbar{display:flex;gap:10px;max-width:680px;margin:22px auto 0;flex-wrap:wrap;justify-content:center}
@@ -31,6 +45,7 @@
 .site-links a:hover{color:var(--violet);border-color:var(--violet);text-decoration:none}
 .hero-dark .searchbar input{border:none;box-shadow:0 10px 30px rgba(2,8,30,.35)}
 .hero-dark .compare-links a{box-shadow:0 6px 18px rgba(2,8,30,.25)}
+.cat-index{display:flex;flex-wrap:wrap;gap:8px}.cat-index a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem;color:var(--ink)}.cat-index a:hover{border-color:var(--violet);color:var(--violet);text-decoration:none}
 </style>
 </head>
 <body>
@@ -86,6 +101,32 @@
 <section class="section"><div class="wrap">
 <div class="section-head"><h2>All categories — har site par (36 categories)</h2><p class="sub">Har category ke neeche saari sites ke links hain — sirf Amazon nahi. Jahan sasta mile, wahan se lo.</p></div>
 <div class="grid" id="cats"></div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="section-head"><h2>Shop by category</h2><p class="sub">Compare prices in every category — real products with checked listed prices, cheapest store first.</p></div>
+<nav class="cat-index">
+<a href="../category/electronics/">Electronics — compare prices</a>
+<a href="../category/smartphones/">Smartphones — compare prices</a>
+<a href="../category/laptops/">Laptops — compare prices</a>
+<a href="../category/computers/">Computers — compare prices</a>
+<a href="../category/tvs/">TVs — compare prices</a>
+<a href="../category/home-appliances/">Home Appliances — compare prices</a>
+<a href="../category/fashion/">Fashion — compare prices</a>
+<a href="../category/shoes/">Shoes — compare prices</a>
+<a href="../category/gaming/">Gaming — compare prices</a>
+<a href="../category/home-kitchen/">Home &amp; Kitchen — compare prices</a>
+<a href="../category/beauty/">Beauty — compare prices</a>
+<a href="../category/watches/">Watches — compare prices</a>
+<a href="../category/clothing/">Clothing — compare prices</a>
+<a href="../category/eyewear/">Glasses &amp; Eyewear — compare prices</a>
+<a href="../category/jewellery/">Jewellery — compare prices</a>
+<a href="../category/toys/">Toys &amp; Games — compare prices</a>
+<a href="../category/sports/">Sports &amp; Fitness — compare prices</a>
+<a href="../category/baby/">Baby &amp; Kids — compare prices</a>
+<a href="../category/perfumes/">Perfumes — compare prices</a>
+<a href="../category/pets/">Pet Supplies — compare prices</a>
+<a href="../category/digital/">Digital Products — gift cards &amp; software</a>
+</nav>
 </div></section>
 </main>
 <footer class="site-footer"><div class="wrap">
@@ -180,9 +221,9 @@ document.getElementById('fests').innerHTML=FESTS.map(f=>`<div class="card"><div 
    the old store-only auto-banner that lived here was removed so the banner
    can never double up. The FESTS grid above is just the festival calendar. */
 </script>
-<script src="../lang.js"></script>
-<script src="../pvx.js"></script>
-<script src="../pv-config.js"></script>
+<script src="../lang.js" defer></script>
+<script src="../pvx.js" defer></script>
+<script src="../pv-config.js" defer></script>
 <script src="../festival.js" defer></script>
 
 <script data-pvsrc="../images-data.js">

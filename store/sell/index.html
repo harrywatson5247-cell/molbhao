@@ -1,8 +1,22 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sell on PriceVista — Seller Account, Commission & Registration</title>
-<meta name="description" content="Apply for a free seller account on PriceVista Store — seller accounts are launching soon. Clear commission table, no monthly fee to start, payouts to JazzCash, Easypaisa or bank.">
+<title>Sell on PriceVista — Seller Account &amp; Commission</title>
+<meta name="description" content="Apply for a free seller account on PriceVista Store — accounts launching soon. Clear commission, no monthly fee, payouts to JazzCash, Easypaisa or bank.">
+<link rel="canonical" href="https://harrywatson5247-cell.github.io/molbhao/store/sell/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PriceVista">
+<meta property="og:title" content="Sell on PriceVista — Seller Account &amp; Commission">
+<meta property="og:description" content="Apply for a free seller account on PriceVista Store — accounts launching soon. Clear commission, no monthly fee, payouts to JazzCash, Easypaisa or bank.">
+<meta property="og:url" content="https://harrywatson5247-cell.github.io/molbhao/store/sell/">
+<meta property="og:image" content="https://harrywatson5247-cell.github.io/molbhao/og-cover.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sell on PriceVista — Seller Account &amp; Commission">
+<meta name="twitter:description" content="Apply for a free seller account on PriceVista Store — accounts launching soon. Clear commission, no monthly fee, payouts to JazzCash, Easypaisa or bank.">
+<meta name="twitter:image" content="https://harrywatson5247-cell.github.io/molbhao/og-cover.svg">
+<meta name="theme-color" content="#0A1633">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<link rel="alternate" type="application/rss+xml" title="PriceVista — Trending Now" href="../../feed.xml">
 <link rel="stylesheet" href="../../style.css">
 <style>
 table.fee{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);font-size:.94rem}
@@ -77,9 +91,9 @@ function calc(){const a=+document.getElementById('amt').value||0,p=+document.get
 function makeSummary(e){e.preventDefault();const v=id=>document.getElementById(id).value.trim();const s=`SELLER APPLICATION — PriceVista Store\nShop: ${v('shop')}\nOwner: ${v('owner')}\nMobile: ${v('phone')}\nEmail: ${v('email')||'-'}\nCity: ${v('city')}\nCategory: ${v('cat')}\nPayout: ${v('pay')}\nCommission: category rate as per table on the Sell page.`;window._pvSummary=s;const el=document.getElementById('summary');el.style.display='block';el.textContent=s+"\n\n▲ Neeche wale green button se ye application hamare WhatsApp par bhej dein — verification usi ke zariye hogi, aur seller accounts launch hote hi dukaan live kar di jayegi.";document.getElementById('copyRow').style.display='flex';}
 function sendAppWhatsApp(){const msg=document.getElementById('copyMsg');const t=window._pvSummary||'';if(!t){msg.textContent='Pehle form submit karke application summary banayein, phir WhatsApp par bhejein.';return;}const num=(window.PV_CONFIG&&window.PV_CONFIG.whatsapp)||'';if(!num){msg.textContent='WhatsApp number is waqt available nahi — summary copy karke save kar lein.';return;}window.open('https://wa.me/'+num+'?text='+encodeURIComponent(t),'_blank','noopener');}
 function copySummary(){const t=window._pvSummary||'';const msg=document.getElementById('copyMsg');function ok(){msg.textContent='Copied ✓ — summary aapke clipboard mein hai.';}function fb(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){msg.textContent='Copy nahi ho saka — summary ko select karke manually copy kar lein.';}document.body.removeChild(ta);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}}
-</script><script src="../../lang.js"></script>
-<script src="../../pvx.js"></script>
-<script src="../../pv-config.js"></script>
+</script><script src="../../lang.js" defer></script>
+<script src="../../pvx.js" defer></script>
+<script src="../../pv-config.js" defer></script>
 <script src="../../festival.js" defer></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='../../';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open PriceVista Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(46,124,246,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='../../assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 </body></html>
