@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PriceVista — Find the Best Price. Anywhere in the World.</title>
-<meta name="description" content="Compare live prices for the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz — then buy from the cheapest store. Smarter Shopping. Bigger Savings. Plus free browser tools for PDFs and images.">
+<meta name="description" content="Compare live prices for the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz — then buy from the cheapest store. Trending now: Nintendo Switch 2, perfume gift sets, Owala FreeSip, Laneige Lip Sleeping Mask, LEGO sets, robot vacuums, Nike V5 RNR and podcast microphones. Smarter Shopping. Bigger Savings. Plus free browser tools for PDFs and images.">
+<meta name="keywords" content="price comparison, compare prices, cheapest price, best price, Nintendo Switch 2 price, perfume gift set, Owala FreeSip, Laneige Lip Sleeping Mask, LEGO sets, robot vacuum and mop, Nike V5 RNR, podcast microphone, trending products, Christmas gifts 2026, Amazon, Walmart, eBay, Target, AliExpress, Daraz">
 <link rel="stylesheet" href="style.css">
 <style>
 .pv-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
@@ -59,7 +60,7 @@
         <button class="pv-chip" type="button" onclick="pvCompare('iphone')">📱 iPhone</button>
         <button class="pv-chip" type="button" onclick="pvCompare('air fryer')">🍟 Air Fryer</button>
         <button class="pv-chip" type="button" onclick="pvCompare('playstation 5 console')">🎮 PS5</button>
-        <button class="pv-chip" type="button" onclick="pvCompare('laptop')">💻 Laptop</button>
+        <button class="pv-chip" type="button" onclick="pvCompare('nintendo switch 2')">🎮 Nintendo Switch 2</button>
         <button class="pv-chip" type="button" onclick="pvCompare('wireless earbuds')">🎧 Wireless Earbuds</button>
         <button class="pv-chip" type="button" onclick="pvCompare('smart watch')">⌚ Smart Watch</button>
       </div>
@@ -144,6 +145,41 @@
       </div>
     </div>
   </section>
+
+  <section class="section section-alt" id="trending">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>🔥 Trending Now</h2>
+        <p class="sub">The products everyone is searching for right now — with real listed prices from merchant catalogues. <span class="trend-updated" id="trend-updated"></span></p>
+      </div>
+      <div class="trend-chips" id="trend-chips" aria-label="Trending searches"></div>
+      <div class="grid" id="trend-grid"></div>
+      <div class="pv-links light" id="trendCmp"></div>
+    </div>
+  </section>
+<script>
+(function(){
+  var sec=document.getElementById('trending');
+  if(!sec)return;
+  var done=false;
+  function load(){
+    if(done)return;done=true;
+    var s=document.createElement('script');
+    s.src='trending-data.js';
+    s.onload=function(){
+      var r=document.createElement('script');
+      r.src='trending.js';
+      document.head.appendChild(r);
+    };
+    document.head.appendChild(s);
+  }
+  if(!('IntersectionObserver' in window)){load();return;}
+  var io=new IntersectionObserver(function(es){
+    for(var i=0;i<es.length;i++){if(es[i].isIntersecting){load();io.disconnect();break;}}
+  },{rootMargin:'700px'});
+  io.observe(sec);
+})();
+</script>
 
   <section class="section" id="how">
     <div class="wrap">

@@ -5,7 +5,7 @@
    6 stores via the existing compare builder. Lazy-loaded by the homepage. */
 (function(){
 "use strict";
-var EMOJI={"electronics":"🎧","smartphones":"📱","laptops":"💻","computers":"🖥️","tvs":"📺","home-appliances":"🔌","fashion":"👕","shoes":"👟","gaming":"🎮","home-kitchen":"🍽️","beauty":"💄","watches":"⌚"};
+var EMOJI={"electronics":"🎧","smartphones":"📱","laptops":"💻","computers":"🖥️","tvs":"📺","home-appliances":"🔌","fashion":"👕","shoes":"👟","gaming":"🎮","home-kitchen":"🍽️","beauty":"💄","watches":"⌚","clothing":"👗","eyewear":"🕶️","jewellery":"💍","toys":"🧸","sports":"🏋️","baby":"👶","perfumes":"🌸","pets":"🐾"};
 var state={q:"",matched:[],rendered:[]};
 var hpMap=null;         /* merchant_url -> products-data.js key (hp0..) */
 var catImgCache={};     /* slug -> {key: dataURI} captured from category images-data.js */
@@ -48,7 +48,7 @@ function setImg(img,uri){
 function resolveImages(scope){
   var imgs=scope.querySelectorAll("img[data-simg]");
   if(!imgs.length)return;
-  var needHp=false, needCats={};
+  var needHp=false, needCats={}, needTrend=false;
   imgs.forEach(function(img){
     var kind=img.getAttribute("data-simg");
     if(kind==="hp"){
@@ -58,11 +58,18 @@ function resolveImages(scope){
       var slug=img.getAttribute("data-skey").split("-")[0];
       if(catImgCache[slug]){var key=img.getAttribute("data-skey"); if(catImgCache[slug][key])setImg(img,catImgCache[slug][key]);}
       else needCats[slug]=true;
+    }else if(kind==="trend"){
+      if(window.PV_TRENDIMG){var tkey=img.getAttribute("data-skey"); if(window.PV_TRENDIMG[tkey])setImg(img,window.PV_TRENDIMG[tkey]);}
+      else needTrend=true;
     }
   });
   if(needHp&&!resolveImages._hpLoading){
     resolveImages._hpLoading=true;
     loadScript("products-data.js",function(){resolveImages(scope);});
+  }
+  if(needTrend&&!resolveImages._trendLoading){
+    resolveImages._trendLoading=true;
+    loadScript("trending-images.js",function(){resolveImages(scope);});
   }
   Object.keys(needCats).forEach(function(slug){
     if(catImgLoading[slug])return; catImgLoading[slug]=true;
@@ -96,14 +103,14 @@ function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replac
 function cardHTML(p,i){
   buildHpMap();
   var slug=slugOf(p), hp=hpMap[p.u];
-  var imgKind=hp?"hp":"cat", imgKey=hp?hp:slug+"-"+catIndex(p);
+  var imgKind=p.ti?"trend":(hp?"hp":"cat"), imgKey=p.ti?p.ti:(hp?hp:slug+"-"+catIndex(p));
   return '<div class="card">'
     +'<div class="icon pv-fbicon" style="display:none">'+(EMOJI[slug]||"🛍️")+'</div>'
     +'<img class="pv-img" data-simg="'+imgKind+'" data-skey="'+imgKey+'" alt="'+esc(p.n)+'" loading="lazy" onerror="pvImgFallback(this)">'
     +'<span class="tag">'+esc(p.c)+'</span>'
     +'<h3>'+esc(p.n)+'</h3>'
     +'<div class="pv-price">'+esc(p.p)+' <span class="pv-at">at '+esc(p.m)+'</span></div>'
-    +'<div class="price-note">Listed price · checked '+(window.PVA_DATA.checked||"1 Dec 2026")+'</div>'
+    +'<div class="price-note">Listed price · checked '+(p.d||window.PVA_DATA.checked||"1 Dec 2026")+'</div>'
     +'<div class="price-note pv-ship">Shipping: shown at store</div>'
     +'<div class="pv-actions">'
     +'<a class="btn btn-sm" href="'+esc(p.u)+'" target="_blank" rel="noopener">View Deal →</a>'

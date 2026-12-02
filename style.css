@@ -618,3 +618,12 @@ html[data-festival="diwali"] .pv-fest-banner{
 }
 /* Christmas snowfall canvas (built by festival.js; never intercepts clicks) */
 #pv-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2000}
+
+/* Trending Now (Pass T — data from trending-data.js, refreshed daily) */
+.trend-updated{font-weight:700;color:var(--indigo);white-space:nowrap}
+.trend-chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.trend-chip{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 15px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:var(--shadow);transition:color .15s,border-color .15s,transform .15s}
+.trend-chip:hover{color:var(--indigo);border-color:var(--indigo)}
+.trend-chip:active{transform:scale(.96)}
+.card .trend-why{color:var(--muted);font-size:.88rem;line-height:1.45;margin:0}
+#trendCmp{margin-top:20px}
