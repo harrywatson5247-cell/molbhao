@@ -42,7 +42,6 @@ window.PV_CONFIG = {
 
   var TEASER = {
     en: "👋 Welcome to PriceVista! Need help?",
-    ur: "👋 خوش آمدید! مدد چاہیے؟",
     "ur-rom": "👋 Welcome! Madad chahiye?",
     ar: "👋 مرحباً! تحتاج مساعدة؟",
     es: "👋 ¡Bienvenido! ¿Necesitas ayuda?",

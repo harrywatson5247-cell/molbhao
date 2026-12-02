@@ -4,8 +4,11 @@
    One small deferred script loaded on every page. It reads the visitor's
    LOCAL date, sets data-festival="<id>" on <html>, shows a slim dismissible
    greeting banner, and for Christmas adds a string of lights under the
-   header plus a gentle snowfall. ALL festival styling lives in style.css
-   keyed off [data-festival], so on ordinary days nothing changes visually.
+   header plus a gentle snowfall (two flake sizes, with a ❄ on/off toggle
+   in the banner, persisted per session). On the homepage, Christmas also
+   renders a Gift Guide strip from the site's existing checked catalogue
+   data. ALL festival styling lives in style.css keyed off [data-festival],
+   so on ordinary days nothing changes visually.
 
    Owner override — PV_CONFIG.festival in pv-config.js:
      "auto" (default) follow the calendar · "off" no festival themes ·
@@ -139,6 +142,21 @@
     return src.replace(/festival\.js(?:\?.*)?$/, "");
   }
 
+  /* Snowfall state — shared by the banner toggle and the snow engine.
+     Persisted for the session: sessionStorage 'pv-snow-off' === '1'. */
+  var SNOW = { off: false, api: null };
+  try { SNOW.off = sessionStorage.getItem("pv-snow-off") === "1"; } catch (e) {}
+  function toggleSnow(btn) {
+    SNOW.off = !SNOW.off;
+    try { sessionStorage.setItem("pv-snow-off", SNOW.off ? "1" : "0"); } catch (e) {}
+    if (btn) {
+      btn.classList.toggle("off", SNOW.off);
+      btn.setAttribute("aria-pressed", SNOW.off ? "false" : "true");
+      btn.title = SNOW.off ? "Snowfall is off — tap to turn it on" : "Snowfall is on — tap to turn it off";
+    }
+    if (SNOW.api) { if (SNOW.off) SNOW.api.stop(); else SNOW.api.start(); }
+  }
+
   function showBanner(id, def, BASE) {
     var KEY = "pv-fest-x";
     try { if (sessionStorage.getItem(KEY) === id) return; } catch (e) {}
@@ -160,6 +178,19 @@
     a.textContent = def.linkLabel;
     msg.appendChild(a);
     bar.appendChild(msg);
+    if (def.snow) {
+      var sb = document.createElement("button");
+      sb.type = "button";
+      sb.className = "pv-snow-toggle";
+      sb.id = "pv-snow-toggle";
+      sb.textContent = "❄";
+      sb.setAttribute("aria-label", "Turn snowfall on or off");
+      sb.setAttribute("aria-pressed", SNOW.off ? "false" : "true");
+      sb.title = SNOW.off ? "Snowfall is off — tap to turn it on" : "Snowfall is on — tap to turn it off";
+      if (SNOW.off) sb.classList.add("off");
+      sb.addEventListener("click", function () { toggleSnow(sb); });
+      bar.appendChild(sb);
+    }
     var x = document.createElement("button");
     x.type = "button";
     x.className = "pv-fest-x";
@@ -184,7 +215,8 @@
     for (var i = 0; i < n; i++) {
       var b = document.createElement("i");
       b.style.setProperty("--bulb", BULB_COLORS[i % BULB_COLORS.length]);
-      b.style.animationDelay = (-(i * 0.23) % 1.6) + "s";
+      b.style.setProperty("--d", (-(i * 0.37) % 3.2) + "s");
+      b.style.animationDelay = (-(i * 0.23) % 1.6) + "s," + (-(i * 0.37) % 3.2) + "s";
       strip.appendChild(b);
     }
     header.appendChild(strip);
@@ -193,7 +225,11 @@
   function addSnow() {
     var reduce = false;
     try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-    if (reduce) return;
+    if (reduce) {
+      var tg = document.getElementById("pv-snow-toggle");
+      if (tg) tg.style.display = "none";
+      return;
+    }
     var canvas = document.createElement("canvas");
     canvas.id = "pv-snow";
     canvas.setAttribute("aria-hidden", "true");
@@ -201,44 +237,150 @@
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
     var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-    var W = 0, H = 0, flakes = [], running = true, raf = 0;
+    var W = 0, H = 0, flakes = [], running = false, raf = 0;
     function resize() {
       W = window.innerWidth; H = window.innerHeight;
       canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
     function make() {
+      /* two flake populations: small + slow + faint, large + faster + bright */
       flakes = [];
-      for (var i = 0; i < 60; i++) {
+      for (var i = 0; i < 64; i++) {
+        var big = i % 2 === 0;
         flakes.push({
           x: Math.random() * W, y: Math.random() * H,
-          r: 0.8 + Math.random() * 1.9,
-          s: 0.35 + Math.random() * 0.85,
+          r: big ? 2 + Math.random() * 1.4 : 0.7 + Math.random() * 0.9,
+          s: big ? 0.55 + Math.random() * 0.75 : 0.3 + Math.random() * 0.5,
+          a: big ? 0.95 : 0.6,
           ph: Math.random() * Math.PI * 2,
-          sw: 0.3 + Math.random() * 0.7
+          sw: 0.3 + Math.random() * 0.8
         });
       }
     }
     function tick() {
       if (!running) return;
       ctx.clearRect(0, 0, W, H);
-      ctx.fillStyle = "rgba(255,255,255,.88)";
+      ctx.fillStyle = "#FFFFFF";
       for (var i = 0; i < flakes.length; i++) {
         var f = flakes[i];
         f.y += f.s; f.ph += 0.008;
-        f.x += Math.sin(f.ph) * f.sw * 0.4;
+        f.x += Math.sin(f.ph) * f.sw * 0.45;
         if (f.y > H + 4) { f.y = -4; f.x = Math.random() * W; }
         if (f.x > W + 4) f.x = -4; else if (f.x < -4) f.x = W + 4;
+        ctx.globalAlpha = f.a;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
       }
+      ctx.globalAlpha = 1;
       raf = window.requestAnimationFrame(tick);
     }
-    resize(); make(); tick();
+    function start() {
+      if (running || SNOW.off) return;
+      running = true;
+      canvas.style.display = "";
+      tick();
+    }
+    function stop() {
+      running = false;
+      if (raf) window.cancelAnimationFrame(raf);
+      ctx.clearRect(0, 0, W, H);
+      canvas.style.display = "none";
+    }
+    SNOW.api = { start: start, stop: stop };
+    resize(); make();
+    if (SNOW.off) canvas.style.display = "none"; else start();
     window.addEventListener("resize", function () { resize(); make(); });
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden) { running = false; if (raf) window.cancelAnimationFrame(raf); }
-      else if (!running) { running = true; tick(); }
+      if (document.hidden) { if (running) { running = false; if (raf) window.cancelAnimationFrame(raf); } }
+      else if (!SNOW.off) start();
     });
+  }
+
+  /* -------- Christmas Gift Guide (homepage only) --------
+     Four gift picks resolved at runtime from EXISTING checked data:
+     LEGO + the Miss Dior gift set from trending-data.js, Bose earbuds +
+     Galaxy Watch8 from assistant-data.js. Prices/links are copied from
+     that data verbatim; each card prints its own source's checked date.
+     Images reuse the self-hosted maps (trending-images.js / products-data.js).
+     The section stays hidden unless Christmas is active AND picks resolve. */
+  function pvEsc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function loadJS(src, cb) {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () { cb(true); };
+    s.onerror = function () { cb(false); };
+    document.head.appendChild(s);
+  }
+  function giftCard(p) {
+    return '<div class="card pv-gift-card">' +
+      '<div class="icon pv-fbicon"' + (p.img ? ' style="display:none"' : "") + '>' + p.icon + '</div>' +
+      (p.img ? '<img class="pv-img" src="' + p.img + '" alt="' + pvEsc(p.n) + '" loading="lazy">' : "") +
+      '<span class="tag">🎁 Gift pick</span>' +
+      '<h3>' + pvEsc(p.n) + '</h3>' +
+      '<div class="pv-price">' + pvEsc(p.p) + ' <span class="pv-at">at ' + pvEsc(p.m) + '</span></div>' +
+      '<div class="price-note">✅ Listed price · checked ' + pvEsc(p.checked) + '</div>' +
+      '<div class="price-note pv-ship">Shipping: shown at store</div>' +
+      '<div class="pv-actions"><a class="btn btn-sm" href="' + pvEsc(p.u) + '" target="_blank" rel="noopener">View Deal →</a></div>' +
+      '</div>';
+  }
+  function renderGifts(sec, BASE) {
+    var T = window.PV_TRENDING, D = window.PVA_DATA;
+    if (!T && !D) return;
+    var picks = [];
+    if (T && T.items) {
+      for (var i = 0; i < T.items.length; i++) {
+        var it = T.items[i];
+        if (/lego/i.test(it.n) && !picks[0]) picks[0] = { n: it.n, p: it.p, m: it.m, u: it.u, checked: T.checked, icon: "🧱",
+          img: (window.PV_TRENDIMG && it.img) ? window.PV_TRENDIMG[it.img] : null };
+        if (/miss dior/i.test(it.n) && !picks[1]) picks[1] = { n: it.n, p: it.p, m: it.m, u: it.u, checked: T.checked, icon: "🌸",
+          img: (window.PV_TRENDIMG && it.img) ? window.PV_TRENDIMG[it.img] : null };
+      }
+    }
+    if (D && D.products) {
+      for (var j = 0; j < D.products.length; j++) {
+        var pr = D.products[j];
+        if (pr.q === "Bose QuietComfort Earbuds" && !picks[2]) picks[2] = { n: pr.n, p: pr.p, m: pr.m, u: pr.u, checked: D.checked, icon: "🎧",
+          img: window.PV_PRODIMG ? window.PV_PRODIMG.hp0 : null };
+        if (pr.q === "Samsung Galaxy Watch8 Classic" && !picks[3]) picks[3] = { n: pr.n, p: pr.p, m: pr.m, u: pr.u, checked: D.checked, icon: "⌚",
+          img: window.PV_PRODIMG ? window.PV_PRODIMG.hp2 : null };
+      }
+    }
+    var list = picks.filter(function (p) { return !!p; });
+    if (!list.length) return;
+    var grid = document.getElementById("pv-gifts-grid");
+    if (!grid) return;
+    grid.innerHTML = list.map(giftCard).join("");
+    sec.hidden = false;
+    if (window.PVX && window.PVX.apply) window.PVX.apply(sec);
+  }
+  function addGiftGuide(BASE) {
+    var sec = document.getElementById("pv-gifts");
+    if (!sec) return; /* homepage only */
+    var started = false;
+    function go() {
+      if (started) return;
+      started = true;
+      var steps = [
+        ["trending-data.js", function () { return typeof window.PV_TRENDING !== "undefined"; }],
+        ["assistant-data.js", function () { return typeof window.PVA_DATA !== "undefined"; }],
+        ["trending-images.js", function () { return typeof window.PV_TRENDIMG !== "undefined"; }],
+        ["products-data.js", function () { return typeof window.PV_PRODIMG !== "undefined"; }]
+      ];
+      (function next(i) {
+        if (i >= steps.length) { renderGifts(sec, BASE); return; }
+        if (steps[i][1]()) { next(i + 1); return; }
+        loadJS(BASE + steps[i][0], function () { next(i + 1); });
+      })(0);
+    }
+    if (!("IntersectionObserver" in window)) { go(); return; }
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { go(); io.disconnect(); break; }
+    }, { rootMargin: "700px" });
+    io.observe(sec);
   }
 
   function init() {
@@ -255,6 +397,7 @@
     showBanner(id, def, BASE);
     if (def.lights) addLights();
     if (def.snow) addSnow();
+    if (id === "christmas") addGiftGuide(BASE);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

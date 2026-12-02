@@ -39,9 +39,10 @@
     return pvaTokens(s).filter(function (t) { return !PVA_STOP[t]; });
   }
   /* Reply-language detection — from the visitor's ACTUAL words, not just the
-     site setting: (a) Urdu/Arabic script anywhere → "ur"; (b) Roman Urdu
+     site setting: (a) Urdu/Arabic script anywhere → "ur-rom" (the assistant
+     NEVER writes Urdu script; Roman Urdu is the reply); (b) Roman Urdu
      signal words → "ur-rom"; (c) otherwise the site language when the brain
-     has templates for it (en/ur/ur-rom), else English. */
+     has templates for it (en/ur-rom), else English. */
   var PVA_ROM_STRONG = ["ka", "ki", "ke", "hai", "hain", "kya", "mujhe", "dikhao", "dikha", "chahiye",
     "sasta", "sasti", "saste", "batao", "bata", "kholo", "khol", "kitna", "kitni", "kitne", "kahan",
     "kidhar", "wala", "wali", "wale", "cheez", "pooch", "poocho", "dhundo", "dhoond", "konsa", "konsi",
@@ -50,7 +51,7 @@
     "ne", "tha", "thi", "ho", "gaya", "lekin", "abhi", "kuch", "raha", "rahi"];
   function pvaDetectLang(rawInput, siteLang) {
     var s = String(rawInput || "");
-    if (/[\u0600-\u06FF]/.test(s)) return "ur";
+    if (/[\u0600-\u06FF]/.test(s)) return "ur-rom";
     var toks = s.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/);
     var strong = 0, weak = 0;
     for (var i = 0; i < toks.length; i++) {
@@ -58,7 +59,7 @@
       else if (PVA_ROM_WEAK.indexOf(toks[i]) >= 0) weak++;
     }
     if (strong >= 1 || weak >= 2) return "ur-rom";
-    if (siteLang === "ur" || siteLang === "ur-rom" || siteLang === "en") return siteLang;
+    if (siteLang === "ur-rom" || siteLang === "en") return siteLang;
     return "en";
   }
 
@@ -101,38 +102,40 @@
       if (PVA_CAT_KEYS[i][0] === slug) return PVA_CAT_KEYS[i][1];
     return [];
   }
-  /* Urdu-script category words (substring match — the Latin tokenizer drops
-     Urdu script, so these are matched against the raw input). */
-  var PVA_CAT_KEYS_UR = [
-    ["smartphones", ["اسمارٹ فون", "موبائل فون", "موبائل", "فون"]],
-    ["laptops", ["لیپ ٹاپ", "لیپٹاپ", "نوٹ بک"]],
-    ["tvs", ["ٹیلی ویژن", "ٹی وی", "ٹیوی"]],
-    ["watches", ["سمارٹ واچ", "گھڑیاں", "گھڑی"]],
-    ["shoes", ["جوتوں", "جوتے", "جوتا", "سینڈل", "بوٹ"]],
-    ["electronics", ["الیکٹرانکس", "ہیڈفون", "ہیڈ فون", "ایئربڈ", "ایئر بڈ", "اسپیکر"]],
-    ["computers", ["کمپیوٹر", "مانیٹر", "ڈیسک ٹاپ"]],
-    ["gaming", ["گیمنگ", "کنسول", "گیم"]],
-    ["home-appliances", ["ہوم اپلائنس", "اپلائنس", "فرائر", "ویکیوم"]],
-    ["home-kitchen", ["باورچی خانہ", "کچن", "بلینڈر", "ایسپریسو", "کافی مشین"]],
-    ["beauty", ["میک اپ", "خوبصورتی", "سکن کیئر", "ہیئر ڈرائر"]],
+  /* Input-only comprehension for Urdu script: the Latin tokenizer drops
+     Urdu script, so a category ask typed in Urdu script is routed with this
+     small head-word list. Output is NEVER Urdu script — pvaDetectLang maps
+     such input to Roman Urdu replies. */
+  var PVA_UR_HEADWORDS = [
+    ["smartphones", ["موبائل", "فون"]],
+    ["laptops", ["لیپ ٹاپ", "لیپٹاپ"]],
+    ["tvs", ["ٹی وی", "ٹیلی ویژن"]],
+    ["watches", ["گھڑی", "گھڑیاں"]],
+    ["shoes", ["جوتے", "جوتا", "جوتوں"]],
+    ["electronics", ["الیکٹرانکس", "ہیڈفون", "ایئربڈ", "اسپیکر"]],
+    ["computers", ["کمپیوٹر"]],
+    ["gaming", ["گیمنگ", "گیم", "کنسول"]],
+    ["home-appliances", ["فرائر", "ویکیوم"]],
+    ["home-kitchen", ["کچن", "بلینڈر"]],
+    ["beauty", ["میک اپ"]],
     ["fashion", ["فیشن", "ہینڈ بیگ"]],
-    ["clothing", ["کپڑے", "لباس", "شرٹ", "جیکٹ", "فراک", "کوٹ"]],
-    ["eyewear", ["چشمہ", "چشمے", "عینک", "دھوپ کا چشمہ", "سن گلاسز"]],
-    ["jewellery", ["زیور", "زیورات", "ہار", "گنٹھیا", "بالیاں", "انگوٹھی"]],
-    ["toys", ["کھلونے", "کھلونا", "کھیل", "لیگو"]],
-    ["sports", ["کھیل کود", "ورزش", "یوگا", "ڈمبل", "جم"]],
-    ["baby", ["بچہ", "بچے", "بچوں", "اسٹرولر", "پالنا", "نرسری"]],
-    ["perfumes", ["عطر", "پرفیوم", "خوشبو", "کولون"]],
-    ["pets", ["پالتو", "کتا", "بلی", "کتے", "جانور"]]
+    ["clothing", ["کپڑے", "لباس"]],
+    ["eyewear", ["چشمہ", "عینک"]],
+    ["jewellery", ["زیور", "زیورات"]],
+    ["toys", ["کھلونے", "کھلونا", "لیگو"]],
+    ["sports", ["ورزش", "یوگا"]],
+    ["baby", ["بچہ", "بچے"]],
+    ["perfumes", ["عطر", "پرفیوم", "خوشبو"]],
+    ["pets", ["پالتو", "کتا", "بلی"]]
   ];
   function pvaFindCategoryUrdu(DATA, raw) {
     var s = String(raw || "");
-    for (var i = 0; i < PVA_CAT_KEYS_UR.length; i++) {
-      var keys = PVA_CAT_KEYS_UR[i][1];
+    for (var i = 0; i < PVA_UR_HEADWORDS.length; i++) {
+      var keys = PVA_UR_HEADWORDS[i][1];
       for (var j = 0; j < keys.length; j++) {
         if (s.indexOf(keys[j]) >= 0) {
           for (var k = 0; k < DATA.categories.length; k++)
-            if (DATA.categories[k].slug === PVA_CAT_KEYS_UR[i][0]) return DATA.categories[k];
+            if (DATA.categories[k].slug === PVA_UR_HEADWORDS[i][0]) return DATA.categories[k];
         }
       }
     }
@@ -187,63 +190,47 @@
   function pvaListedOf(p) { return { m: p.m, p: p.p, u: p.u }; }
 
   /* Knowledge base — wording mirrors the site's FAQ / legal / service pages. */
-  function pvaKB(ur) {
+  function pvaKB(rom) {
     return {
-      howtobuy: ur ?
+      howtobuy: rom ?
         "Order karna simple hai: product par View Deal ya Compare dabayein, phir store ki website (Amazon, Walmart, eBay, Target, AliExpress ya Daraz) par ja kar wahin checkout karein. Payment, delivery aur returns sab usi store ke zimme hain — PriceVista aap ke paisay kabhi nahi leta." :
         "Buying is simple: tap View Deal or Compare on a product, then finish checkout on the store's own website (Amazon, Walmart, eBay, Target, AliExpress or Daraz). Payment, delivery and returns are all handled by that store — PriceVista never touches your money.",
-      payment: ur ?
+      payment: rom ?
         "Payment, delivery aur returns us store ke rules se hote hain jahan se aap khareedte hain. Daraz aur AliExpress Pakistan deliver karte hain (Daraz par cash on delivery bhi hai); Walmart aur Target sirf US mein deliver karte hain." :
         "Payment, delivery and returns follow the rules of the store you buy from. Daraz and AliExpress deliver to Pakistan (Daraz also offers cash on delivery); Walmart and Target deliver within the US only.",
-      listed: ur ?
+      listed: rom ?
         "'Listed price' ka matlab hai: ye price merchant ki apni catalogue se li gayi hai aur saath mein woh date bhi likhi hai jis din hum ne check ki thi. Prices badalti rehti hain, is liye baaki stores ke liye hum live-price link dete hain — hum sirf wahi price chhapte hain jo hum ne khud check ki ho." :
         "A listed price is the price from the merchant's own catalogue, printed with the date we checked it. Prices change all the time, so for the other stores we link straight to their live price — we only print a price we have actually checked.",
-      orderforme: ur ?
+      orderforme: rom ?
         "Order-For-Me Pakistan ke liye hai: card nahi hai ya account banana mushkil lagta hai, to product ka link bhejein. Hum pehle total confirm karenge (product price + delivery + chhoti fixed service fee), aap JazzCash, Easypaisa ya bank transfer se advance bhejein, aur order hum place kar denge — product seedha aap ke address par ayega. Filhaal sirf Daraz aur AliExpress orders ho rahe hain; Amazon US filhaal nahi (shipping + customs bohat zyada padta hai)." :
         "Order-For-Me is our Pakistan service: no card, or don't want to make an account? Send us the product link. We confirm the total first (product price + delivery + a small fixed service fee), you pay in advance by JazzCash, Easypaisa or bank transfer, and we place the order — it delivers straight to your address. Right now it covers Daraz and AliExpress orders only.",
-      sell: ur ?
+      sell: rom ?
         "Sell on PriceVista par seller applications khuli hain — Sell page par form bhar dein. Seller accounts abhi launch ho rahe hain (launching soon); account live hote hi aap ki dukaan bhi live kar di jayegi." :
         "Seller applications are open on the Sell page — fill in the form there. Seller accounts are launching soon; once your account goes live, your shop goes live with it.",
-      free: ur ?
+      free: rom ?
         "Ji haan, PriceVista bilkul free hai — search, price comparison aur saare tools free hain, aur account ki bhi koi zaroorat nahi." :
         "Yes — PriceVista is completely free. Searching, comparing prices and every tool on the site are free, and no account is needed.",
-      stores: ur ?
+      stores: rom ?
         "Hum 6 stores compare karte hain: Amazon, Walmart, eBay, Target, AliExpress aur Daraz." :
         "We compare 6 stores: Amazon, Walmart, eBay, Target, AliExpress and Daraz.",
-      earn: ur ?
+      earn: rom ?
         "Jab aap PriceVista se click karke kisi store se khareedte hain, to store humein chhota sa commission de sakta hai — aap ko koi extra cost nahi padta. Yahi affiliate commission comparison ko free rakhta hai." :
         "When you buy from a store after clicking through from PriceVista, the store may pay us a small commission — at no extra cost to you. That affiliate commission is what keeps comparing free.",
-      whatis: ur ?
+      whatis: rom ?
         "PriceVista ek free price-comparison site hai. Ek dafa search karein — aap ko ek checked listed price aur usi product ki 6 stores par live-price links mil jati hain, taake aaj ka sab se sasta option chun sakein. Main is site ka rule-based assistant hoon — prices sirf site ke checked data se deta hoon." :
         "PriceVista is a free price-comparison site. Search once and you get one checked listed price plus live-price links for the same product at 6 stores, so you can buy from whichever is cheapest today. I am this site's rule-based assistant — I answer only from the site's checked data.",
-      contact: ur ?
+      contact: rom ?
         "Hum se rabta Contact page se ho sakta hai — neeche link de raha hoon." :
         "You can reach us through the Contact page — link below.",
-      tools: ur ?
+      tools: rom ?
         "PriceVista par free tools bhi hain — image compressor, image resizer, image converter, JPG to PDF, PDF merge aur PDF split. Ye tools 100% aap ke browser mein chalte hain; files aap ke device se bahar nahi jatin." :
         "PriceVista also has free tools — image compressor, image resizer, image converter, JPG to PDF, PDF merge and PDF split. They run 100% in your browser; your files never leave your device.",
-      thanks: ur ? "Khushi hui madad karke! Kuch aur chahiye to bas pooch lein." :
+      thanks: rom ? "Khushi hui madad karke! Kuch aur chahiye to bas pooch lein." :
         "Happy to help! Ask me anything else — a price, the cheapest option, or how ordering works."
     };
   }
 
-  /* Urdu-script knowledge base (same facts, owner's language). */
-  var PVA_KB_UR = {
-    howtobuy: "آرڈر کرنا آسان ہے: پروڈکٹ پر View Deal یا Compare دبائیں، پھر اسٹور کی ویب سائٹ (Amazon، Walmart، eBay، Target، AliExpress یا Daraz) پر جا کر وہیں چیک آؤٹ کریں۔ ادائیگی، ڈیلیوری اور ریٹرن سب اسی اسٹور کے ذمے ہیں — PriceVista آپ کے پیسے کبھی نہیں لیتا۔",
-    payment: "ادائیگی، ڈیلیوری اور ریٹرن اس اسٹور کے اصولوں کے مطابق ہوتے ہیں جہاں سے آپ خریدتے ہیں۔ Daraz اور AliExpress پاکستان ڈیلیور کرتے ہیں (Daraz پر کیش آن ڈیلیوری بھی ہے)؛ Walmart اور Target صرف امریکہ میں ڈیلیور کرتے ہیں۔",
-    listed: "'Listed price' کا مطلب ہے: یہ قیمت مرچنٹ کی اپنی کیٹلاگ سے لی گئی ہے اور ساتھ وہ تاریخ بھی لکھی ہے جب ہم نے اسے چیک کیا تھا۔ قیمتیں بدلتی رہتی ہیں، اس لیے باقی اسٹورز کے لیے ہم لائیو پرائس کا لنک دیتے ہیں — ہم صرف وہی قیمت چھاپتے ہیں جو ہم نے خود چیک کی ہو۔",
-    orderforme: "Order-For-Me پاکستان کے لیے ہے: کارڈ نہیں ہے یا اکاؤنٹ بنانا مشکل لگتا ہے تو پروڈکٹ کا لنک بھیجیں۔ ہم پہلے ٹوٹل کنفرم کریں گے (پروڈکٹ کی قیمت + ڈیلیوری + چھوٹی فکسڈ سروس فیس)، آپ JazzCash، Easypaisa یا بینک ٹرانسفر سے ایڈوانس بھیجیں، اور آرڈر ہم پلیس کر دیں گے — پروڈکٹ سیدھا آپ کے پتے پر آئے گا۔ فی الحال صرف Daraz اور AliExpress کے آرڈر ہو رہے ہیں؛ Amazon US فی الحال نہیں (شپنگ + کسٹم بہت زیادہ پڑتا ہے)۔",
-    sell: "Sell on PriceVista پر سیلر ایپلیکیشنز کھلی ہیں — Sell پیج پر فارم بھریں۔ سیلر اکاؤنٹس ابھی لانچ ہو رہے ہیں؛ آپ کا اکاؤنٹ لائیو ہوتے ہی آپ کی دکان بھی لائیو کر دی جائے گی۔",
-    free: "جی ہاں، PriceVista بالکل مفت ہے — سرچ، پرائس کمپیریزن اور سارے ٹولز مفت ہیں، اور اکاؤنٹ کی بھی کوئی ضرورت نہیں۔",
-    stores: "ہم 6 اسٹورز کا موازنہ کرتے ہیں: Amazon، Walmart، eBay، Target، AliExpress اور Daraz۔",
-    earn: "جب آپ PriceVista سے کلک کر کے کسی اسٹور سے خریدتے ہیں تو اسٹور ہمیں چھوٹا سا کمیشن دے سکتا ہے — آپ کو کوئی اضافی قیمت نہیں پڑتی۔ یہی ایفیلیٹ کمیشن اس سروس کو مفت رکھتا ہے۔",
-    whatis: "PriceVista ایک مفت پرائس کمپیریزن سائٹ ہے۔ ایک بار سرچ کریں — آپ کو ایک چیک شدہ لسٹڈ پرائس اور اسی پروڈکٹ کی 6 اسٹورز پر لائیو پرائس کے لنک مل جاتے ہیں، تاکہ آج کا سب سے سستا آپشن چن سکیں۔ میں اس سائٹ کا رول بیسڈ اسسٹنٹ ہوں — قیمتیں صرف سائٹ کے چیک شدہ ڈیٹا سے دیتا ہوں۔",
-    contact: "ہم سے رابطہ Contact پیج سے ہو سکتا ہے — نیچے لنک دے رہا ہوں۔",
-    tools: "PriceVista پر مفت ٹولز بھی ہیں — امیج کمپریسر، امیج ری سائزر، امیج کنورٹر، JPG to PDF، PDF مرج اور PDF اسپلٹ۔ یہ ٹولز 100٪ آپ کے براؤزر میں چلتے ہیں؛ فائلز آپ کے ڈیوائس سے باہر نہیں جاتیں۔",
-    thanks: "مدد کر کے خوشی ہوئی! کچھ اور چاہیے تو بس پوچھ لیں۔"
-  };
   function pvaKB3(lang) {
-    if (lang === "ur") return PVA_KB_UR;
     return pvaKB(lang === "ur-rom");
   }
 
@@ -253,22 +240,20 @@
     var lang = pvaDetectLang(raw, siteLang);
     var KB = pvaKB3(lang);
     var qtoks = pvaQueryTokens(q);
-    /* pick a template string in the reply language: tt(english, romanUrdu, urduScript) */
-    function tt(en, rom, urd) { return lang === "ur" ? urd : (lang === "ur-rom" ? rom : en); }
+    /* pick a template string in the reply language: tt(english, romanUrdu) */
+    function tt(en, rom) { return lang === "ur-rom" ? rom : en; }
     var out = { say: "", html: "", compare: null, nav: null, lang: lang };
     function done(say, html, compare) { out.say = say; out.html = html || pvaEsc(say); out.compare = compare || null; return out; }
     function doneNav(say, html, nav) { out.nav = nav; return done(say, html, null); }
 
     if (!raw) return done(tt("Type or say something — for example a product name.",
-      "Kuch likhein ya bol dein — masalan kisi product ka naam.",
-      "کچھ لکھیں یا بولیں — مثال کے طور پر کسی پروڈکٹ کا نام۔"), null, null);
+      "Kuch likhein ya bol dein — masalan kisi product ka naam."), null, null);
 
     /* greetings */
     if ((/^(hi|hii+|hello|hey|salam|aoa|assalam|namaste)\b/.test(q) && q.length < 30) ||
         (/^(سلام|السلام)/.test(raw) && raw.length < 30)) {
       return done(tt("Hello! I am the PriceVista Assistant. Ask me any product's price, find the cheapest option, or ask how ordering works — type, or tap the mic and speak.",
-        "Assalam-o-Alaikum! Main PriceVista Assistant hoon. Kisi product ki price poochein, sab se sasta option dhoondhein, ya order ka tareeqa — type karein ya mic dabaa kar bol dein.",
-        "السلام علیکم! میں PriceVista اسسٹنٹ ہوں۔ کسی پروڈکٹ کی قیمت پوچھیں، سب سے سستا آپشن ڈھونڈیں، یا آرڈر کا طریقہ — لکھیں یا مائیک دبا کر بولیں۔"),
+        "Assalam-o-Alaikum! Main PriceVista Assistant hoon. Kisi product ki price poochein, sab se sasta option dhoondhein, ya order ka tareeqa — type karein ya mic dabaa kar bol dein."),
         null, null);
     }
     if (/\b(thank|shukria|shukriya|thanks)\b/.test(q) || /شکریہ/.test(raw)) return done(KB.thanks, null, null);
@@ -305,10 +290,9 @@
       if (priced.length) {
         var pick = cheap ? priced[0] : priced[priced.length - 1];
         var where = poolLabel ? " (" + poolLabel + ")" : "";
-        var say = (cheap ? tt("The cheapest", "Sab se sasta", "سب سے سستا") : tt("The most expensive", "Sab se mehnga", "سب سے مہنگا")) +
+        var say = (cheap ? tt("The cheapest", "Sab se sasta") : tt("The most expensive", "Sab se mehnga")) +
           where + ": " + pick.n + " — " + pick.p + " at " + pick.m +
-          tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").",
-             " (لسٹڈ پرائس، چیک شدہ " + DATA.checked + ")۔");
+          tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").");
         return done(say, pvaEsc(say) + pvaCardHTML(pick, DATA), null);
       }
     }
@@ -329,15 +313,13 @@
         .sort(function (a, b) { return pvaPriceNum(a.p) - pvaPriceNum(b.p); }).slice(0, 5);
       if (within.length) {
         var sayB = within.length + tt(" products found under $" + budget + ". Cheapest: ",
-          " products $" + budget + " ke andar mile. Sab se sasta: ",
-          " پروڈکٹس $" + budget + " کے اندر ملے۔ سب سے سستا: ") + within[0].n + " — " + within[0].p +
+          " products $" + budget + " ke andar mile. Sab se sasta: ") + within[0].n + " — " + within[0].p +
           " at " + within[0].m + ".";
         var htmlB = pvaEsc(sayB) + within.map(function (p) { return pvaCardHTML(p, DATA); }).join("");
         return done(sayB, htmlB, null);
       }
       return done(tt("Sorry, no listed product found under $" + budget + " right now. Try a slightly higher budget, or name a category.",
-        "Maaf karein, $" + budget + " ke andar is waqt koi listed product nahi mila. Budget thora barha kar dobara koshish karein, ya kisi category ka naam likhein.",
-        "معاف کریں، $" + budget + " کے اندر اس وقت کوئی لسٹڈ پروڈکٹ نہیں ملا۔ بجٹ تھوڑا بڑھا کر دوبارہ کوشش کریں، یا کسی کیٹیگری کا نام لکھیں۔"), null, null);
+        "Maaf karein, $" + budget + " ke andar is waqt koi listed product nahi mila. Budget thora barha kar dobara koshish karein, ya kisi category ka naam likhein."), null, null);
     }
 
     /* KB intents */
@@ -371,8 +353,7 @@
       return done(KB.tools, null, null);
     if (/\b(help|madad)\b/.test(q) || q === "?" || /مدد/.test(raw))
       return done(tt("I can: tell you any product's listed price, find the cheapest or under-budget products in a category, build a 6-store price comparison, and answer questions about ordering, delivery, Order-For-Me and selling. Just type or say your question.",
-        "Main ye kar sakta hoon: kisi product ki price batana, kisi category mein sab se sasta ya budget ke andar products dhoondhna, 6 stores ki price comparison banana, aur order, delivery, Order-For-Me ya Sell ke sawalon ke jawab. Bas apna sawal likhein ya bol dein.",
-        "میں یہ کر سکتا ہوں: کسی پروڈکٹ کی لسٹڈ پرائس بتانا، کسی کیٹیگری میں سب سے سستا یا بجٹ کے اندر پروڈکٹس ڈھونڈنا، 6 اسٹورز کی پرائس کمپیریزن بنانا، اور آرڈر، ڈیلیوری، Order-For-Me یا Sell کے سوالوں کے جواب۔ بس اپنا سوال لکھیں یا بولیں۔"), null, null);
+        "Main ye kar sakta hoon: kisi product ki price batana, kisi category mein sab se sasta ya budget ke andar products dhoondhna, 6 stores ki price comparison banana, aur order, delivery, Order-For-Me ya Sell ke sawalon ke jawab. Bas apna sawal likhein ya bol dein."), null, null);
 
     /* ---- category / product answers, with navigation (Fix 1) ----
        Naming a category or a product OPENS its interface: the brain returns
@@ -389,11 +370,9 @@
         .sort(function (a, b) { return pvaPriceNum(a.p) - pvaPriceNum(b.p); });
       var cheapestBit = cps.length ? cps[0].n + " — " + cps[0].p + " at " + cps[0].m + "." : "";
       var summary = tt(catObj.title + " has " + cps.length + " products listed. Cheapest: ",
-          catObj.title + " mein " + cps.length + " products hain. Sab se sasta: ",
-          catObj.title + " میں " + cps.length + " پروڈکٹس ہیں۔ سب سے سستا: ") + cheapestBit;
+          catObj.title + " mein " + cps.length + " products hain. Sab se sasta: ") + cheapestBit;
       var confirm = tt("Opening " + catObj.title + " — " + cps.length + " products. Cheapest: " + cheapestBit,
-          catObj.title + " ki category khol raha hoon — " + cps.length + " products hain. Sab se sasta: " + cheapestBit,
-          catObj.title + " کی کیٹیگری کھول رہا ہوں — " + cps.length + " پروڈکٹس ہیں۔ سب سے سستا: " + cheapestBit);
+          catObj.title + " ki category khol raha hoon — " + cps.length + " products hain. Sab se sasta: " + cheapestBit);
       return doneNav(confirm, pvaEsc(summary) + pvaCatBtnHTML(catObj), { path: catObj.path, show: null });
     }
 
@@ -405,10 +384,9 @@
     if (strongProd && !hasPriceWord && !wantCompare && (showWord || (qtoks.length >= 1 && qtoks.length <= 4))) {
       var np = scored[0].p;
       var priceLineN = np.n + " — " + np.p + " at " + np.m +
-        tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").",
-           " (لسٹڈ پرائس، چیک شدہ " + DATA.checked + ")۔");
+        tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").");
       var confirmN = np.n + " — " + np.p + " at " + np.m + tt(". Opening it for you…",
-        ". Isko khol raha hoon…", "۔ اسے کھول رہا ہوں…");
+        ". Isko khol raha hoon…");
       return doneNav(confirmN, pvaEsc(priceLineN) + pvaCardHTML(np, DATA), { path: np.cp, show: np.q });
     }
 
@@ -418,10 +396,8 @@
       var cpsP = pvaCatProducts(DATA, cat).filter(function (p) { return pvaPriceNum(p.p) != null; })
         .sort(function (a, b) { return pvaPriceNum(a.p) - pvaPriceNum(b.p); });
       if (cpsP.length) {
-        var sayCP = tt("Cheapest listed in " + cat.title + ": ", cat.title + " mein sab se sasta listed: ",
-            cat.title + " میں سب سے سستا لسٹڈ: ") + cpsP[0].n + " — " + cpsP[0].p + " at " + cpsP[0].m + "." +
-          tt(" Say a product name for its exact price.", " Kisi product ka naam lein to us ki exact price dunga.",
-             " کسی پروڈکٹ کا نام لیں تو اس کی درست قیمت دوں گا۔");
+        var sayCP = tt("Cheapest listed in " + cat.title + ": ", cat.title + " mein sab se sasta listed: ") + cpsP[0].n + " — " + cpsP[0].p + " at " + cpsP[0].m + "." +
+          tt(" Say a product name for its exact price.", " Kisi product ka naam lein to us ki exact price dunga.");
         return done(sayCP, pvaEsc(sayCP) + pvaCardHTML(cpsP[0], DATA), null);
       }
     }
@@ -433,25 +409,22 @@
     if (scored.length && (hasPriceWord || wantCompare || scored[0].s >= 3)) {
       var top = scored[0];
       if (scored.length > 1 && scored[1].s >= top.s * 0.85 && scored[1].p !== top.p) {
-        var say2 = tt("Two close matches found: ", "Do qareebi products mile: ", "دو قریبی پروڈکٹس ملے: ") +
-          top.p.n + " — " + top.p.p + " at " + top.p.m + tt("; and ", "; aur ", "؛ اور ") +
+        var say2 = tt("Two close matches found: ", "Do qareebi products mile: ") +
+          top.p.n + " — " + top.p.p + " at " + top.p.m + tt("; and ", "; aur ") +
           scored[1].p.n + " — " + scored[1].p.p + " at " + scored[1].p.m + ".";
         return done(say2, pvaEsc(say2) + pvaCardHTML(top.p, DATA) + pvaCardHTML(scored[1].p, DATA),
           wantCompare ? { q: top.p.q, listed: pvaListedOf(top.p) } : null);
       }
       var sayP = top.p.n + " — " + top.p.p + " at " + top.p.m +
-        tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").",
-           " (لسٹڈ پرائس، چیک شدہ " + DATA.checked + ")۔") +
-        (wantCompare ? tt(" Here is the 6-store comparison below.", " Neeche 6 stores ki comparison de raha hoon.",
-           " نیچے 6 اسٹورز کا موازنہ دے رہا ہوں۔") : "");
+        tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").") +
+        (wantCompare ? tt(" Here is the 6-store comparison below.", " Neeche 6 stores ki comparison de raha hoon.") : "");
       return done(sayP, pvaEsc(sayP) + pvaCardHTML(top.p, DATA),
         wantCompare ? { q: top.p.q, listed: pvaListedOf(top.p) } : null);
     }
 
     /* fallback: honest + compare for their words */
     var sayF = tt("I couldn't find an answer to that in the site's data — here is its price comparison instead:",
-      "Main is ka jawab data mein nahi dhoond paya — ye raha is ki price comparison:",
-      "میں اس کا جواب ڈیٹا میں نہیں ڈھونڈ پایا — یہ رہی اس کی پرائس کمپیریزن:");
+      "Main is ka jawab data mein nahi dhoond paya — ye raha is ki price comparison:");
     return done(sayF, pvaEsc(sayF), { q: raw, listed: null });
   }
 
@@ -466,7 +439,7 @@
   var DATA = (typeof window.PVA_DATA !== "undefined") ? window.PVA_DATA :
              (typeof PVA_DATA !== "undefined" ? PVA_DATA : null);
 
-  var LANGMAP = { en: "en-US", ur: "ur-PK", "ur-rom": "ur-PK", ar: "ar-SA", es: "es-ES", hi: "hi-IN", fr: "fr-FR",
+  var LANGMAP = { en: "en-US", "ur-rom": "en-US", ar: "ar-SA", es: "es-ES", hi: "hi-IN", fr: "fr-FR",
                   de: "de-DE", pt: "pt-PT", ru: "ru-RU", id: "id-ID" };
   function siteLangKey() {
     var l = null;
@@ -483,7 +456,6 @@
      lang.js selection, which auto-detects the visitor's browser language). */
   var WELCOME = {
     en: "Welcome to PriceVista! I can help you shop — ask me a price, find the cheapest product, or say a category. Type, or tap 🎤 and speak.",
-    ur: "PriceVista mein khush aamdeed! Main aap ki shopping mein madad kar sakta hoon — kisi product ki price poochein, sab se sasta product dhoondhein, ya kisi category ka naam lein. Likhein, ya 🎤 dabaa kar bol dein.",
     "ur-rom": "Welcome to PriceVista! Main aap ki shopping mein madad kar sakta hoon — price poochho, sab se sasta product dhoondho, ya category ka naam lo. Type karo, ya 🎤 dabaa kar bol do.",
     ar: "مرحباً بك في PriceVista! يمكنني مساعدتك في التسوق — اسألني عن سعر أي منتج، أو ابحث عن الأرخص، أو اذكر فئة. اكتب أو اضغط 🎤 وتحدث.",
     es: "¡Bienvenido a PriceVista! Puedo ayudarte a comprar: pregúntame un precio, encuentra el producto más barato o di una categoría. Escribe o toca 🎤 y habla.",
@@ -502,9 +474,7 @@
     en: [["Cheapest earbuds?", "Cheapest earbuds?"], ["Show me shoes", "Show me shoes"],
          ["How do I order?", "How do I order?"], ["Compare Samsung phone prices", "Compare Samsung phone prices"]],
     "ur-rom": [["Sab se saste earbuds?", "Sab se saste earbuds?"], ["Shoes dikhao", "Shoes dikhao"],
-         ["Order kaise karoon?", "Order kaise karoon?"], ["Samsung phone ki prices compare karein", "Samsung phone ki prices compare karein"]],
-    ur: [["سستے ترین ایئربڈز؟", "Sab se saste earbuds?"], ["جوتے دکھائیں", "Shoes dikhao"],
-         ["آرڈر کیسے کروں؟", "Order kaise karoon?"], ["سام سنگ فون کی قیمتوں کا موازنہ کریں", "Samsung phone ki prices compare karein"]]
+         ["Order kaise karoon?", "Order kaise karoon?"], ["Samsung phone ki prices compare karein", "Samsung phone ki prices compare karein"]]
   };
 
   var CSS = [
@@ -517,7 +487,6 @@
     ".pva-head-t small{display:block;color:#8FA3C8;font-size:.72rem;line-height:1.25}",
     ".pva-hbtn{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}",
     ".pva-hbtn.off{opacity:.45}",
-    ".pva-hbtn.pva-langbtn{width:auto;padding:0 9px;font-size:.72rem;font-weight:700;letter-spacing:.02em}",
     ".pva-msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}",
     ".pva-msg{max-width:92%;padding:10px 12px;border-radius:14px;font-size:.92rem;line-height:1.5;word-wrap:break-word}",
     ".pva-msg.bot{background:#fff;border:1px solid #E7E7EE;color:#101014;align-self:flex-start;border-bottom-left-radius:6px}",
@@ -558,7 +527,6 @@
     '<div class="pva-head"><div class="pva-head-t"><span class="pva-bot">🤖</span>' +
     '<div><strong>PriceVista Assistant</strong><small>Price poochein, compare karein — bol kar bhi</small></div></div>' +
     '<button type="button" class="pva-hbtn" id="pva-spk" aria-label="Toggle voice answers" title="Voice on/off">🔊</button>' +
-    '<button type="button" class="pva-hbtn pva-langbtn" id="pva-reclang" aria-label="Voice input language" title="Voice input language: EN / اردو">EN</button>' +
     '<button type="button" class="pva-hbtn" id="pva-close" aria-label="Close assistant">✕</button></div>' +
     '<div class="pva-msgs" id="pva-msgs"></div>' +
     '<div class="pva-chips" id="pva-chips"></div>' +
@@ -747,28 +715,8 @@
     if (speakOn) speak("Voice on hai. Ab main jawab bol kar bhi dunga.");
   });
 
-  /* voice in — recognition language: a visitor toggle (EN | اردو) wins;
-     otherwise, on an Urdu / Roman Urdu site default to ur-PK so spoken Urdu
-     is transcribed in Urdu script (which the brain's detector then reads
-     correctly); other sites use their own language. */
-  var recLangBtn = panel.querySelector("#pva-reclang");
-  var recogLangOverride = null; /* "en-US" | "ur-PK" | null = auto */
-  function recogLangCode() {
-    if (recogLangOverride) return recogLangOverride;
-    var k = siteLangKey();
-    if (k === "ur" || k === "ur-rom") return "ur-PK";
-    return siteLangCode();
-  }
-  function syncRecLangBtn() {
-    if (recLangBtn) recLangBtn.textContent = recogLangCode() === "ur-PK" ? "اردو" : "EN";
-  }
-  if (recLangBtn) {
-    syncRecLangBtn();
-    recLangBtn.addEventListener("click", function () {
-      recogLangOverride = recogLangCode() === "ur-PK" ? "en-US" : "ur-PK";
-      syncRecLangBtn();
-    });
-  }
+  /* voice in — recognition follows the site language (en-US on English and
+     Roman Urdu sites). Urdu script is never used for voice input or output. */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recog = null;
   if (SR) {
@@ -784,12 +732,11 @@
     recog.addEventListener("end", function () { micBtn.classList.remove("rec"); });
     recog.addEventListener("error", function () { micBtn.classList.remove("rec"); });
     micBtn.addEventListener("click", function () {
-      try { recog.lang = recogLangCode(); recog.start(); micBtn.classList.add("rec"); }
+      try { recog.lang = siteLangCode(); recog.start(); micBtn.classList.add("rec"); }
       catch (e) { micBtn.classList.remove("rec"); }
     });
   } else {
     micBtn.style.display = "none";
-    if (recLangBtn) recLangBtn.style.display = "none";
   }
 
   function greet() {
