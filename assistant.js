@@ -1,0 +1,561 @@
+/* PriceVista Assistant — floating chat helper with voice in/out.
+   Static + rule-based: no backend, no API keys. Prices come ONLY from
+   assistant-data.js (generated from the site's checked catalogue data).
+   The brain (pvaBrain) is pure and DOM-free so it can be unit-tested in Node. */
+(function () {
+  "use strict";
+
+  /* ================= pure brain (no DOM) ================= */
+
+  var PVA_SITES = [
+    ["Amazon", function (q) { return "https://www.amazon.com/s?k=" + encodeURIComponent(q); }],
+    ["Walmart", function (q) { return "https://www.walmart.com/search?q=" + encodeURIComponent(q); }],
+    ["eBay", function (q) { return "https://www.ebay.com/sch/i.html?_nkw=" + encodeURIComponent(q); }],
+    ["Target", function (q) { return "https://www.target.com/s?searchTerm=" + encodeURIComponent(q); }],
+    ["AliExpress", function (q) { return "https://www.aliexpress.com/wholesale?SearchText=" + encodeURIComponent(q); }],
+    ["Daraz", function (q) { return "https://www.daraz.pk/catalog/?q=" + encodeURIComponent(q); }]
+  ];
+
+  function pvaEsc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pvaPriceNum(p) {
+    var n = parseFloat(String(p || "").replace(/[^0-9.]/g, ""));
+    return isNaN(n) ? null : n;
+  }
+  function pvaStem(t) { return t.length > 3 && /s$/.test(t) ? t.slice(0, -1) : t; }
+  function pvaTokens(s) {
+    return String(s || "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/)
+      .filter(function (t) { return t.length >= 2; }).map(pvaStem);
+  }
+  var PVA_STOP = { price: 1, prices: 1, of: 1, the: 1, a: 1, an: 1, ki: 1, ka: 1, ke: 1, hai: 1, hain: 1,
+    kitna: 1, kitni: 1, kitne: 1, mujhe: 1, show: 1, dikhao: 1, me: 1, for: 1, in: 1, on: 1, what: 1,
+    is: 1, cost: 1, much: 1, how: 1, chahiye: 1, wala: 1, wali: 1, and: 1, or: 1, to: 1, do: 1, you: 1,
+    have: 1, any: 1, batao: 1, bata: 1, ye: 1, yeh: 1, wo: 1, please: 1, plz: 1, tell: 1, give: 1,
+    get: 1, find: 1, search: 1, dhundo: 1, dhoond: 1, lao: 1, best: 1 };
+  function pvaQueryTokens(s) {
+    return pvaTokens(s).filter(function (t) { return !PVA_STOP[t]; });
+  }
+  var PVA_URDU_MARKERS = ["hai", "kya", "mujhe", "dikhao", "sasta", "sasti", "mehnga", "kitna", "kitni",
+    "chahiye", "wala", "wali", "mein", "bhi", "batao", "aur", "kaise", "kyun", "konsa", "konsi", "acha"];
+  function pvaIsUrdu(q) {
+    var toks = String(q || "").toLowerCase().split(/\s+/);
+    for (var i = 0; i < toks.length; i++) if (PVA_URDU_MARKERS.indexOf(toks[i]) >= 0) return true;
+    return false;
+  }
+
+  var PVA_CAT_KEYS = [
+    ["electronics", ["electronic", "earbud", "headphone", "tablet", "speaker", "gadget", "audio"]],
+    ["smartphones", ["smartphone", "phone", "mobile", "iphone", "cellphone"]],
+    ["laptops", ["laptop", "notebook"]],
+    ["computers", ["computer", "desktop", "monitor"]],
+    ["tvs", ["tv", "television"]],
+    ["home-appliances", ["appliance", "fryer", "vacuum"]],
+    ["fashion", ["fashion", "handbag", "sunglasse", "clothing", "clothes"]],
+    ["shoes", ["shoe", "sneaker", "boot", "jootay", "juta", "pump"]],
+    ["gaming", ["gaming", "game", "console", "controller", "nintendo", "ps5", "headset"]],
+    ["home-kitchen", ["kitchen", "cookware", "blender", "espresso", "coffee"]],
+    ["beauty", ["beauty", "skincare", "makeup", "cosmetic", "dryer"]],
+    ["watches", ["watch", "smartwatch", "ghadi"]]
+  ];
+  function pvaFindCategory(DATA, qtoks) {
+    for (var i = 0; i < PVA_CAT_KEYS.length; i++) {
+      var keys = PVA_CAT_KEYS[i][1];
+      for (var j = 0; j < qtoks.length; j++) {
+        if (keys.indexOf(qtoks[j]) >= 0) {
+          for (var k = 0; k < DATA.categories.length; k++)
+            if (DATA.categories[k].slug === PVA_CAT_KEYS[i][0]) return DATA.categories[k];
+        }
+      }
+    }
+    return null;
+  }
+  function pvaCatProducts(DATA, cat) {
+    return DATA.products.filter(function (p) { return p.cp === cat.path; });
+  }
+  function pvaTypePool(DATA, qtoks) {
+    /* products whose name/query tokens cover ALL query content tokens (min 1 strong hit) */
+    var pool = DATA.products.filter(function (p) {
+      var set = pvaTokens(p.n + " " + p.q);
+      return qtoks.some(function (t) { return set.indexOf(t) >= 0; });
+    });
+    return pool;
+  }
+  function pvaScore(p, qtoks, rawNorm, catPath) {
+    var nT = pvaTokens(p.n), qT = pvaTokens(p.q), cT = pvaTokens(p.c);
+    var s = 0;
+    qtoks.forEach(function (t) {
+      if (qT.indexOf(t) >= 0) s += 2;
+      else if (nT.indexOf(t) >= 0) s += 1.5;
+      else if (cT.indexOf(t) >= 0) s += 0.5;
+    });
+    if (rawNorm && rawNorm.indexOf(String(p.q).toLowerCase()) >= 0) s += 3;
+    if (catPath && p.cp === catPath) s += 1;
+    return s;
+  }
+  function pvaBestProducts(DATA, qtoks, rawNorm, catPath) {
+    var scored = DATA.products.map(function (p) { return { p: p, s: pvaScore(p, qtoks, rawNorm, catPath) }; })
+      .filter(function (x) { return x.s >= 2; })
+      .sort(function (a, b) { return b.s - a.s; });
+    return scored;
+  }
+  function pvaCardHTML(p, DATA) {
+    return '<div class="pva-card"><div class="pva-card-name">' + pvaEsc(p.n) + '</div>' +
+      '<div class="pva-card-meta"><span class="pva-card-price">' + pvaEsc(p.p) + '</span> at ' +
+      pvaEsc(p.m) + ' · Listed price · checked ' + pvaEsc(DATA.checked) + '</div>' +
+      '<div class="pva-card-btns"><a class="pva-btn" href="' + pvaEsc(p.u) + '" target="_blank" rel="noopener">View Deal →</a>' +
+      '<button type="button" class="pva-btn ghost pva-cmp" data-q="' + pvaEsc(p.q) + '" data-m="' +
+      pvaEsc(p.m) + '" data-p="' + pvaEsc(p.p) + '" data-u="' + pvaEsc(p.u) + '">Compare</button></div></div>';
+  }
+  function pvaCatBtnHTML(cat) {
+    return '<div class="pva-card-btns"><a class="pva-btn" href="' + pvaEsc(cat.path) + '" data-pva-root="' +
+      pvaEsc(cat.path) + '">View all ' + pvaEsc(cat.title) + ' products →</a></div>';
+  }
+  function pvaListedOf(p) { return { m: p.m, p: p.p, u: p.u }; }
+
+  /* Knowledge base — wording mirrors the site's FAQ / legal / service pages. */
+  function pvaKB(ur) {
+    return {
+      howtobuy: ur ?
+        "Order karna simple hai: product par View Deal ya Compare dabayein, phir store ki website (Amazon, Walmart, eBay, Target, AliExpress ya Daraz) par ja kar wahin checkout karein. Payment, delivery aur returns sab usi store ke zimme hain — PriceVista aap ke paisay kabhi nahi leta." :
+        "Buying is simple: tap View Deal or Compare on a product, then finish checkout on the store's own website (Amazon, Walmart, eBay, Target, AliExpress or Daraz). Payment, delivery and returns are all handled by that store — PriceVista never touches your money.",
+      payment: ur ?
+        "Payment, delivery aur returns us store ke rules se hote hain jahan se aap khareedte hain. Daraz aur AliExpress Pakistan deliver karte hain (Daraz par cash on delivery bhi hai); Walmart aur Target sirf US mein deliver karte hain." :
+        "Payment, delivery and returns follow the rules of the store you buy from. Daraz and AliExpress deliver to Pakistan (Daraz also offers cash on delivery); Walmart and Target deliver within the US only.",
+      listed: ur ?
+        "'Listed price' ka matlab hai: ye price merchant ki apni catalogue se li gayi hai aur saath mein woh date bhi likhi hai jis din hum ne check ki thi. Prices badalti rehti hain, is liye baaki stores ke liye hum live-price link dete hain — hum sirf wahi price chhapte hain jo hum ne khud check ki ho." :
+        "A listed price is the price from the merchant's own catalogue, printed with the date we checked it. Prices change all the time, so for the other stores we link straight to their live price — we only print a price we have actually checked.",
+      orderforme: ur ?
+        "Order-For-Me Pakistan ke liye hai: card nahi hai ya account banana mushkil lagta hai, to product ka link bhejein. Hum pehle total confirm karenge (product price + delivery + chhoti fixed service fee), aap JazzCash, Easypaisa ya bank transfer se advance bhejein, aur order hum place kar denge — product seedha aap ke address par ayega. Filhaal sirf Daraz aur AliExpress orders ho rahe hain; Amazon US filhaal nahi (shipping + customs bohat zyada padta hai)." :
+        "Order-For-Me is our Pakistan service: no card, or don't want to make an account? Send us the product link. We confirm the total first (product price + delivery + a small fixed service fee), you pay in advance by JazzCash, Easypaisa or bank transfer, and we place the order — it delivers straight to your address. Right now it covers Daraz and AliExpress orders only.",
+      sell: ur ?
+        "Sell on PriceVista par seller applications khuli hain — Sell page par form bhar dein. Seller accounts abhi launch ho rahe hain (launching soon); account live hote hi aap ki dukaan bhi live kar di jayegi." :
+        "Seller applications are open on the Sell page — fill in the form there. Seller accounts are launching soon; once your account goes live, your shop goes live with it.",
+      free: ur ?
+        "Ji haan, PriceVista bilkul free hai — search, price comparison aur saare tools free hain, aur account ki bhi koi zaroorat nahi." :
+        "Yes — PriceVista is completely free. Searching, comparing prices and every tool on the site are free, and no account is needed.",
+      stores: ur ?
+        "Hum 6 stores compare karte hain: Amazon, Walmart, eBay, Target, AliExpress aur Daraz." :
+        "We compare 6 stores: Amazon, Walmart, eBay, Target, AliExpress and Daraz.",
+      earn: ur ?
+        "Jab aap PriceVista se click karke kisi store se khareedte hain, to store humein chhota sa commission de sakta hai — aap ko koi extra cost nahi padta. Yahi affiliate commission comparison ko free rakhta hai." :
+        "When you buy from a store after clicking through from PriceVista, the store may pay us a small commission — at no extra cost to you. That affiliate commission is what keeps comparing free.",
+      whatis: ur ?
+        "PriceVista ek free price-comparison site hai. Ek dafa search karein — aap ko ek checked listed price aur usi product ki 6 stores par live-price links mil jati hain, taake aaj ka sab se sasta option chun sakein. Main is site ka rule-based assistant hoon — prices sirf site ke checked data se deta hoon." :
+        "PriceVista is a free price-comparison site. Search once and you get one checked listed price plus live-price links for the same product at 6 stores, so you can buy from whichever is cheapest today. I am this site's rule-based assistant — I answer only from the site's checked data.",
+      contact: ur ?
+        "Hum se rabta Contact page se ho sakta hai — neeche link de raha hoon." :
+        "You can reach us through the Contact page — link below.",
+      tools: ur ?
+        "PriceVista par free tools bhi hain — image compressor, image resizer, image converter, JPG to PDF, PDF merge aur PDF split. Ye tools 100% aap ke browser mein chalte hain; files aap ke device se bahar nahi jatin." :
+        "PriceVista also has free tools — image compressor, image resizer, image converter, JPG to PDF, PDF merge and PDF split. They run 100% in your browser; your files never leave your device.",
+      thanks: ur ? "Khushi hui madad karke! Kuch aur chahiye to bas pooch lein." :
+        "Happy to help! Ask me anything else — a price, the cheapest option, or how ordering works."
+    };
+  }
+
+  function pvaBrain(DATA, rawInput) {
+    var raw = String(rawInput || "").trim();
+    var q = raw.toLowerCase();
+    var ur = pvaIsUrdu(q);
+    var KB = pvaKB(ur);
+    var qtoks = pvaQueryTokens(q);
+    var out = { say: "", html: "", compare: null };
+    function done(say, html, compare) { out.say = say; out.html = html || pvaEsc(say); out.compare = compare || null; return out; }
+
+    if (!raw) return done(ur ? "Kuch likhein ya bol dein — masalan kisi product ka naam." :
+      "Type or say something — for example a product name.", null, null);
+
+    /* greetings */
+    if (/^(hi|hii+|hello|hey|salam|aoa|assalam|aoa|namaste)\b/.test(q) && q.length < 30) {
+      return done(ur ? "Assalam-o-Alaikum! Main PriceVista Assistant hoon. Kisi product ki price poochein, sab se sasta option dhoondhein, ya order ka tareeqa — type karein ya mic dabaa kar bol dein." :
+        "Hello! I am the PriceVista Assistant. Ask me any product's price, find the cheapest option, or ask how ordering works — type, or tap the mic and speak.",
+        null, null);
+    }
+    if (/\b(thank|shukria|shukriya|thanks)\b/.test(q)) return done(KB.thanks, null, null);
+
+    var hasPriceWord = /\b(price|prices|rate|cost|kitna|kitni|kitne|daam)\b/.test(q);
+    var wantCompare = /\b(compare|muqabla|comparison)\b/.test(q);
+    var cat = pvaFindCategory(DATA, qtoks);
+
+    /* superlatives: cheapest / most expensive */
+    var cheap = /\b(cheapest|sasta|sasti|saste|lowest|kam se kam)\b/.test(q);
+    var pricey = /\b(most expensive|mehnga|mehngi|highest|expensive)\b/.test(q) && !cheap;
+    if ((cheap || pricey) && !/\border\b/.test(q)) {
+      var pool = pvaTypePool(DATA, qtoks);
+      var poolLabel = null;
+      if (cat && pool.length) {
+        var inCat = pool.filter(function (p) { return p.cp === cat.path; });
+        if (inCat.length) { pool = inCat; poolLabel = cat.title; }
+      }
+      if (!pool.length && cat) { pool = pvaCatProducts(DATA, cat); poolLabel = cat.title; }
+      if (!pool.length) pool = DATA.products.slice();
+      var priced = pool.filter(function (p) { return pvaPriceNum(p.p) != null; })
+        .sort(function (a, b) { return pvaPriceNum(a.p) - pvaPriceNum(b.p); });
+      if (priced.length) {
+        var pick = cheap ? priced[0] : priced[priced.length - 1];
+        var where = poolLabel ? " (" + poolLabel + ")" : "";
+        var say = (cheap ? (ur ? "Sab se sasta" : "The cheapest") : (ur ? "Sab se mehnga" : "The most expensive")) +
+          where + ": " + pick.n + " — " + pick.p + " at " + pick.m + " (listed price, checked " + DATA.checked + ").";
+        return done(say, pvaEsc(say) + pvaCardHTML(pick, DATA), null);
+      }
+    }
+
+    /* budget: "laptop under $800", "500 tak" */
+    var budget = null;
+    var bm = q.match(/(?:under|below|less than|max|budget|upto|up to|andar)\s*\$?\s*([\d,]+)/) ||
+             q.match(/\$?\s*([\d,]+)\s*(?:tak|ke andar|se kam)/);
+    if (bm) budget = parseFloat(bm[1].replace(/,/g, ""));
+    if (budget != null && budget > 0) {
+      var bpool = pvaTypePool(DATA, qtoks);
+      if (cat) {
+        var bc = bpool.filter(function (p) { return p.cp === cat.path; });
+        if (bc.length) bpool = bc; else if (!bpool.length) bpool = pvaCatProducts(DATA, cat);
+      }
+      var within = bpool.filter(function (p) { var n = pvaPriceNum(p.p); return n != null && n <= budget; })
+        .sort(function (a, b) { return pvaPriceNum(a.p) - pvaPriceNum(b.p); }).slice(0, 5);
+      if (within.length) {
+        var sayB = within.length + (ur ? " products $" + budget + " ke andar mile. Sab se sasta: " :
+          " products found under $" + budget + ". Cheapest: ") + within[0].n + " — " + within[0].p +
+          " at " + within[0].m + ".";
+        var htmlB = pvaEsc(sayB) + within.map(function (p) { return pvaCardHTML(p, DATA); }).join("");
+        return done(sayB, htmlB, null);
+      }
+      return done(ur ? "Maaf karein, $" + budget + " ke andar is waqt koi listed product nahi mila. Budget thora barha kar dobara koshish karein, ya kisi category ka naam likhein." :
+        "Sorry, no listed product found under $" + budget + " right now. Try a slightly higher budget, or name a category.", null, null);
+    }
+
+    /* KB intents */
+    if (/\border for me\b|order-for-me|mere liye order|order kar do|order kr do/.test(q))
+      return done(KB.orderforme, pvaEsc(KB.orderforme) +
+        '<div class="pva-card-btns"><a class="pva-btn" href="store/order-for-me/" data-pva-root="store/order-for-me/">Order-For-Me page kholein →</a></div>', null);
+    if (/\b(sell|seller|bechna|bech|dukaan|shop khol)\b/.test(q))
+      return done(KB.sell, pvaEsc(KB.sell) +
+        '<div class="pva-card-btns"><a class="pva-btn" href="store/sell/" data-pva-root="store/sell/">Sell on PriceVista →</a></div>', null);
+    if (/\b(payment|pay|delivery|deliver|shipping|ship|return|refund|cash on delivery|cod)\b/.test(q) ||
+        /(paisay|paisay|delivery|wapsii|wapsi)/.test(q))
+      return done(KB.payment, null, null);
+    if (/listed price|live price|checked/.test(q) || /(listed|live) (price|rate)/.test(q))
+      return done(KB.listed, null, null);
+    if (/\b(how|kaise|tareeqa|tarika)\b.*\b(order|buy|kharid|order kar)\b/.test(q) || /\b(order|buy|kharidna|kharid)\b/.test(q) && /\b(how|kaise)\b/.test(q) ||
+        /order kaise|kharidna hai|kharidna ha|buy karna/.test(q) || q === "order" || /\bhow to order\b/.test(q) || /\bhow do i buy\b/.test(q))
+      return done(KB.howtobuy, null, null);
+    if (/\b(free|muft)\b/.test(q) && /\b(pricevista|site|ye|is|it)\b/.test(q) || q.indexOf("is pricevista free") >= 0)
+      return done(KB.free, null, null);
+    if (/which stores|kaun se store|konsay store|kon se store|stores (do|are)|stores? compared/.test(q))
+      return done(KB.stores, null, null);
+    if (/earn|commission|make money|paisa kaise|kamate|kamata/.test(q) && /pricevista|site|you|tum/.test(q))
+      return done(KB.earn, null, null);
+    if (/what is pricevista|pricevista kya|who are you|tum kaun|tum kon|your name|tumhara naam/.test(q))
+      return done(KB.whatis, null, null);
+    if (/\b(contact|rabta|email)\b/.test(q))
+      return done(KB.contact, pvaEsc(KB.contact) +
+        '<div class="pva-card-btns"><a class="pva-btn" href="contact/" data-pva-root="contact/">Contact page →</a></div>', null);
+    if (/\b(pdf|image|compress|resize|convert|merge|split)\b/.test(q) && /\b(tool|tools)\b/.test(q))
+      return done(KB.tools, null, null);
+    if (/\b(help|madad)\b/.test(q) || q === "?")
+      return done(ur ? "Main ye kar sakta hoon: kisi product ki price batana, kisi category mein sab se sasta ya budget ke andar products dhoondhna, 6 stores ki price comparison banana, aur order, delivery, Order-For-Me ya Sell ke sawalon ke jawab. Bas apna sawal likhein ya bol dein." :
+        "I can: tell you any product's listed price, find the cheapest or under-budget products in a category, build a 6-store price comparison, and answer questions about ordering, delivery, Order-For-Me and selling. Just type or say your question.", null, null);
+
+    /* category browse */
+    var showIntent = /\b(show|dikhao|browse|see|dekhna|list|open|khol)\b/.test(q) || (cat && qtoks.length <= 2);
+    if (cat && showIntent && !hasPriceWord) {
+      var cps = pvaCatProducts(DATA, cat).filter(function (p) { return pvaPriceNum(p.p) != null; })
+        .sort(function (a, b) { return pvaPriceNum(a.p) - pvaPriceNum(b.p); });
+      var sayC = cat.title + (ur ? " mein " : " has ") + cps.length +
+        (ur ? " products hain. Sab se sasta: " : " products listed. Cheapest: ") +
+        (cps.length ? cps[0].n + " — " + cps[0].p + " at " + cps[0].m + "." : "");
+      return done(sayC, pvaEsc(sayC) + pvaCatBtnHTML(cat), null);
+    }
+
+    /* product price lookup / compare */
+    var scored = pvaBestProducts(DATA, qtoks, q, cat ? cat.path : null);
+    if (scored.length && (hasPriceWord || wantCompare || scored[0].s >= 3)) {
+      var top = scored[0];
+      if (scored.length > 1 && scored[1].s >= top.s * 0.85 && scored[1].p !== top.p) {
+        var say2 = (ur ? "Do qareebi products mile: " : "Two close matches found: ") +
+          top.p.n + " — " + top.p.p + " at " + top.p.m + "; " + (ur ? "aur " : "and ") +
+          scored[1].p.n + " — " + scored[1].p.p + " at " + scored[1].p.m + ".";
+        return done(say2, pvaEsc(say2) + pvaCardHTML(top.p, DATA) + pvaCardHTML(scored[1].p, DATA),
+          wantCompare ? { q: top.p.q, listed: pvaListedOf(top.p) } : null);
+      }
+      var sayP = top.p.n + " — " + top.p.p + " at " + top.p.m +
+        " (listed price, checked " + DATA.checked + ")." +
+        (wantCompare ? (ur ? " Neeche 6 stores ki comparison de raha hoon." : " Here is the 6-store comparison below.") : "");
+      return done(sayP, pvaEsc(sayP) + pvaCardHTML(top.p, DATA),
+        wantCompare ? { q: top.p.q, listed: pvaListedOf(top.p) } : null);
+    }
+
+    /* fallback: honest + compare for their words */
+    var sayF = "Main is ka jawab data mein nahi dhoond paya — ye raha is ki price comparison:";
+    return done(sayF, pvaEsc(sayF), { q: raw, listed: null });
+  }
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = { brain: pvaBrain, sites: PVA_SITES };
+  }
+  if (typeof document === "undefined") return;
+
+  /* ================= browser UI ================= */
+
+  var BASE = (typeof window.PVA_BASE === "string") ? window.PVA_BASE : "";
+  var DATA = (typeof window.PVA_DATA !== "undefined") ? window.PVA_DATA :
+             (typeof PVA_DATA !== "undefined" ? PVA_DATA : null);
+
+  var LANGMAP = { en: "en-US", ur: "ur-PK", ar: "ar-SA", es: "es-ES", hi: "hi-IN", fr: "fr-FR",
+                  de: "de-DE", pt: "pt-PT", ru: "ru-RU", id: "id-ID" };
+  function siteLangCode() {
+    var l = null;
+    try { l = localStorage.getItem("mb-lang"); } catch (e) {}
+    if (!l) l = (document.documentElement.lang || navigator.language || "en").slice(0, 2).toLowerCase();
+    return LANGMAP[l] || "en-US";
+  }
+
+  var CSS = [
+    ".pva-panel{position:fixed;right:18px;bottom:88px;z-index:9999;width:min(384px,94vw);height:min(580px,80vh);display:none;flex-direction:column;background:#F7F7F8;border:1px solid #E7E7EE;border-radius:18px;box-shadow:0 24px 60px rgba(10,22,51,.28),0 4px 14px rgba(16,16,40,.10);overflow:hidden;font-family:inherit}",
+    ".pva-panel.open{display:flex}",
+    ".pva-head{background:#0A1633;color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}",
+    ".pva-head-t{display:flex;align-items:center;gap:9px;flex:1;min-width:0}",
+    ".pva-head-t .pva-bot{font-size:24px;line-height:1}",
+    ".pva-head-t strong{display:block;font-size:.98rem;line-height:1.2}",
+    ".pva-head-t small{display:block;color:#8FA3C8;font-size:.72rem;line-height:1.25}",
+    ".pva-hbtn{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}",
+    ".pva-hbtn.off{opacity:.45}",
+    ".pva-msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}",
+    ".pva-msg{max-width:92%;padding:10px 12px;border-radius:14px;font-size:.92rem;line-height:1.5;word-wrap:break-word}",
+    ".pva-msg.bot{background:#fff;border:1px solid #E7E7EE;color:#101014;align-self:flex-start;border-bottom-left-radius:6px}",
+    ".pva-msg.user{background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;align-self:flex-end;border-bottom-right-radius:6px}",
+    ".pva-card{background:#FBFBFE;border:1px solid #E7E7EE;border-radius:12px;padding:10px 12px;margin-top:8px}",
+    ".pva-card-name{font-weight:700;color:#101014;font-size:.92rem}",
+    ".pva-card-meta{color:#6E6E7A;font-size:.82rem;margin-top:2px}",
+    ".pva-card-price{font-weight:800;color:#101014;font-size:1rem}",
+    ".pva-card-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}",
+    ".pva-btn{display:inline-block;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff !important;font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:999px;border:none;cursor:pointer;text-decoration:none !important;font-family:inherit}",
+    ".pva-btn.ghost{background:#fff;color:#2E7CF6 !important;border:1px solid #2E7CF6}",
+    ".pva-msgs .pv-rows{margin-top:8px;box-shadow:none}",
+    ".pva-msgs .pv-row{padding:9px 12px}",
+    ".pva-msgs .pv-row-store{min-width:74px;font-size:.88rem}",
+    ".pva-chips{display:flex;gap:8px;padding:0 12px 10px;flex-wrap:wrap}",
+    ".pva-chip{background:#fff;border:1px solid #C9D6F2;color:#0A1633;font-size:.8rem;font-weight:600;padding:7px 12px;border-radius:999px;cursor:pointer;font-family:inherit}",
+    ".pva-chip:hover{border-color:#2E7CF6;color:#2E7CF6}",
+    ".pva-inputrow{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #E7E7EE;align-items:center}",
+    ".pva-inputrow input{flex:1;min-width:0;padding:11px 13px;border:1px solid #E7E7EE;border-radius:999px;font-family:inherit;font-size:.92rem;outline:none}",
+    ".pva-inputrow input:focus{border-color:#2E7CF6}",
+    ".pva-ibtn{width:42px;height:42px;border-radius:50%;border:1px solid #E7E7EE;background:#fff;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}",
+    ".pva-ibtn.send{background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none}",
+    ".pva-ibtn.rec{background:#FEE2E2;border-color:#FCA5A5;animation:pvaPulse 1s infinite}",
+    "@keyframes pvaPulse{50%{transform:scale(1.12)}}",
+    "@media(max-width:560px){.pva-panel{right:0;left:0;bottom:0;width:100%;height:82vh;border-radius:18px 18px 0 0}}"
+  ].join("\n");
+
+  var styleEl = document.createElement("style");
+  styleEl.textContent = CSS;
+  document.head.appendChild(styleEl);
+
+  var panel = document.createElement("div");
+  panel.className = "pva-panel";
+  panel.id = "pva-panel";
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-label", "PriceVista Assistant");
+  panel.innerHTML =
+    '<div class="pva-head"><div class="pva-head-t"><span class="pva-bot">🤖</span>' +
+    '<div><strong>PriceVista Assistant</strong><small>Price poochein, compare karein — bol kar bhi</small></div></div>' +
+    '<button type="button" class="pva-hbtn" id="pva-spk" aria-label="Toggle voice answers" title="Voice on/off">🔊</button>' +
+    '<button type="button" class="pva-hbtn" id="pva-close" aria-label="Close assistant">✕</button></div>' +
+    '<div class="pva-msgs" id="pva-msgs"></div>' +
+    '<div class="pva-chips" id="pva-chips"></div>' +
+    '<form class="pva-inputrow" id="pva-form">' +
+    '<button type="button" class="pva-ibtn" id="pva-mic" aria-label="Speak your question" title="Bol kar poochein">🎤</button>' +
+    '<input id="pva-input" type="text" autocomplete="off" placeholder="Type ya bol dein — e.g. Bose earbuds ki price?">' +
+    '<button type="submit" class="pva-ibtn send" aria-label="Send">➤</button></form>';
+  document.body.appendChild(panel);
+
+  var msgsEl = panel.querySelector("#pva-msgs");
+  var chipsEl = panel.querySelector("#pva-chips");
+  var inputEl = panel.querySelector("#pva-input");
+  var micBtn = panel.querySelector("#pva-mic");
+  var spkBtn = panel.querySelector("#pva-spk");
+  var speakOn = true;
+  var greeted = false;
+
+  /* fix root-relative links coming out of the brain for subpages */
+  function fixRootLinks(container) {
+    var links = container.querySelectorAll("a[data-pva-root]");
+    for (var i = 0; i < links.length; i++) {
+      links[i].setAttribute("href", BASE + links[i].getAttribute("data-pva-root"));
+    }
+  }
+
+  /* compare rows: prefer the page's own pvRowsHTML, else internal copy */
+  function rowsHTML(q, listed) {
+    if (typeof window.pvRowsHTML === "function") return window.pvRowsHTML(q, listed);
+    var listedSite = -1, i;
+    if (listed) for (i = 0; i < PVA_SITES.length; i++) if (PVA_SITES[i][0] === listed.m) listedSite = i;
+    var rows = "";
+    if (listed && listedSite < 0) {
+      rows += '<div class="pv-row listed"><span class="pv-row-store">' + pvaEsc(listed.m) +
+        '</span><span class="pv-row-tag">Listed price · checked ' + pvaEsc(DATA ? DATA.checked : "") +
+        '</span><span class="pv-row-price">' + pvaEsc(listed.p) + '</span><a href="' + pvaEsc(listed.u) +
+        '" target="_blank" rel="noopener">View Deal →</a></div>';
+    }
+    rows += PVA_SITES.map(function (st, idx) {
+      if (idx === listedSite) {
+        return '<div class="pv-row listed"><span class="pv-row-store">' + st[0] +
+          '</span><span class="pv-row-tag">Listed price · checked ' + pvaEsc(DATA.checked) +
+          '</span><span class="pv-row-price">' + pvaEsc(listed.p) + '</span><a href="' + pvaEsc(listed.u) +
+          '" target="_blank" rel="noopener">View Deal →</a></div>';
+      }
+      return '<div class="pv-row"><span class="pv-row-store">' + st[0] +
+        '</span><span class="pv-row-tag">Live price</span><a href="' + st[1](q) +
+        '" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
+    }).join("");
+    return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for &ldquo;' + pvaEsc(q) + '&rdquo;</div>' + rows + '</div>';
+  }
+
+  /* voice out */
+  function speak(text) {
+    if (!speakOn || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, " "));
+      var lang = siteLangCode();
+      u.lang = lang;
+      var prefix = lang.slice(0, 2).toLowerCase();
+      var voices = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(prefix) === 0) { u.voice = voices[i]; break; }
+      }
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
+
+  function addMsg(cls, html) {
+    var d = document.createElement("div");
+    d.className = "pva-msg " + cls;
+    d.innerHTML = html;
+    fixRootLinks(d);
+    msgsEl.appendChild(d);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    return d;
+  }
+  function answer(text) {
+    if (!DATA) { addMsg("bot", "Data load ho raha hai — ek second…"); loadData(function () { answer(text); }); return; }
+    var r = pvaBrain(DATA, text);
+    var d = addMsg("bot", r.html);
+    if (r.compare) {
+      var wrap = document.createElement("div");
+      wrap.innerHTML = rowsHTML(r.compare.q, r.compare.listed);
+      d.appendChild(wrap);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
+    }
+    speak(r.say);
+  }
+  function send(text) {
+    var t = String(text || "").trim();
+    if (!t) return;
+    addMsg("user", pvaEsc(t));
+    inputEl.value = "";
+    answer(t);
+  }
+
+  var CHIPS = ["Cheapest earbuds?", "Show me shoes", "How do I order?", "Compare Samsung phone prices"];
+  CHIPS.forEach(function (c) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pva-chip"; b.textContent = c;
+    b.addEventListener("click", function () { send(c); });
+    chipsEl.appendChild(b);
+  });
+
+  panel.querySelector("#pva-form").addEventListener("submit", function (e) {
+    e.preventDefault(); send(inputEl.value);
+  });
+  msgsEl.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".pva-cmp") : null;
+    if (!b) return;
+    var listed = { m: b.getAttribute("data-m"), p: b.getAttribute("data-p"), u: b.getAttribute("data-u") };
+    var wrap = document.createElement("div");
+    wrap.innerHTML = rowsHTML(b.getAttribute("data-q"), listed);
+    b.closest(".pva-msg").appendChild(wrap);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+    speak("Ye rahi " + b.getAttribute("data-q") + " ki 6 stores par price comparison. Ek store par listed price hamari checked hai, baaki par live price check karein.");
+  });
+  spkBtn.addEventListener("click", function () {
+    speakOn = !speakOn;
+    spkBtn.textContent = speakOn ? "🔊" : "🔇";
+    spkBtn.classList.toggle("off", !speakOn);
+    if (!speakOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (speakOn) speak("Voice on hai. Ab main jawab bol kar bhi dunga.");
+  });
+
+  /* voice in */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var recog = null;
+  if (SR) {
+    recog = new SR();
+    recog.interimResults = false;
+    recog.continuous = false;
+    recog.addEventListener("result", function (ev) {
+      var txt = "";
+      for (var i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+      micBtn.classList.remove("rec");
+      if (txt.trim()) { inputEl.value = txt.trim(); send(txt); }
+    });
+    recog.addEventListener("end", function () { micBtn.classList.remove("rec"); });
+    recog.addEventListener("error", function () { micBtn.classList.remove("rec"); });
+    micBtn.addEventListener("click", function () {
+      try { recog.lang = siteLangCode(); recog.start(); micBtn.classList.add("rec"); }
+      catch (e) { micBtn.classList.remove("rec"); }
+    });
+  } else {
+    micBtn.style.display = "none";
+  }
+
+  function greet() {
+    if (greeted) return;
+    greeted = true;
+    var ur = siteLangCode().indexOf("ur") === 0;
+    var g = ur ?
+      "Assalam-o-Alaikum! Main PriceVista Assistant hoon — is site ka rule-based helper. Kisi product ki price poochein, sab se sasta option dhoondhein, ya order ka tareeqa samjhein. Type karein ya 🎤 dabaa kar bol dein." :
+      "Hello! I am the PriceVista Assistant — this site's built-in helper. Ask me any product's listed price, find the cheapest option in a category, or ask how ordering works. Type, or tap 🎤 and speak.";
+    var d = addMsg("bot", pvaEsc(g));
+    speak(g);
+  }
+
+  function loadData(cb) {
+    if (DATA) { if (cb) cb(); return; }
+    var s = document.createElement("script");
+    s.src = BASE + "assistant-data.js";
+    s.onload = function () {
+      DATA = window.PVA_DATA || null;
+      if (cb) cb();
+    };
+    s.onerror = function () { if (cb) cb(); };
+    document.head.appendChild(s);
+  }
+
+  function openPanel() {
+    panel.classList.add("open");
+    loadData(function () { greet(); });
+    setTimeout(function () { try { inputEl.focus(); } catch (e) {} }, 60);
+  }
+  function closePanel() {
+    panel.classList.remove("open");
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    if (recog) { try { recog.stop(); } catch (e) {} }
+  }
+  panel.querySelector("#pva-close").addEventListener("click", closePanel);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && panel.classList.contains("open")) closePanel();
+  });
+
+  window.PVA_open = function () {
+    if (panel.classList.contains("open")) closePanel(); else openPanel();
+  };
+  /* The loader stub's button (#pva-launch) owns the click: it calls
+     window.PVA_open() once this file is loaded, so no extra listener here
+     (a second listener would toggle the panel twice per click). */
+  if (window.PVA_WANT_OPEN) { window.PVA_WANT_OPEN = false; openPanel(); }
+})();
