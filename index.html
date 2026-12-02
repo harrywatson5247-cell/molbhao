@@ -75,6 +75,50 @@
     </div>
   </section>
 
+
+  <section class="section section-alt" id="search-results" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="srch-title">Search results</h2>
+        <p class="sub" id="srch-sub"></p>
+      </div>
+      <div class="srch-controls">
+        <label>Sort by
+          <select id="srch-sort">
+            <option value="relevance">Relevance</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name">Name A–Z</option>
+          </select>
+        </label>
+        <label>Category
+          <select id="srch-cat"><option value="">All categories</option></select>
+        </label>
+        <label>Store
+          <select id="srch-store"><option value="">All stores</option></select>
+        </label>
+        <label>Max price
+          <select id="srch-max">
+            <option value="">Any price</option>
+            <option value="100">Under $100</option>
+            <option value="300">Under $300</option>
+            <option value="500">Under $500</option>
+            <option value="1000">Under $1,000</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="srch-grid"></div>
+      <div class="srch-empty" id="srch-empty" hidden>
+        <p id="srch-empty-msg"></p>
+        <div class="srch-cats" id="srch-cats"></div>
+      </div>
+      <div class="srch-more">
+        <button class="btn-ghost" type="button" id="srch-compare-any">Compare at 6 stores →</button>
+      </div>
+      <div class="pv-links light" id="srch-cmp"></div>
+    </div>
+  </section>
+
   <section class="section" id="savings">
     <div class="wrap">
       <div class="section-head">
@@ -87,13 +131,13 @@
         <div class="showcase-body">
           <span class="tag">Wireless Earbuds</span>
           <h3>Bose QuietComfort Earbuds</h3>
-          <div class="pv-rows">            <div class="pv-row listed"><span class="pv-row-store">Bose</span><span class="pv-row-tag">Listed price · checked 1 Dec 2026</span><span class="pv-row-price">$179</span><a href="https://www.bose.com/p/earbuds/bose-quietcomfort-headphones/QCEARB24-HEADPHONEIN.html?mc=250105" target="_blank" rel="noopener">View Deal →</a></div>
-            <div class="pv-row"><span class="pv-row-store">Amazon</span><span class="pv-row-tag">Live price</span><a href="https://www.amazon.com/s?k=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
-            <div class="pv-row"><span class="pv-row-store">Walmart</span><span class="pv-row-tag">Live price</span><a href="https://www.walmart.com/search?q=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
-            <div class="pv-row"><span class="pv-row-store">eBay</span><span class="pv-row-tag">Live price</span><a href="https://www.ebay.com/sch/i.html?_nkw=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
-            <div class="pv-row"><span class="pv-row-store">Target</span><span class="pv-row-tag">Live price</span><a href="https://www.target.com/s?searchTerm=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
-            <div class="pv-row"><span class="pv-row-store">AliExpress</span><span class="pv-row-tag">Live price</span><a href="https://www.aliexpress.com/wholesale?SearchText=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
-            <div class="pv-row"><span class="pv-row-store">Daraz</span><span class="pv-row-tag">Live price</span><a href="https://www.daraz.pk/catalog/?q=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
+          <div class="pv-rows">            <div class="pv-row listed"><span class="pv-row-store">Bose</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">$179</span><a href="https://www.bose.com/p/earbuds/bose-quietcomfort-headphones/QCEARB24-HEADPHONEIN.html?mc=250105" target="_blank" rel="noopener">View Deal →</a></div>
+            <div class="pv-row"><span class="pv-row-store">Amazon</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="https://www.amazon.com/s?k=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
+            <div class="pv-row"><span class="pv-row-store">Walmart</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="https://www.walmart.com/search?q=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
+            <div class="pv-row"><span class="pv-row-store">eBay</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="https://www.ebay.com/sch/i.html?_nkw=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
+            <div class="pv-row"><span class="pv-row-store">Target</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="https://www.target.com/s?searchTerm=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
+            <div class="pv-row"><span class="pv-row-store">AliExpress</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="https://www.aliexpress.com/wholesale?SearchText=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
+            <div class="pv-row"><span class="pv-row-store">Daraz</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="https://www.daraz.pk/catalog/?q=Bose%20QuietComfort%20Earbuds" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>
           </div>
           <p class="price-note">The listed price is the catalogue price we checked at Bose. Every other store shows its live price when you click through — that is where the saving hides.</p>
         </div>
@@ -166,7 +210,7 @@
           <span class="tag">Wireless Earbuds</span>
           <h3>Beats Solo Buds True Wireless Earbuds</h3>
           <div class="pv-price">$79.99 <span class="pv-at">at Beats</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.beatsbydre.com/earbuds/solo-buds/MUVW3/solobuds-matteblack" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(0,'dealOut')">Compare</button>
@@ -178,7 +222,7 @@
           <span class="tag">Wireless Earbuds</span>
           <h3>Bose QuietComfort Earbuds</h3>
           <div class="pv-price">$179 <span class="pv-at">at Bose</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.bose.com/p/earbuds/bose-quietcomfort-headphones/QCEARB24-HEADPHONEIN.html?mc=250105" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(1,'dealOut')">Compare</button>
@@ -190,7 +234,7 @@
           <span class="tag">Game Controller</span>
           <h3>Sony DualSense Wireless Controller (PS5)</h3>
           <div class="pv-price">$74.99 <span class="pv-at">at Dell</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.dell.com/en-us/shop/sony-dualsense-gamepad-wireless-bluetooth-galactic-purple-for-sony-playstation-5/apd/ac083822/gaming-gaming-accessories" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(2,'dealOut')">Compare</button>
@@ -202,7 +246,7 @@
           <span class="tag">Air Fryer</span>
           <h3>Hamilton Beach 3.7 Quart Digital Air Fryer</h3>
           <div class="pv-price">$89.99 <span class="pv-at">at Hamilton Beach</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://hamiltonbeach.com/3point7-quart-3point5-liter-digital-air-fryer-35050" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(3,'dealOut')">Compare</button>
@@ -214,7 +258,7 @@
           <span class="tag">Sneakers</span>
           <h3>Nike Air Max 270 Men&#x27;s Shoes (White)</h3>
           <div class="pv-price">$144.97 <span class="pv-at">at Nike</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.nike.com/t/air-max-270-mens-shoes-KkLcGR/AH8050-100" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(4,'dealOut')">Compare</button>
@@ -226,7 +270,7 @@
           <span class="tag">Blender</span>
           <h3>KitchenAid K400 Blender — Hibiscus</h3>
           <div class="pv-price">$169.99 <span class="pv-at">at KitchenAid</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.kitchenaid.com/countertop-appliances/blenders/blender-products/p.2023-color-of-the-year-hibiscus-k400-blender.KSB4026HI.html?productcategory=unset&amp;frt=43" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(5,'dealOut')">Compare</button>
@@ -238,7 +282,7 @@
           <span class="tag">Smartwatch</span>
           <h3>Garmin Forerunner 245 GPS Running Watch</h3>
           <div class="pv-price">$299.99 <span class="pv-at">at Dell</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.dell.com/en-us/shop/garmin-forerunner-245-gps-heart-rate-monitor-running-smartwatch-slate/apd/aa705914/wearable-lifestyle-technology" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(6,'dealOut')">Compare</button>
@@ -250,7 +294,7 @@
           <span class="tag">Laptop</span>
           <h3>Lenovo IdeaPad Slim 3 15.3&quot; Laptop (Core i7, 16GB, 512GB)</h3>
           <div class="pv-price">$779.99 <span class="pv-at">at Walmart</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.walmart.com/ip/20491215549" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(7,'dealOut')">Compare</button>
@@ -274,7 +318,7 @@
           <span class="tag">Smartphone</span>
           <h3>Samsung Galaxy S25 FE 5G (256GB, Unlocked)</h3>
           <div class="pv-price">$640.99 <span class="pv-at">at Quill</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.quill.com/samsung-galaxy-s25-fe-5g-unlocked-cell-phone-256gb-icy-blue-sm-s731ulbexaa/cbs/55507411.html?effort_code=369&amp;sfcp=1" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(8,'trendOut')">Compare</button>
@@ -286,7 +330,7 @@
           <span class="tag">Smartwatch</span>
           <h3>Samsung Galaxy Watch8 Classic 46mm</h3>
           <div class="pv-price">$499.99 <span class="pv-at">at Samsung</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.samsung.com/us/watches/galaxy-watch8-classic/buy/galaxy-watch8-classic-46mm-black-wi-fi-bluetooth-sku-sm-l500nzkaxaa/" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(9,'trendOut')">Compare</button>
@@ -298,7 +342,7 @@
           <span class="tag">Laptop</span>
           <h3>LG gram 17&quot; Laptop (Core Ultra 7, 32GB, 1TB)</h3>
           <div class="pv-price">$1,299.99 <span class="pv-at">at LG</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.lg.com/us/laptops/lg-17z90tl-h.aub6u3-gram-laptop" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(10,'trendOut')">Compare</button>
@@ -310,7 +354,7 @@
           <span class="tag">Over-Ear Headphones</span>
           <h3>Beats Studio Pro Wireless Headphones</h3>
           <div class="pv-price">$299.99 <span class="pv-at">at Beats</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.beatsbydre.com/headphones/studio-pro-wireless/MQTP3/black" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(11,'trendOut')">Compare</button>
@@ -322,7 +366,7 @@
           <span class="tag">Over-Ear Headphones</span>
           <h3>Sonos Ace Noise-Cancelling Headphones</h3>
           <div class="pv-price">$229 <span class="pv-at">at Sonos</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.sonos.com/en-us/shop/sonos-ace-black.html" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(12,'trendOut')">Compare</button>
@@ -334,7 +378,7 @@
           <span class="tag">Smart TV</span>
           <h3>Samsung 43&quot; The Frame QLED 4K TV (2025)</h3>
           <div class="pv-price">$799.99 <span class="pv-at">at Samsung</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.samsung.com/us/lifestyle-tvs/the-frame/43-inch-the-frame-qled-4k-tv-ls03fa-sku-qn43ls03fafxza/" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(13,'trendOut')">Compare</button>
@@ -346,7 +390,7 @@
           <span class="tag">Tablet</span>
           <h3>Samsung Galaxy Tab S12 Ultra 256GB</h3>
           <div class="pv-price">$1,399.99 <span class="pv-at">at Samsung</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.samsung.com/us/tablets/galaxy-tab-s12/buy/galaxy-tab-s12-ultra-256gb-gray-wi-fi-sku-sm-x940nzaaxar/" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(14,'trendOut')">Compare</button>
@@ -358,7 +402,7 @@
           <span class="tag">Gaming Console</span>
           <h3>Nintendo Switch OLED Console 64GB</h3>
           <div class="pv-price">$374.99 <span class="pv-at">at Macy&#x27;s</span></div>
-          <div class="price-note">Listed price · checked 1 Dec 2026</div>
+          <div class="price-note">Listed price · checked 1 Dec 2026</div><div class="price-note pv-ship">Shipping: shown at store</div>
           <div class="pv-actions">
             <a class="btn btn-sm" href="https://www.macys.com/shop/product/switch-oled-gaming-console-model?ID=17089229&amp;tdp=cm_app~zMCOM-NAVAPP~xcm_zone~zHP_ZONE_B~xcm_choiceId~zcidM3IRUU-86a397fa-e8ca-42be-98fe-1c6cddda4709%40HDX%40Continue+Shopping%24168342%2415458684~xcm_pos~zPos4~xcm_srcCatID~z325963" target="_blank" rel="noopener">View Deal →</a>
             <button class="btn-ghost btn-sm" type="button" onclick="pvDeal(15,'trendOut')">Compare</button>
@@ -389,7 +433,7 @@
     <div class="tip" id="aTip"></div>
   </aside>
 </div>
-  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1 Dec 2026. Prices change — the store page always shows the live price.</p></div>
+  <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
 
   <section class="section section-alt" id="alerts">
     <div class="wrap">
@@ -542,6 +586,7 @@
     </nav>
     <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
     <p class="fine">Free tools run 100% in your browser. Your files never leave your device.</p>
+    <p class="fine pv-price-note-global">Prices last updated: 1 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p>
     <p class="fine">© 2026 PriceVista.</p>
   </div>
 </footer>
@@ -578,29 +623,41 @@ function pvRowsHTML(q,listed){
   if(listed){for(var i=0;i<PV_SITES.length;i++){if(PV_SITES[i][0]===listed.m)listedSite=i;}}
   var rows='';
   if(listed&&listedSite<0){
-    rows+='<div class="pv-row listed"><span class="pv-row-store">'+listed.m+'</span><span class="pv-row-tag">Listed price · checked 1 Dec 2026</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
+    rows+='<div class="pv-row listed"><span class="pv-row-store">'+listed.m+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
   }
   rows+=PV_SITES.map(function(st,i){
     if(i===listedSite){
-      return '<div class="pv-row listed"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">Listed price · checked 1 Dec 2026</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
+      return '<div class="pv-row listed"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">✅ Listed price (checked 1 Dec 2026)</span><span class="pv-row-price">'+listed.p+'</span><a href="'+listed.u+'" target="_blank" rel="noopener">View Deal →</a></div>';
     }
-    return '<div class="pv-row"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">Live price</span><a href="'+st[1](q)+'" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
+    return '<div class="pv-row"><span class="pv-row-store">'+st[0]+'</span><span class="pv-row-tag">🔎 Store search — see live price</span><a href="'+st[1](q)+'" target="_blank" rel="nofollow sponsored noopener">Check price →</a></div>';
   }).join('');
-  return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for “'+q+'”</div>'+rows+'</div>';
+  return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for “'+q+'”</div>'+rows+'<div class="pv-row-ship">Shipping: shown at store</div></div>';
 }
 function pvRender(el,q,listed){
   el.innerHTML=pvRowsHTML(q,listed);
 }
+var _pvSearchLoading=false,_pvSearchQ=[];
+function pvLoadSearch(cb){
+  if(window.PV_SEARCH){cb();return;}
+  _pvSearchQ.push(cb);
+  if(_pvSearchLoading)return;
+  _pvSearchLoading=true;
+  var s=document.createElement('script');
+  s.src='search.js';
+  s.onload=function(){var cbs=_pvSearchQ.splice(0);for(var i=0;i<cbs.length;i++)cbs[i]();};
+  s.onerror=function(){_pvSearchQ.splice(0);_pvSearchLoading=false;};
+  document.head.appendChild(s);
+}
 function pvCompare(q){
   document.getElementById('pvq').value=q;
-  pvRender(document.getElementById('pvOut'),q);
+  pvLoadSearch(function(){window.PV_SEARCH.go(q);});
 }
 function pvGo(e){
   e.preventDefault();
   const q=document.getElementById('pvq').value.trim();
   const out=document.getElementById('pvOut');
   if(!q){out.innerHTML='<span class="pv-note">Please type a product name first.</span>';return;}
-  pvRender(out,q);
+  pvLoadSearch(function(){window.PV_SEARCH.go(q);});
 }
 function pvDeal(i,id){
   const el=document.getElementById(id);
@@ -702,6 +759,7 @@ function pvAssist(){
 })();
 </script>
 <script src="lang.js"></script>
+<script src="pvx.js"></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open PriceVista Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#2E7CF6,#5EA2FF);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(46,124,246,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 </body>
 </html>

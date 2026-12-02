@@ -237,7 +237,7 @@ input[type=number]{width:110px}
 .site-footer .brand-line{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff}
 
 /* === PriceVista branding polish + language switcher === */
-.lang-sel{margin-left:10px;padding:7px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:.85rem;cursor:pointer}
+.lang-sel{margin-inline-start:10px;padding:7px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:.85rem;cursor:pointer}
 .lang-sel:focus{outline:2px solid var(--indigo);outline-offset:1px}
 .lang-sel option{color:#101014}
 .site-header{border-bottom:2px solid var(--indigo)}
@@ -401,3 +401,21 @@ html[dir="rtl"] body{font-family:"Optimistic AI VF",system-ui,sans-serif}
 .copy-row{display:none;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .copy-note{color:var(--muted);font-size:.88rem}
 .demo-banner{background:#FFF7E6;border:1px solid #F2D492;color:#6B5310;border-radius:12px;padding:10px 14px;font-weight:700;font-size:.9rem;text-align:center;margin-bottom:16px}
+
+/* Pass A: currency originals, shipping lines, on-site search */
+.pv-orig{color:var(--muted);font-size:.82rem;font-weight:600;margin-top:2px}
+.card .price-note.pv-ship{color:var(--muted);font-size:.8rem}
+.pv-row-ship{padding:9px 16px;color:var(--muted);font-size:.82rem;background:#FBFBFE}
+.pv-cur-sel{margin-inline-start:10px}
+.srch-controls{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:0 auto 24px;max-width:900px}
+.srch-controls label{display:flex;flex-direction:column;gap:6px;font-size:.8rem;font-weight:700;color:var(--muted);text-align:left}
+.srch-controls select{padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:.9rem;cursor:pointer;min-width:150px}
+.srch-empty{text-align:center;max-width:640px;margin:0 auto;padding:10px 0 4px}
+.srch-empty p{color:var(--ink-2);font-size:1rem;margin-bottom:16px}
+.srch-cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.srch-more{text-align:center;margin-top:22px}
+#srch-cmp{margin-top:18px}
+#srch-cmp:empty{display:none}
+
+#search-results[hidden]{display:none}
+.srch-empty[hidden]{display:none}
