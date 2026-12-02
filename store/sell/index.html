@@ -69,7 +69,8 @@ Category commission %: <input id="pct" type="number" value="5" min="0" max="30">
 </main>
 <footer class="site-footer"><div class="wrap"><div class="brand-line"><span class="logo-mark"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none"><path d="M12.6 3.2a2 2 0 0 1 1.4.6l6.8 6.8a2 2 0 0 1 0 2.8l-7.4 7.4a2 2 0 0 1-2.8 0L3.8 14a2 2 0 0 1-.6-1.4V5.2a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8.2" cy="8.2" r="1.8" fill="currentColor"/></svg></span>PriceVista</div>
 <nav class="footer-links"><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy Policy</a><a href="../../terms/">Terms of Use</a>
-      <a href="../../disclosure/">Affiliate Disclosure</a></nav>
+      <a href="../../disclosure/">Affiliate Disclosure</a>
+      <a href="../../feed.xml">📡 RSS</a></nav>
 <p class="fine">© 2026 PriceVista.</p></div></footer>
 <script>
 function calc(){const a=+document.getElementById('amt').value||0,p=+document.getElementById('pct').value||0;const fee=Math.round(a*p/100);document.getElementById('calcOut').textContent=`Commission (${p}%): Rs ${fee.toLocaleString()} — Tumhein milenge: Rs ${(a-fee).toLocaleString()}`;}

@@ -313,8 +313,14 @@ html[dir="rtl"] body{font-family:"Optimistic AI VF",system-ui,sans-serif}
 /* Nav actions: globe slot is where lang.js inserts its selector */
 .nav-actions{display:flex;align-items:center;gap:12px;flex:none}
 .nav-user{color:var(--navy-text);display:inline-flex;align-items:center}
-.btn-signin{padding:9px 22px;font-size:.92rem}
-@media(max-width:640px){.nav-user{display:none}.btn-signin{padding:8px 16px}}
+.btn-follow{padding:9px 22px;font-size:.92rem}
+@media(max-width:640px){.nav-user{display:none}.btn-follow{padding:8px 16px}}
+.pv-follow-list{display:grid;gap:10px;margin:18px 0 14px;text-align:left}
+.pv-follow-btn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#F7FAFF;color:var(--ink);font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;transition:border-color .15s ease,background .15s ease}
+.pv-follow-btn:hover{border-color:var(--indigo);background:#EFF5FF;text-decoration:none}
+.pv-follow-ic{font-size:1.25rem;line-height:1;flex:none}
+.pv-follow-hint{font-size:.88rem;color:var(--muted);margin-bottom:8px}
+.pv-follow-note{font-size:.82rem;color:var(--muted);margin-bottom:18px}
 
 /* Hero floating badges */
 .hero-visual{position:relative}

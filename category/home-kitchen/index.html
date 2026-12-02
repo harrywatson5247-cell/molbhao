@@ -33,7 +33,7 @@
     </nav>
     <div class="nav-actions">
       <span class="nav-user" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 20c1.2-3.2 4.2-5 8-5s6.8 1.8 8 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
-      <button class="btn btn-signin" type="button" onclick="pvSignIn()">Sign In</button>
+      <button class="btn btn-follow" type="button" onclick="pvFollow()">🔔 Follow</button>
     </div>
   </div>
 </header>
@@ -272,13 +272,21 @@
   <div class="wrap"><p class="pv-disclosure">Prices are listed prices from merchant catalogues, checked 1–2 Dec 2026. Prices change — the store page always shows the live price.</p><p class="pv-disclosure pv-price-note-global">Prices last updated: 2 Dec 2026 — listed prices from merchant catalogues; live prices are confirmed on the store’s page.</p></div>
 </main>
 
-<div class="pv-modal" id="pvSigninModal" role="dialog" aria-modal="true" aria-labelledby="pvSigninTitle">
-  <div class="pv-backdrop" onclick="pvSignInClose()"></div>
+<div class="pv-modal" id="pvFollowModal" role="dialog" aria-modal="true" aria-labelledby="pvFollowTitle">
+  <div class="pv-backdrop" onclick="pvFollowClose()"></div>
   <div class="pv-box">
-    <div style="font-size:2.2rem;margin-bottom:8px">👋</div>
-    <h3 id="pvSigninTitle">Accounts are coming soon</h3>
-    <p>PriceVista is free for everyone — no account needed. Search, compare live prices and use every tool right now, no sign-up. Accounts with saved price alerts are on the way.</p>
-    <button class="btn" type="button" onclick="pvSignInClose()">Start Comparing — It's Free</button>
+    <div style="font-size:2.2rem;margin-bottom:8px">🔔</div>
+    <h3 id="pvFollowTitle">Follow PriceVista</h3>
+    <p>Daily trending products and best prices — completely free.</p>
+    <div class="pv-follow-list">
+      <a class="pv-follow-btn" id="pvFollowWa" href="https://wa.me/923466372056?text=Assalam-o-Alaikum%21%20Main%20PriceVista%20ko%20follow%20karna%20chahta%20hoon%20%E2%80%94%20mujhe%20daily%20trending%20updates%20bhejte%20rahen." target="_blank" rel="noopener"><span class="pv-follow-ic">📲</span><span class="pv-follow-label">Follow on WhatsApp</span></a>
+      <a class="pv-follow-btn" href="../../feed.xml"><span class="pv-follow-ic">🔔</span><span class="pv-follow-label">RSS Feed</span></a>
+      <a class="pv-follow-btn" id="pvFollowMail" href="mailto:harrywatson5247@gmail.com?subject=PriceVista%20Follow&body=Assalam-o-Alaikum%21%20Main%20PriceVista%20ko%20follow%20karna%20chahta%20hoon%20%E2%80%94%20mujhe%20daily%20trending%20updates%20bhejte%20rahen."><span class="pv-follow-ic">✉️</span><span class="pv-follow-label">Follow by email</span></a>
+      <button class="pv-follow-btn" type="button" onclick="pvCopyLink(this)"><span class="pv-follow-ic">🔗</span><span class="pv-follow-label">Copy link</span></button>
+    </div>
+    <p class="pv-follow-hint">Add PriceVista to your home screen — the daily update is right here.</p>
+    <p class="pv-follow-note">Accounts are coming soon — no sign-up is needed to follow right now.</p>
+    <button class="btn" type="button" onclick="pvFollowClose()">Start Comparing — It's Free</button>
   </div>
 </div>
 
@@ -292,6 +300,7 @@
       <a href="../../privacy/">Privacy Policy</a>
       <a href="../../terms/">Terms of Use</a>
       <a href="../../disclosure/">Affiliate Disclosure</a>
+      <a href="../../feed.xml">📡 RSS</a>
     </nav>
     <p class="fine">PriceVista is a comparison site, not a seller. Product prices on this site are listed prices from merchant catalogues, checked 1–2 Dec 2026 — the store's own page always shows the live price. Orders, payment, shipping and returns are handled by the store you buy from (Amazon, Walmart, eBay, Target, AliExpress or Daraz).</p>
     <p class="fine">Free tools run 100% in your browser. Your files never leave your device.</p>
@@ -357,14 +366,27 @@ function pvSubFilter(btn){
   var grid=document.getElementById('pvGrid');
   if(grid)grid.scrollIntoView({behavior:'smooth',block:'start'});
 }
-function pvSignIn(){
-  document.getElementById('pvSigninModal').classList.add('open');
+function pvFollow(){
+  var c=window.PV_CONFIG||{};
+  var msg='Assalam-o-Alaikum! Main PriceVista ko follow karna chahta hoon — mujhe daily trending updates bhejte rahen.';
+  var wa=document.getElementById('pvFollowWa');
+  if(wa&&c.whatsapp)wa.href='https://wa.me/'+c.whatsapp+'?text='+encodeURIComponent(msg);
+  var em=document.getElementById('pvFollowMail');
+  if(em&&c.email)em.href='mailto:'+c.email+'?subject='+encodeURIComponent('PriceVista Follow')+'&body='+encodeURIComponent(msg);
+  document.getElementById('pvFollowModal').classList.add('open');
 }
-function pvSignInClose(){
-  document.getElementById('pvSigninModal').classList.remove('open');
+function pvCopyLink(btn){
+  var url='https://harrywatson5247-cell.github.io/molbhao/';
+  var label=btn.querySelector('.pv-follow-label');
+  function done(){if(label&&!label.getAttribute('data-old')){label.setAttribute('data-old',label.textContent);label.textContent='Copied ✓';setTimeout(function(){label.textContent=label.getAttribute('data-old');label.removeAttribute('data-old');},1800);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,done);}
+  else{var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done();}
+}
+function pvFollowClose(){
+  document.getElementById('pvFollowModal').classList.remove('open');
 }
 document.addEventListener('keydown',function(e){
-  if(e.key==='Escape')pvSignInClose();
+  if(e.key==='Escape')pvFollowClose();
 });
 </script>
 <script data-pvsrc="images-data.js">
