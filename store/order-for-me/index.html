@@ -56,6 +56,11 @@ form.order input,form.order textarea,form.order select{padding:12px 14px;border:
 <label>Quantity<input id="cqty" type="number" value="1" min="1"></label>
 <button class="btn" type="submit">Prepare my order →</button>
 <div id="summary"></div>
+<div class="copy-row" id="copyRow">
+<button class="btn-ghost" type="button" id="copyBtn" onclick="copySummary()">📋 Copy summary</button>
+<span class="copy-note" id="copyMsg"></span>
+</div>
+<p class="copy-note" style="max-width:760px;margin:12px auto 0">Next step: summary ko copy karke apne paas save kar lein. Hamari team jald isi page par official order contact (WhatsApp) publish karegi — jaise hi contact live hoga, aap ye summary bhej kar apna order start kar sakenge. Total sirf hamari confirmation ke baad, pehle se tay fee ke sath, advance mein liya jayega.</p>
 </form>
 
 <div class="terms">
@@ -79,7 +84,16 @@ form.order input,form.order textarea,form.order select{padding:12px 14px;border:
 function makeSummary(e){e.preventDefault();
 const v=id=>document.getElementById(id).value.trim();
 const s=`ORDER FOR ME — PriceVista Store\n------------------------------\nProduct: ${v('pname')||'(see link)'}\nLink: ${v('plink')}\nQuantity: ${v('cqty')}\nName: ${v('cname')}\nMobile: ${v('cphone')}\nCity: ${v('ccity')}\nAddress: ${v('caddr')}\n------------------------------\nPlease confirm the total (price + delivery + service fee). I will pay in advance after confirmation.`;
-const el=document.getElementById('summary');el.style.display='block';el.textContent=s+"\n\n▲ Ye summary copy karke humein bhej dein — hum total confirm karke payment detail denge.";
+window._pvSummary=s;
+const el=document.getElementById('summary');el.style.display='block';el.textContent=s+"\n\n▲ Neeche wala button dabaa kar ye summary copy kar lein — official order contact (WhatsApp) jald isi page par publish hoga, phir ye summary bhej kar order start hoga. Hum total confirm karke payment detail denge.";
+document.getElementById('copyRow').style.display='flex';
+}
+function copySummary(){
+  const t=window._pvSummary||'';
+  const msg=document.getElementById('copyMsg');
+  function ok(){msg.textContent='Copied ✓ — summary aapke clipboard mein hai.';}
+  function fb(){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){msg.textContent='Copy nahi ho saka — summary ko select karke manually copy kar lein.';}document.body.removeChild(ta);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}
 }
 </script>
 <script src="../../lang.js"></script>

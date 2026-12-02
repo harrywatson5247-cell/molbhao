@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Login — PriceVista Store</title>
+<title>Admin Demo Preview — PriceVista Store</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="../../style.css">
 <style>
@@ -27,19 +27,14 @@
 <div class="wrap">
 <div class="login-wrap" id="loginBox">
 <div class="login-card">
-<h1>🔐 Admin Login</h1>
-<p>PriceVista Store ka control panel — sirf owner ke liye.</p>
-<form onsubmit="doLogin(event)">
-<label>Email<input id="aemail" type="email" required placeholder="admin@molbhao.example"></label>
-<label>Password<input id="apass" type="password" required placeholder="••••••••"></label>
-<button class="btn" type="submit" style="width:100%;justify-content:center">Login →</button>
-</form>
-<p id="loginMsg" style="margin-top:14px;font-size:.88rem"></p>
-<p style="margin-top:10px;font-size:.82rem;color:var(--muted)">Demo interface hai — asal secure login live server par lagega, jahan password hash + 2-step verification ke sath hoga. Yahan koi asal password na dalain.</p>
+<div class="demo-banner">🧪 Demo preview — seller accounts launching soon</div>
+<h1>Admin Dashboard — Demo</h1>
+<p>Ye sirf interface ka <strong>demo preview</strong> hai — koi asal login nahi hai aur yahan koi password nahi chahiye. Asal secure admin login (password hash + 2-step verification) seller accounts ke launch ke sath live server par ayega.</p>
+<button class="btn" type="button" onclick="showDash()" style="width:100%;justify-content:center">View demo dashboard →</button>
 </div></div>
 
 <div class="dash" id="dash">
-<h2 style="margin-bottom:14px">Admin Dashboard <span style="font-size:.85rem;color:var(--muted)">(preview)</span></h2>
+<h2 style="margin-bottom:14px">Admin Dashboard <span style="font-size:.85rem;color:var(--muted)">(demo preview — sample layout, no real data)</span></h2>
 <div class="stats">
 <div class="stat2"><div class="v">0</div><div class="k">Aaj ke orders</div></div>
 <div class="stat2"><div class="v">0</div><div class="k">Pending seller applications</div></div>
@@ -59,6 +54,6 @@
 </main>
 <footer class="site-footer"><div class="wrap"><p class="fine">© 2026 PriceVista — Admin area.</p></div></footer>
 <script>
-function doLogin(e){e.preventDefault();document.getElementById('loginMsg').innerHTML='<span style="color:#8A6100">Demo mode: asal login live server ke baad active hoga. Dashboard preview neeche khol diya hai ↓</span>';document.getElementById('dash').style.display='block';document.getElementById('dash').scrollIntoView({behavior:'smooth'});}
+function showDash(){document.getElementById('dash').style.display='block';document.getElementById('dash').scrollIntoView({behavior:'smooth'});}
 </script><script src="../../lang.js"></script>
 </body></html>

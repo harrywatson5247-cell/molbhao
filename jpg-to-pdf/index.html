@@ -6,7 +6,7 @@
 <title>JPG to PDF — Convert Images to PDF Free, No Upload | PriceVista</title>
 <meta name="description" content="Convert JPG, PNG and WebP images into one PDF, free in your browser. Fit pages to the image or to A4. No uploads — your files never leave your device.">
 <link rel="stylesheet" href="../style.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
 
@@ -216,7 +216,7 @@
     });
 
     chain.then(function(){
-      doc.save('molbhao-images.pdf');
+      doc.save('pricevista-images.pdf');
       showMsg('Your PDF is ready and downloading — ' + items.length + ' page' + (items.length > 1 ? 's' : '') + ', built entirely on your device.', 'ok');
     }).catch(function(){
       showMsg('One of the images could not be read, so the PDF was not created. Please remove it and try again.', 'err');
