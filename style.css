@@ -462,3 +462,159 @@ body{overflow-x:clip}
   .article table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .wrap{padding:0 16px}
 }
+
+/* === Pass P: PREMIUM POLISH — richer tokens, glass header, sheen buttons,
+   card glow, price hierarchy, scroll reveal. Same branding, same structure. */
+:root{
+  --shadow:0 1px 2px rgba(16,16,40,.05),0 4px 10px rgba(16,16,40,.05),0 14px 34px rgba(16,16,40,.07);
+  --shadow-lg:0 2px 4px rgba(16,16,40,.05),0 12px 24px rgba(16,16,40,.08),0 28px 64px rgba(46,124,246,.18);
+}
+/* Glass / blur sticky header with a gradient hairline */
+.site-header{
+  background:linear-gradient(180deg,rgba(13,27,58,.94),rgba(8,18,38,.97));
+  -webkit-backdrop-filter:blur(12px) saturate(1.25);
+  backdrop-filter:blur(12px) saturate(1.25);
+  border-bottom:none;
+  box-shadow:0 10px 30px rgba(2,8,30,.25);
+}
+.site-header::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;z-index:0;
+  background:var(--fest-grad,var(--grad));
+}
+/* Buttons: hover sheen sweep + press states */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;
+}
+.btn:hover::after{left:115%}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-ghost:active{transform:translateY(0) scale(.98)}
+.chip:active,.pv-chip:active{transform:scale(.96)}
+.btn-wa{position:relative;overflow:hidden;isolation:isolate}
+.btn-wa::after{
+  content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);
+  transform:skewX(-18deg);transition:left .55s ease;
+}
+.btn-wa:hover::after{left:115%}
+/* Cards: deeper lift + border glow on hover */
+.card,.cat-tile,.tool-panel,.faq-item,.contact-card{
+  transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s ease,border-color .22s ease;
+}
+.card:hover,.cat-tile:hover{
+  transform:translateY(-5px);border-color:rgba(46,124,246,.38);
+  box-shadow:var(--shadow-lg),0 0 0 1px rgba(46,124,246,.12);
+}
+.faq-item:hover{border-color:rgba(46,124,246,.3)}
+/* Product imagery: soft inner shade + rounder corners */
+.card .pv-img{
+  border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#FAFAFC);
+  box-shadow:inset 0 0 0 1px var(--line),inset 0 -22px 28px -22px rgba(16,16,40,.18);
+}
+.cat-tile .pv-thumb{border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.showcase .pv-img{border-radius:20px;box-shadow:var(--shadow)}
+/* Price hierarchy: bigger bolder price, muted merchant, listed-price pill */
+.card .pv-price{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.card .pv-price .pv-at{font-size:.92rem;font-weight:600;color:var(--muted)}
+.card .price-note:not(.pv-ship){
+  align-self:flex-start;display:inline-flex;align-items:center;gap:6px;
+  background:#EAFBF3;color:#0B6B45;border:1px solid #BDEED6;
+  font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;
+}
+/* Section rhythm: one consistent spacing scale */
+.section{padding:56px 0}
+.section h2{margin-bottom:10px}
+.band3{padding-top:56px;padding-bottom:56px}
+.page-head{padding-top:60px}
+/* Hero headline: slow-panning richer gradient */
+.hero-dark h1 .grad-text{
+  background-image:linear-gradient(90deg,#5EA2FF,#7DD3FC,#34D399,#5EA2FF);
+  background-size:220% 100%;
+  animation:pvGradPan 9s ease-in-out infinite alternate;
+}
+@keyframes pvGradPan{from{background-position:0% 0}to{background-position:100% 0}}
+/* Footer hierarchy */
+.site-footer .brand-line{font-size:1.12rem;margin-bottom:6px}
+.footer-links{gap:26px;margin:6px 0 4px}
+.site-footer .fine{border-top:1px solid rgba(255,255,255,.09);padding-top:14px;margin-top:10px;line-height:1.7}
+/* Polished keyboard focus everywhere */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid rgba(46,124,246,.55);outline-offset:2px;
+}
+/* Scroll reveal (JS adds .pv-reveal; see pv-config.js) */
+.pv-reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.3,1)}
+.pv-reveal.pv-in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .hero-dark h1 .grad-text{animation:none}
+  .pv-reveal{opacity:1;transform:none;transition:none}
+  .btn::after,.btn-wa::after{display:none}
+}
+
+/* === Pass P: FESTIVAL THEMES — festival.js sets html[data-festival];
+   every festival look hangs off these variables, so plain days are untouched. */
+html[data-festival="christmas"]{--fest-accent:#C8102E;--fest-accent-2:#1E7B34;--fest-grad:linear-gradient(120deg,#A50E26,#1E7B34);--fest-text-grad:linear-gradient(90deg,#FF9E8A,#FFD54F,#7CF29C,#FF9E8A)}
+html[data-festival="newyear"]{--fest-accent:#C9A227;--fest-accent-2:#7DD3FC;--fest-grad:linear-gradient(120deg,#0A1633,#8A6D1F);--fest-text-grad:linear-gradient(90deg,#FFE082,#FFF3C4,#F9A825,#FFE082)}
+html[data-festival="ramadan"]{--fest-accent:#0E7A4F;--fest-accent-2:#C9A227;--fest-grad:linear-gradient(120deg,#065F46,#0E7A4F);--fest-text-grad:linear-gradient(90deg,#6EE7B7,#FDE68A,#6EE7B7)}
+html[data-festival="eid-fitr"]{--fest-accent:#047857;--fest-accent-2:#D4A017;--fest-grad:linear-gradient(120deg,#047857,#B8860B);--fest-text-grad:linear-gradient(90deg,#6EE7B7,#FFD54F,#6EE7B7)}
+html[data-festival="eid-adha"]{--fest-accent:#047857;--fest-accent-2:#D4A017;--fest-grad:linear-gradient(120deg,#047857,#B8860B);--fest-text-grad:linear-gradient(90deg,#6EE7B7,#FFD54F,#6EE7B7)}
+html[data-festival="diwali"]{--fest-accent:#E65100;--fest-accent-2:#F9A825;--fest-grad:linear-gradient(120deg,#BF360C,#F9A825);--fest-text-grad:linear-gradient(90deg,#FFCC80,#FFE082,#FFAB91,#FFCC80)}
+html[data-festival="halloween"]{--fest-accent:#7B1FA2;--fest-accent-2:#EF6C00;--fest-grad:linear-gradient(120deg,#2A0A4A,#7B1FA2);--fest-text-grad:linear-gradient(90deg,#CE93D8,#FFB74D,#CE93D8)}
+html[data-festival="valentines"]{--fest-accent:#D81B60;--fest-accent-2:#F06292;--fest-grad:linear-gradient(120deg,#AD1457,#E91E63);--fest-text-grad:linear-gradient(90deg,#F8BBD0,#F48FB1,#F8BBD0)}
+html[data-festival="pk-day"]{--fest-accent:#046A38;--fest-accent-2:#0E9F6E;--fest-grad:linear-gradient(120deg,#01411C,#046A38);--fest-text-grad:linear-gradient(90deg,#A7F3D0,#FFFFFF,#A7F3D0)}
+html[data-festival="blackfriday"]{--fest-accent:#D4A017;--fest-accent-2:#9E9E9E;--fest-grad:linear-gradient(120deg,#0B0B0F,#2E2E38);--fest-text-grad:linear-gradient(90deg,#FFD54F,#FFF8E1,#FFD54F)}
+/* Festival accents land on: logo mark, hero headline gradient, welcome ring */
+html[data-festival] .logo-mark{background:var(--fest-grad)}
+html[data-festival] .hero-dark h1 .grad-text,
+html[data-festival] .hero h1 .grad-text{background-image:var(--fest-text-grad)}
+html[data-festival] #pv-welcome .pv-w-ring{background:conic-gradient(from 0deg,var(--fest-accent),var(--fest-accent-2),var(--fest-accent))}
+html[data-festival="christmas"] #pv-welcome .pv-w-ring{background:conic-gradient(from 0deg,#C8102E,#D4A017,#1E7B34,#C8102E)}
+/* Slim greeting banner (created by festival.js at the very top of <body>) */
+.pv-fest-banner{
+  position:relative;z-index:60;display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:10px 48px 10px 16px;text-align:center;color:#fff;font-weight:700;font-size:.95rem;line-height:1.45;
+  background:var(--fest-grad,linear-gradient(120deg,#0A1633,#2E7CF6));
+  box-shadow:0 6px 18px rgba(2,8,30,.25);
+}
+.pv-fest-banner a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800;white-space:nowrap}
+.pv-fest-banner a:hover{color:#FFE082}
+.pv-fest-crescent{display:inline-flex;flex:none;align-items:center}
+.pv-fest-x{
+  position:absolute;top:50%;inset-inline-end:10px;transform:translateY(-50%);
+  width:30px;height:30px;border:none;border-radius:50%;background:rgba(255,255,255,.16);
+  color:#fff;font-size:14px;line-height:1;cursor:pointer;font-family:inherit;
+}
+.pv-fest-x:hover{background:rgba(255,255,255,.3)}
+/* New Year: twinkling star-dust over the banner gradient (CSS only) */
+html[data-festival="newyear"] .pv-fest-banner{
+  background-image:radial-gradient(2px 2px at 12% 40%,rgba(255,255,255,.95),transparent 60%),radial-gradient(2px 2px at 30% 72%,rgba(255,224,130,.95),transparent 60%),radial-gradient(1.6px 1.6px at 55% 30%,rgba(255,255,255,.9),transparent 60%),radial-gradient(2px 2px at 74% 62%,rgba(255,224,130,.9),transparent 60%),radial-gradient(1.6px 1.6px at 90% 36%,rgba(255,255,255,.95),transparent 60%),var(--fest-grad);
+  animation:pvTwinkle 2.8s ease-in-out infinite alternate;
+}
+@keyframes pvTwinkle{from{filter:brightness(1)}to{filter:brightness(1.22)}}
+/* Diwali: warm diya-glow dots over the banner gradient (CSS only) */
+html[data-festival="diwali"] .pv-fest-banner{
+  background-image:radial-gradient(10px 6px at 10% 78%,rgba(255,213,79,.85),transparent 70%),radial-gradient(10px 6px at 30% 82%,rgba(255,171,64,.8),transparent 70%),radial-gradient(10px 6px at 52% 78%,rgba(255,213,79,.85),transparent 70%),radial-gradient(10px 6px at 72% 82%,rgba(255,171,64,.8),transparent 70%),radial-gradient(10px 6px at 92% 78%,rgba(255,213,79,.85),transparent 70%),var(--fest-grad);
+}
+/* Christmas: string of lights hanging inside the header (built by festival.js) */
+.pv-lights{
+  display:flex;justify-content:space-between;align-items:flex-start;height:30px;
+  padding:0 8px;position:relative;z-index:1;overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.28);
+}
+.pv-lights i{
+  position:relative;flex:none;width:9px;height:9px;margin-top:10px;border-radius:50%;
+  background:var(--bulb,#FFD54F);box-shadow:0 0 10px 2px var(--bulb,#FFD54F);
+  animation:pvBulb 1.6s ease-in-out infinite alternate;
+}
+.pv-lights i::before{
+  content:"";position:absolute;left:50%;top:-10px;width:2px;height:10px;margin-left:-1px;
+  background:rgba(255,255,255,.45);
+}
+@keyframes pvBulb{from{opacity:.5}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){
+  .pv-lights i{animation:none}
+  html[data-festival="newyear"] .pv-fest-banner{animation:none}
+}
+/* Christmas snowfall canvas (built by festival.js; never intercepts clicks) */
+#pv-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2000}

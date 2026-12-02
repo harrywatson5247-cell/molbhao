@@ -5,12 +5,17 @@
                     no "+", no spaces) — used for every wa.me link on the site.
    whatsappDisplay: the same number as shown to visitors.
    email:           support email — used for mailto links and the Contact page.
+   festival:        festival theme engine (festival.js) — "auto" follows the
+                    calendar, "off" disables festival themes, or force one:
+                    christmas | newyear | ramadan | eid-fitr | eid-adha |
+                    diwali | halloween | valentines | pk-day | blackfriday
    ========================================================================== */
 window.PV_CONFIG = {
   whatsapp: "923466372056",
   whatsappDisplay: "+92 346 6372056",
   email: "harrywatson5247@gmail.com",
-  waWelcome: "Assalam-o-Alaikum! I visited PriceVista and I need help with a product."
+  waWelcome: "Assalam-o-Alaikum! I visited PriceVista and I need help with a product.",
+  festival: "auto"
 };
 
 /* Global widgets driven by the config above:
@@ -114,6 +119,32 @@ window.PV_CONFIG = {
     setTimeout(hide, 9000);
   }
 
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+
+/* Premium scroll-reveal (Pass P): cards fade-rise into view. The hidden
+   state is applied by JS only, so content is never invisible if JS fails;
+   reduced-motion visitors get everything instantly. */
+(function () {
+  "use strict";
+  var SEL = ".card,.cat-tile,.faq-item,.contact-card,.trust-strip,.assistant-panel";
+  function init() {
+    var els = Array.prototype.slice.call(document.querySelectorAll(SEL));
+    if (!els.length) return;
+    var reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    if (reduce || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("pv-in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("pv-in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+    els.forEach(function (el) { el.classList.add("pv-reveal"); io.observe(el); });
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

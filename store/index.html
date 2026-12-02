@@ -39,7 +39,6 @@
 <nav class="main-nav"><a href="../#tools">Tools</a><a href="./">Store</a><a href="../about/">About</a></nav>
 </div></header>
 <main>
-<div id="festBanner" style="display:none;text-align:center;padding:14px 16px;color:#fff;font-weight:700"></div>
 <section class="hero-dark"><div class="wrap">
 <h1>Compare Prices, <span class="grad-text">Then Buy the Cheapest</span></h1>
 <p class="tagline" style="margin-bottom:10px">Smarter Shopping. Bigger Savings.</p>
@@ -176,13 +175,14 @@ const FESTS=[
 ["🎄","Christmas & 12.12 Sale","12–25 Dec","linear-gradient(120deg,#166534,#DC2626)"]
 ];
 document.getElementById('fests').innerHTML=FESTS.map(f=>`<div class="card"><div class="icon">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p><div style="height:10px;border-radius:99px;background:${f[3]}"></div></div>`).join('');
-(function(){const now=new Date(),m=now.getMonth()+1,d=now.getDate();let cur=null;
-if(m==12&&d>=12)cur=FESTS[8];else if(m==11&&d>=20)cur=FESTS[7];else if(m==10&&d>=25)cur=FESTS[5];else if(m==8||m==9)cur=FESTS[4];else if(m==2&&d>=7&&d<=14)cur=FESTS[1];else if(m==1&&d<=7)cur=FESTS[0];
-if(cur){const b=document.getElementById('festBanner');b.style.display='block';b.style.background=cur[3];b.textContent=`${cur[0]} ${cur[1]} LIVE — ${cur[2]} • Har site ka price compare karke sab se sasta lo!`;}})();
+/* Festival banner/theme is handled site-wide by ../festival.js (Pass P) —
+   the old store-only auto-banner that lived here was removed so the banner
+   can never double up. The FESTS grid above is just the festival calendar. */
 </script>
 <script src="../lang.js"></script>
 <script src="../pvx.js"></script>
 <script src="../pv-config.js"></script>
+<script src="../festival.js" defer></script>
 
 <script data-pvsrc="../images-data.js">
 (function(){
