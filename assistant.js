@@ -38,12 +38,28 @@
   function pvaQueryTokens(s) {
     return pvaTokens(s).filter(function (t) { return !PVA_STOP[t]; });
   }
-  var PVA_URDU_MARKERS = ["hai", "kya", "mujhe", "dikhao", "sasta", "sasti", "mehnga", "kitna", "kitni",
-    "chahiye", "wala", "wali", "mein", "bhi", "batao", "aur", "kaise", "kyun", "konsa", "konsi", "acha"];
-  function pvaIsUrdu(q) {
-    var toks = String(q || "").toLowerCase().split(/\s+/);
-    for (var i = 0; i < toks.length; i++) if (PVA_URDU_MARKERS.indexOf(toks[i]) >= 0) return true;
-    return false;
+  /* Reply-language detection — from the visitor's ACTUAL words, not just the
+     site setting: (a) Urdu/Arabic script anywhere → "ur"; (b) Roman Urdu
+     signal words → "ur-rom"; (c) otherwise the site language when the brain
+     has templates for it (en/ur/ur-rom), else English. */
+  var PVA_ROM_STRONG = ["ka", "ki", "ke", "hai", "hain", "kya", "mujhe", "dikhao", "dikha", "chahiye",
+    "sasta", "sasti", "saste", "batao", "bata", "kholo", "khol", "kitna", "kitni", "kitne", "kahan",
+    "kidhar", "wala", "wali", "wale", "cheez", "pooch", "poocho", "dhundo", "dhoond", "konsa", "konsi",
+    "kaise", "kyun", "mehnga", "mehngi", "acha", "kharid", "khareed"];
+  var PVA_ROM_WEAK = ["mein", "main", "mera", "meri", "aur", "bhi", "yeh", "wo", "se", "par", "ko",
+    "ne", "tha", "thi", "ho", "gaya", "lekin", "abhi", "kuch", "raha", "rahi"];
+  function pvaDetectLang(rawInput, siteLang) {
+    var s = String(rawInput || "");
+    if (/[\u0600-\u06FF]/.test(s)) return "ur";
+    var toks = s.toLowerCase().replace(/[^a-z\s]/g, " ").split(/\s+/);
+    var strong = 0, weak = 0;
+    for (var i = 0; i < toks.length; i++) {
+      if (PVA_ROM_STRONG.indexOf(toks[i]) >= 0) strong++;
+      else if (PVA_ROM_WEAK.indexOf(toks[i]) >= 0) weak++;
+    }
+    if (strong >= 1 || weak >= 2) return "ur-rom";
+    if (siteLang === "ur" || siteLang === "ur-rom" || siteLang === "en") return siteLang;
+    return "en";
   }
 
   var PVA_CAT_KEYS = [
@@ -72,6 +88,40 @@
     }
     return null;
   }
+  function pvaCatKeyList(slug) {
+    for (var i = 0; i < PVA_CAT_KEYS.length; i++)
+      if (PVA_CAT_KEYS[i][0] === slug) return PVA_CAT_KEYS[i][1];
+    return [];
+  }
+  /* Urdu-script category words (substring match — the Latin tokenizer drops
+     Urdu script, so these are matched against the raw input). */
+  var PVA_CAT_KEYS_UR = [
+    ["smartphones", ["اسمارٹ فون", "موبائل فون", "موبائل", "فون"]],
+    ["laptops", ["لیپ ٹاپ", "لیپٹاپ", "نوٹ بک"]],
+    ["tvs", ["ٹیلی ویژن", "ٹی وی", "ٹیوی"]],
+    ["watches", ["سمارٹ واچ", "گھڑیاں", "گھڑی"]],
+    ["shoes", ["جوتوں", "جوتے", "جوتا", "سینڈل", "بوٹ"]],
+    ["electronics", ["الیکٹرانکس", "ہیڈفون", "ہیڈ فون", "ایئربڈ", "ایئر بڈ", "اسپیکر"]],
+    ["computers", ["کمپیوٹر", "مانیٹر", "ڈیسک ٹاپ"]],
+    ["gaming", ["گیمنگ", "کنسول", "گیم"]],
+    ["home-appliances", ["ہوم اپلائنس", "اپلائنس", "فرائر", "ویکیوم"]],
+    ["home-kitchen", ["باورچی خانہ", "کچن", "بلینڈر", "ایسپریسو", "کافی مشین"]],
+    ["beauty", ["میک اپ", "خوبصورتی", "سکن کیئر", "ہیئر ڈرائر"]],
+    ["fashion", ["فیشن", "ہینڈ بیگ", "کپڑے"]]
+  ];
+  function pvaFindCategoryUrdu(DATA, raw) {
+    var s = String(raw || "");
+    for (var i = 0; i < PVA_CAT_KEYS_UR.length; i++) {
+      var keys = PVA_CAT_KEYS_UR[i][1];
+      for (var j = 0; j < keys.length; j++) {
+        if (s.indexOf(keys[j]) >= 0) {
+          for (var k = 0; k < DATA.categories.length; k++)
+            if (DATA.categories[k].slug === PVA_CAT_KEYS_UR[i][0]) return DATA.categories[k];
+        }
+      }
+    }
+    return null;
+  }
   function pvaCatProducts(DATA, cat) {
     return DATA.products.filter(function (p) { return p.cp === cat.path; });
   }
@@ -90,6 +140,11 @@
       if (qT.indexOf(t) >= 0) s += 2;
       else if (nT.indexOf(t) >= 0) s += 1.5;
       else if (cT.indexOf(t) >= 0) s += 0.5;
+      else if (t.length >= 4) {
+        /* prefix hit: "watch" matching "watch8", "galaxy" style partials */
+        var all = qT.concat(nT);
+        for (var i = 0; i < all.length; i++) if (all[i].indexOf(t) === 0) { s += 1; break; }
+      }
     });
     if (rawNorm && rawNorm.indexOf(String(p.q).toLowerCase()) >= 0) s += 3;
     if (catPath && p.cp === catPath) s += 1;
@@ -156,33 +211,70 @@
     };
   }
 
-  function pvaBrain(DATA, rawInput) {
+  /* Urdu-script knowledge base (same facts, owner's language). */
+  var PVA_KB_UR = {
+    howtobuy: "آرڈر کرنا آسان ہے: پروڈکٹ پر View Deal یا Compare دبائیں، پھر اسٹور کی ویب سائٹ (Amazon، Walmart، eBay، Target، AliExpress یا Daraz) پر جا کر وہیں چیک آؤٹ کریں۔ ادائیگی، ڈیلیوری اور ریٹرن سب اسی اسٹور کے ذمے ہیں — PriceVista آپ کے پیسے کبھی نہیں لیتا۔",
+    payment: "ادائیگی، ڈیلیوری اور ریٹرن اس اسٹور کے اصولوں کے مطابق ہوتے ہیں جہاں سے آپ خریدتے ہیں۔ Daraz اور AliExpress پاکستان ڈیلیور کرتے ہیں (Daraz پر کیش آن ڈیلیوری بھی ہے)؛ Walmart اور Target صرف امریکہ میں ڈیلیور کرتے ہیں۔",
+    listed: "'Listed price' کا مطلب ہے: یہ قیمت مرچنٹ کی اپنی کیٹلاگ سے لی گئی ہے اور ساتھ وہ تاریخ بھی لکھی ہے جب ہم نے اسے چیک کیا تھا۔ قیمتیں بدلتی رہتی ہیں، اس لیے باقی اسٹورز کے لیے ہم لائیو پرائس کا لنک دیتے ہیں — ہم صرف وہی قیمت چھاپتے ہیں جو ہم نے خود چیک کی ہو۔",
+    orderforme: "Order-For-Me پاکستان کے لیے ہے: کارڈ نہیں ہے یا اکاؤنٹ بنانا مشکل لگتا ہے تو پروڈکٹ کا لنک بھیجیں۔ ہم پہلے ٹوٹل کنفرم کریں گے (پروڈکٹ کی قیمت + ڈیلیوری + چھوٹی فکسڈ سروس فیس)، آپ JazzCash، Easypaisa یا بینک ٹرانسفر سے ایڈوانس بھیجیں، اور آرڈر ہم پلیس کر دیں گے — پروڈکٹ سیدھا آپ کے پتے پر آئے گا۔ فی الحال صرف Daraz اور AliExpress کے آرڈر ہو رہے ہیں؛ Amazon US فی الحال نہیں (شپنگ + کسٹم بہت زیادہ پڑتا ہے)۔",
+    sell: "Sell on PriceVista پر سیلر ایپلیکیشنز کھلی ہیں — Sell پیج پر فارم بھریں۔ سیلر اکاؤنٹس ابھی لانچ ہو رہے ہیں؛ آپ کا اکاؤنٹ لائیو ہوتے ہی آپ کی دکان بھی لائیو کر دی جائے گی۔",
+    free: "جی ہاں، PriceVista بالکل مفت ہے — سرچ، پرائس کمپیریزن اور سارے ٹولز مفت ہیں، اور اکاؤنٹ کی بھی کوئی ضرورت نہیں۔",
+    stores: "ہم 6 اسٹورز کا موازنہ کرتے ہیں: Amazon، Walmart، eBay، Target، AliExpress اور Daraz۔",
+    earn: "جب آپ PriceVista سے کلک کر کے کسی اسٹور سے خریدتے ہیں تو اسٹور ہمیں چھوٹا سا کمیشن دے سکتا ہے — آپ کو کوئی اضافی قیمت نہیں پڑتی۔ یہی ایفیلیٹ کمیشن اس سروس کو مفت رکھتا ہے۔",
+    whatis: "PriceVista ایک مفت پرائس کمپیریزن سائٹ ہے۔ ایک بار سرچ کریں — آپ کو ایک چیک شدہ لسٹڈ پرائس اور اسی پروڈکٹ کی 6 اسٹورز پر لائیو پرائس کے لنک مل جاتے ہیں، تاکہ آج کا سب سے سستا آپشن چن سکیں۔ میں اس سائٹ کا رول بیسڈ اسسٹنٹ ہوں — قیمتیں صرف سائٹ کے چیک شدہ ڈیٹا سے دیتا ہوں۔",
+    contact: "ہم سے رابطہ Contact پیج سے ہو سکتا ہے — نیچے لنک دے رہا ہوں۔",
+    tools: "PriceVista پر مفت ٹولز بھی ہیں — امیج کمپریسر، امیج ری سائزر، امیج کنورٹر، JPG to PDF، PDF مرج اور PDF اسپلٹ۔ یہ ٹولز 100٪ آپ کے براؤزر میں چلتے ہیں؛ فائلز آپ کے ڈیوائس سے باہر نہیں جاتیں۔",
+    thanks: "مدد کر کے خوشی ہوئی! کچھ اور چاہیے تو بس پوچھ لیں۔"
+  };
+  function pvaKB3(lang) {
+    if (lang === "ur") return PVA_KB_UR;
+    return pvaKB(lang === "ur-rom");
+  }
+
+  function pvaBrain(DATA, rawInput, siteLang) {
     var raw = String(rawInput || "").trim();
     var q = raw.toLowerCase();
-    var ur = pvaIsUrdu(q);
-    var KB = pvaKB(ur);
+    var lang = pvaDetectLang(raw, siteLang);
+    var KB = pvaKB3(lang);
     var qtoks = pvaQueryTokens(q);
-    var out = { say: "", html: "", compare: null };
+    /* pick a template string in the reply language: tt(english, romanUrdu, urduScript) */
+    function tt(en, rom, urd) { return lang === "ur" ? urd : (lang === "ur-rom" ? rom : en); }
+    var out = { say: "", html: "", compare: null, nav: null, lang: lang };
     function done(say, html, compare) { out.say = say; out.html = html || pvaEsc(say); out.compare = compare || null; return out; }
+    function doneNav(say, html, nav) { out.nav = nav; return done(say, html, null); }
 
-    if (!raw) return done(ur ? "Kuch likhein ya bol dein — masalan kisi product ka naam." :
-      "Type or say something — for example a product name.", null, null);
+    if (!raw) return done(tt("Type or say something — for example a product name.",
+      "Kuch likhein ya bol dein — masalan kisi product ka naam.",
+      "کچھ لکھیں یا بولیں — مثال کے طور پر کسی پروڈکٹ کا نام۔"), null, null);
 
     /* greetings */
-    if (/^(hi|hii+|hello|hey|salam|aoa|assalam|aoa|namaste)\b/.test(q) && q.length < 30) {
-      return done(ur ? "Assalam-o-Alaikum! Main PriceVista Assistant hoon. Kisi product ki price poochein, sab se sasta option dhoondhein, ya order ka tareeqa — type karein ya mic dabaa kar bol dein." :
-        "Hello! I am the PriceVista Assistant. Ask me any product's price, find the cheapest option, or ask how ordering works — type, or tap the mic and speak.",
+    if ((/^(hi|hii+|hello|hey|salam|aoa|assalam|namaste)\b/.test(q) && q.length < 30) ||
+        (/^(سلام|السلام)/.test(raw) && raw.length < 30)) {
+      return done(tt("Hello! I am the PriceVista Assistant. Ask me any product's price, find the cheapest option, or ask how ordering works — type, or tap the mic and speak.",
+        "Assalam-o-Alaikum! Main PriceVista Assistant hoon. Kisi product ki price poochein, sab se sasta option dhoondhein, ya order ka tareeqa — type karein ya mic dabaa kar bol dein.",
+        "السلام علیکم! میں PriceVista اسسٹنٹ ہوں۔ کسی پروڈکٹ کی قیمت پوچھیں، سب سے سستا آپشن ڈھونڈیں، یا آرڈر کا طریقہ — لکھیں یا مائیک دبا کر بولیں۔"),
         null, null);
     }
-    if (/\b(thank|shukria|shukriya|thanks)\b/.test(q)) return done(KB.thanks, null, null);
+    if (/\b(thank|shukria|shukriya|thanks)\b/.test(q) || /شکریہ/.test(raw)) return done(KB.thanks, null, null);
 
-    var hasPriceWord = /\b(price|prices|rate|cost|kitna|kitni|kitne|daam)\b/.test(q);
-    var wantCompare = /\b(compare|muqabla|comparison)\b/.test(q);
+    var hasPriceWord = /\b(price|prices|rate|cost|kitna|kitni|kitne|daam)\b/.test(q) || /قیمت/.test(raw);
+    var wantCompare = /\b(compare|muqabla|comparison)\b/.test(q) || /موازنہ/.test(raw);
     var cat = pvaFindCategory(DATA, qtoks);
+    if (!cat) cat = pvaFindCategoryUrdu(DATA, raw);
+    /* bareCat: the query is JUST a category name (every content token is one
+       of the category's own keywords/title, or an Urdu-script name) */
+    var bareCat = false;
+    if (cat) {
+      if (qtoks.length === 0) bareCat = true;
+      else {
+        var keyList = pvaCatKeyList(cat.slug).concat(pvaTokens(cat.title));
+        bareCat = qtoks.every(function (t) { return keyList.indexOf(t) >= 0; });
+      }
+    }
 
     /* superlatives: cheapest / most expensive */
-    var cheap = /\b(cheapest|sasta|sasti|saste|lowest|kam se kam)\b/.test(q);
-    var pricey = /\b(most expensive|mehnga|mehngi|highest|expensive)\b/.test(q) && !cheap;
+    var cheap = /\b(cheapest|sasta|sasti|saste|lowest|kam se kam)\b/.test(q) || /سست/.test(raw);
+    var pricey = (/\b(most expensive|mehnga|mehngi|highest|expensive)\b/.test(q) || /مہنگ/.test(raw)) && !cheap;
     if ((cheap || pricey) && !/\border\b/.test(q)) {
       var pool = pvaTypePool(DATA, qtoks);
       var poolLabel = null;
@@ -197,8 +289,10 @@
       if (priced.length) {
         var pick = cheap ? priced[0] : priced[priced.length - 1];
         var where = poolLabel ? " (" + poolLabel + ")" : "";
-        var say = (cheap ? (ur ? "Sab se sasta" : "The cheapest") : (ur ? "Sab se mehnga" : "The most expensive")) +
-          where + ": " + pick.n + " — " + pick.p + " at " + pick.m + " (listed price, checked " + DATA.checked + ").";
+        var say = (cheap ? tt("The cheapest", "Sab se sasta", "سب سے سستا") : tt("The most expensive", "Sab se mehnga", "سب سے مہنگا")) +
+          where + ": " + pick.n + " — " + pick.p + " at " + pick.m +
+          tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").",
+             " (لسٹڈ پرائس، چیک شدہ " + DATA.checked + ")۔");
         return done(say, pvaEsc(say) + pvaCardHTML(pick, DATA), null);
       }
     }
@@ -206,7 +300,8 @@
     /* budget: "laptop under $800", "500 tak" */
     var budget = null;
     var bm = q.match(/(?:under|below|less than|max|budget|upto|up to|andar)\s*\$?\s*([\d,]+)/) ||
-             q.match(/\$?\s*([\d,]+)\s*(?:tak|ke andar|se kam)/);
+             q.match(/\$?\s*([\d,]+)\s*(?:tak|ke andar|se kam)/) ||
+             raw.match(/([\d,]+)\s*کے اندر/) || raw.match(/انڈر\s*\$?\s*([\d,]+)/);
     if (bm) budget = parseFloat(bm[1].replace(/,/g, ""));
     if (budget != null && budget > 0) {
       var bpool = pvaTypePool(DATA, qtoks);
@@ -217,84 +312,135 @@
       var within = bpool.filter(function (p) { var n = pvaPriceNum(p.p); return n != null && n <= budget; })
         .sort(function (a, b) { return pvaPriceNum(a.p) - pvaPriceNum(b.p); }).slice(0, 5);
       if (within.length) {
-        var sayB = within.length + (ur ? " products $" + budget + " ke andar mile. Sab se sasta: " :
-          " products found under $" + budget + ". Cheapest: ") + within[0].n + " — " + within[0].p +
+        var sayB = within.length + tt(" products found under $" + budget + ". Cheapest: ",
+          " products $" + budget + " ke andar mile. Sab se sasta: ",
+          " پروڈکٹس $" + budget + " کے اندر ملے۔ سب سے سستا: ") + within[0].n + " — " + within[0].p +
           " at " + within[0].m + ".";
         var htmlB = pvaEsc(sayB) + within.map(function (p) { return pvaCardHTML(p, DATA); }).join("");
         return done(sayB, htmlB, null);
       }
-      return done(ur ? "Maaf karein, $" + budget + " ke andar is waqt koi listed product nahi mila. Budget thora barha kar dobara koshish karein, ya kisi category ka naam likhein." :
-        "Sorry, no listed product found under $" + budget + " right now. Try a slightly higher budget, or name a category.", null, null);
+      return done(tt("Sorry, no listed product found under $" + budget + " right now. Try a slightly higher budget, or name a category.",
+        "Maaf karein, $" + budget + " ke andar is waqt koi listed product nahi mila. Budget thora barha kar dobara koshish karein, ya kisi category ka naam likhein.",
+        "معاف کریں، $" + budget + " کے اندر اس وقت کوئی لسٹڈ پروڈکٹ نہیں ملا۔ بجٹ تھوڑا بڑھا کر دوبارہ کوشش کریں، یا کسی کیٹیگری کا نام لکھیں۔"), null, null);
     }
 
     /* KB intents */
-    if (/\border for me\b|order-for-me|mere liye order|order kar do|order kr do/.test(q))
+    if (/\border for me\b|order-for-me|mere liye order|order kar do|order kr do/.test(q) || /میرے لیے آرڈر|آرڈر کر دو/.test(raw))
       return done(KB.orderforme, pvaEsc(KB.orderforme) +
         '<div class="pva-card-btns"><a class="pva-btn" href="store/order-for-me/" data-pva-root="store/order-for-me/">Order-For-Me page kholein →</a></div>', null);
     if (/\b(sell|seller|bechna|bech|dukaan|shop khol)\b/.test(q))
       return done(KB.sell, pvaEsc(KB.sell) +
         '<div class="pva-card-btns"><a class="pva-btn" href="store/sell/" data-pva-root="store/sell/">Sell on PriceVista →</a></div>', null);
     if (/\b(payment|pay|delivery|deliver|shipping|ship|return|refund|cash on delivery|cod)\b/.test(q) ||
-        /(paisay|paisay|delivery|wapsii|wapsi)/.test(q))
+        /(paisay|paisay|delivery|wapsii|wapsi)/.test(q) || /ڈیلیوری|ادائیگی|شپنگ|ریٹرن|ریفنڈ/.test(raw))
       return done(KB.payment, null, null);
     if (/listed price|live price|checked/.test(q) || /(listed|live) (price|rate)/.test(q))
       return done(KB.listed, null, null);
     if (/\b(how|kaise|tareeqa|tarika)\b.*\b(order|buy|kharid|order kar)\b/.test(q) || /\b(order|buy|kharidna|kharid)\b/.test(q) && /\b(how|kaise)\b/.test(q) ||
-        /order kaise|kharidna hai|kharidna ha|buy karna/.test(q) || q === "order" || /\bhow to order\b/.test(q) || /\bhow do i buy\b/.test(q))
+        /order kaise|kharidna hai|kharidna ha|buy karna/.test(q) || q === "order" || /\bhow to order\b/.test(q) || /\bhow do i buy\b/.test(q) ||
+        (/آرڈر/.test(raw) && /کیسے|طریقہ/.test(raw)))
       return done(KB.howtobuy, null, null);
-    if (/\b(free|muft)\b/.test(q) && /\b(pricevista|site|ye|is|it)\b/.test(q) || q.indexOf("is pricevista free") >= 0)
+    if ((/\b(free|muft)\b/.test(q) && /\b(pricevista|site|ye|is|it)\b/.test(q)) || q.indexOf("is pricevista free") >= 0 || /مفت/.test(raw))
       return done(KB.free, null, null);
-    if (/which stores|kaun se store|konsay store|kon se store|stores (do|are)|stores? compared/.test(q))
+    if (/which stores|kaun se store|konsay store|kon se store|stores (do|are)|stores? compared/.test(q) || /اسٹور/.test(raw))
       return done(KB.stores, null, null);
     if (/earn|commission|make money|paisa kaise|kamate|kamata/.test(q) && /pricevista|site|you|tum/.test(q))
       return done(KB.earn, null, null);
     if (/what is pricevista|pricevista kya|who are you|tum kaun|tum kon|your name|tumhara naam/.test(q))
       return done(KB.whatis, null, null);
-    if (/\b(contact|rabta|email)\b/.test(q))
+    if (/\b(contact|rabta|email)\b/.test(q) || /رابطہ/.test(raw))
       return done(KB.contact, pvaEsc(KB.contact) +
         '<div class="pva-card-btns"><a class="pva-btn" href="contact/" data-pva-root="contact/">Contact page →</a></div>', null);
     if (/\b(pdf|image|compress|resize|convert|merge|split)\b/.test(q) && /\b(tool|tools)\b/.test(q))
       return done(KB.tools, null, null);
-    if (/\b(help|madad)\b/.test(q) || q === "?")
-      return done(ur ? "Main ye kar sakta hoon: kisi product ki price batana, kisi category mein sab se sasta ya budget ke andar products dhoondhna, 6 stores ki price comparison banana, aur order, delivery, Order-For-Me ya Sell ke sawalon ke jawab. Bas apna sawal likhein ya bol dein." :
-        "I can: tell you any product's listed price, find the cheapest or under-budget products in a category, build a 6-store price comparison, and answer questions about ordering, delivery, Order-For-Me and selling. Just type or say your question.", null, null);
+    if (/\b(help|madad)\b/.test(q) || q === "?" || /مدد/.test(raw))
+      return done(tt("I can: tell you any product's listed price, find the cheapest or under-budget products in a category, build a 6-store price comparison, and answer questions about ordering, delivery, Order-For-Me and selling. Just type or say your question.",
+        "Main ye kar sakta hoon: kisi product ki price batana, kisi category mein sab se sasta ya budget ke andar products dhoondhna, 6 stores ki price comparison banana, aur order, delivery, Order-For-Me ya Sell ke sawalon ke jawab. Bas apna sawal likhein ya bol dein.",
+        "میں یہ کر سکتا ہوں: کسی پروڈکٹ کی لسٹڈ پرائس بتانا، کسی کیٹیگری میں سب سے سستا یا بجٹ کے اندر پروڈکٹس ڈھونڈنا، 6 اسٹورز کی پرائس کمپیریزن بنانا، اور آرڈر، ڈیلیوری، Order-For-Me یا Sell کے سوالوں کے جواب۔ بس اپنا سوال لکھیں یا بولیں۔"), null, null);
 
-    /* category browse */
-    var showIntent = /\b(show|dikhao|browse|see|dekhna|list|open|khol)\b/.test(q) || (cat && qtoks.length <= 2);
-    if (cat && showIntent && !hasPriceWord) {
-      var cps = pvaCatProducts(DATA, cat).filter(function (p) { return pvaPriceNum(p.p) != null; })
+    /* ---- category / product answers, with navigation (Fix 1) ----
+       Naming a category or a product OPENS its interface: the brain returns
+       a nav payload {path, show}; the UI speaks a short confirmation in the
+       reply language, then navigates (or scroll-highlights when already on
+       that category page). The full chat answer is rendered first either way.
+       Pure information asks (price, cheapest, budget, KB) never navigate. */
+    var scored = pvaBestProducts(DATA, qtoks, q, cat ? cat.path : null);
+    var strongProd = scored.length && scored[0].s >= 3;
+    var showWord = /\b(show|open|browse|list|dekhna|dikhao|khol|kholo)\b/.test(q) || /دکھا|کھول/.test(raw);
+
+    function catNavAnswer(catObj) {
+      var cps = pvaCatProducts(DATA, catObj).filter(function (p) { return pvaPriceNum(p.p) != null; })
         .sort(function (a, b) { return pvaPriceNum(a.p) - pvaPriceNum(b.p); });
-      var sayC = cat.title + (ur ? " mein " : " has ") + cps.length +
-        (ur ? " products hain. Sab se sasta: " : " products listed. Cheapest: ") +
-        (cps.length ? cps[0].n + " — " + cps[0].p + " at " + cps[0].m + "." : "");
-      return done(sayC, pvaEsc(sayC) + pvaCatBtnHTML(cat), null);
+      var cheapestBit = cps.length ? cps[0].n + " — " + cps[0].p + " at " + cps[0].m + "." : "";
+      var summary = tt(catObj.title + " has " + cps.length + " products listed. Cheapest: ",
+          catObj.title + " mein " + cps.length + " products hain. Sab se sasta: ",
+          catObj.title + " میں " + cps.length + " پروڈکٹس ہیں۔ سب سے سستا: ") + cheapestBit;
+      var confirm = tt("Opening " + catObj.title + " — " + cps.length + " products. Cheapest: " + cheapestBit,
+          catObj.title + " ki category khol raha hoon — " + cps.length + " products hain. Sab se sasta: " + cheapestBit,
+          catObj.title + " کی کیٹیگری کھول رہا ہوں — " + cps.length + " پروڈکٹس ہیں۔ سب سے سستا: " + cheapestBit);
+      return doneNav(confirm, pvaEsc(summary) + pvaCatBtnHTML(catObj), { path: catObj.path, show: null });
     }
 
-    /* product price lookup / compare */
-    var scored = pvaBestProducts(DATA, qtoks, q, cat ? cat.path : null);
+    /* bare category name → open the category page */
+    if (cat && bareCat && !hasPriceWord && !wantCompare) return catNavAnswer(cat);
+
+    /* specific product named with a show/open ask, or as a bare name → open
+       its category page with that product highlighted (?show=) */
+    if (strongProd && !hasPriceWord && !wantCompare && (showWord || (qtoks.length >= 1 && qtoks.length <= 4))) {
+      var np = scored[0].p;
+      var priceLineN = np.n + " — " + np.p + " at " + np.m +
+        tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").",
+           " (لسٹڈ پرائس، چیک شدہ " + DATA.checked + ")۔");
+      var confirmN = np.n + " — " + np.p + " at " + np.m + tt(". Opening it for you…",
+        ". Isko khol raha hoon…", "۔ اسے کھول رہا ہوں…");
+      return doneNav(confirmN, pvaEsc(priceLineN) + pvaCardHTML(np, DATA), { path: np.cp, show: np.q });
+    }
+
+    /* category named WITH a price ask but no specific product → cheapest in
+       that category, in chat (no navigation) */
+    if (cat && hasPriceWord && !strongProd) {
+      var cpsP = pvaCatProducts(DATA, cat).filter(function (p) { return pvaPriceNum(p.p) != null; })
+        .sort(function (a, b) { return pvaPriceNum(a.p) - pvaPriceNum(b.p); });
+      if (cpsP.length) {
+        var sayCP = tt("Cheapest listed in " + cat.title + ": ", cat.title + " mein sab se sasta listed: ",
+            cat.title + " میں سب سے سستا لسٹڈ: ") + cpsP[0].n + " — " + cpsP[0].p + " at " + cpsP[0].m + "." +
+          tt(" Say a product name for its exact price.", " Kisi product ka naam lein to us ki exact price dunga.",
+             " کسی پروڈکٹ کا نام لیں تو اس کی درست قیمت دوں گا۔");
+        return done(sayCP, pvaEsc(sayCP) + pvaCardHTML(cpsP[0], DATA), null);
+      }
+    }
+
+    /* category + show word (not a bare name) → open the category page */
+    if (cat && showWord && !hasPriceWord && !wantCompare) return catNavAnswer(cat);
+
+    /* product price lookup / compare — stays in chat */
     if (scored.length && (hasPriceWord || wantCompare || scored[0].s >= 3)) {
       var top = scored[0];
       if (scored.length > 1 && scored[1].s >= top.s * 0.85 && scored[1].p !== top.p) {
-        var say2 = (ur ? "Do qareebi products mile: " : "Two close matches found: ") +
-          top.p.n + " — " + top.p.p + " at " + top.p.m + "; " + (ur ? "aur " : "and ") +
+        var say2 = tt("Two close matches found: ", "Do qareebi products mile: ", "دو قریبی پروڈکٹس ملے: ") +
+          top.p.n + " — " + top.p.p + " at " + top.p.m + tt("; and ", "; aur ", "؛ اور ") +
           scored[1].p.n + " — " + scored[1].p.p + " at " + scored[1].p.m + ".";
         return done(say2, pvaEsc(say2) + pvaCardHTML(top.p, DATA) + pvaCardHTML(scored[1].p, DATA),
           wantCompare ? { q: top.p.q, listed: pvaListedOf(top.p) } : null);
       }
       var sayP = top.p.n + " — " + top.p.p + " at " + top.p.m +
-        " (listed price, checked " + DATA.checked + ")." +
-        (wantCompare ? (ur ? " Neeche 6 stores ki comparison de raha hoon." : " Here is the 6-store comparison below.") : "");
+        tt(" (listed price, checked " + DATA.checked + ").", " (listed price, checked " + DATA.checked + ").",
+           " (لسٹڈ پرائس، چیک شدہ " + DATA.checked + ")۔") +
+        (wantCompare ? tt(" Here is the 6-store comparison below.", " Neeche 6 stores ki comparison de raha hoon.",
+           " نیچے 6 اسٹورز کا موازنہ دے رہا ہوں۔") : "");
       return done(sayP, pvaEsc(sayP) + pvaCardHTML(top.p, DATA),
         wantCompare ? { q: top.p.q, listed: pvaListedOf(top.p) } : null);
     }
 
     /* fallback: honest + compare for their words */
-    var sayF = "Main is ka jawab data mein nahi dhoond paya — ye raha is ki price comparison:";
+    var sayF = tt("I couldn't find an answer to that in the site's data — here is its price comparison instead:",
+      "Main is ka jawab data mein nahi dhoond paya — ye raha is ki price comparison:",
+      "میں اس کا جواب ڈیٹا میں نہیں ڈھونڈ پایا — یہ رہی اس کی پرائس کمپیریزن:");
     return done(sayF, pvaEsc(sayF), { q: raw, listed: null });
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { brain: pvaBrain, sites: PVA_SITES };
+    module.exports = { brain: pvaBrain, sites: PVA_SITES, detectLang: pvaDetectLang };
   }
   if (typeof document === "undefined") return;
 
@@ -355,6 +501,7 @@
     ".pva-head-t small{display:block;color:#8FA3C8;font-size:.72rem;line-height:1.25}",
     ".pva-hbtn{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}",
     ".pva-hbtn.off{opacity:.45}",
+    ".pva-hbtn.pva-langbtn{width:auto;padding:0 9px;font-size:.72rem;font-weight:700;letter-spacing:.02em}",
     ".pva-msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:10px}",
     ".pva-msg{max-width:92%;padding:10px 12px;border-radius:14px;font-size:.92rem;line-height:1.5;word-wrap:break-word}",
     ".pva-msg.bot{background:#fff;border:1px solid #E7E7EE;color:#101014;align-self:flex-start;border-bottom-left-radius:6px}",
@@ -395,6 +542,7 @@
     '<div class="pva-head"><div class="pva-head-t"><span class="pva-bot">🤖</span>' +
     '<div><strong>PriceVista Assistant</strong><small>Price poochein, compare karein — bol kar bhi</small></div></div>' +
     '<button type="button" class="pva-hbtn" id="pva-spk" aria-label="Toggle voice answers" title="Voice on/off">🔊</button>' +
+    '<button type="button" class="pva-hbtn pva-langbtn" id="pva-reclang" aria-label="Voice input language" title="Voice input language: EN / اردو">EN</button>' +
     '<button type="button" class="pva-hbtn" id="pva-close" aria-label="Close assistant">✕</button></div>' +
     '<div class="pva-msgs" id="pva-msgs"></div>' +
     '<div class="pva-chips" id="pva-chips"></div>' +
@@ -446,21 +594,82 @@
     return '<div class="pv-rows"><div class="pv-rows-head">Compare prices for &ldquo;' + pvaEsc(q) + '&rdquo;</div>' + rows + '</div>';
   }
 
-  /* voice out */
-  function speak(text) {
+  /* voice out — speaks in the REPLY language when one is given (Fix 2) */
+  function pickVoice(code) {
+    var prefix = String(code || "").slice(0, 2).toLowerCase();
+    var voices = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(prefix) === 0) return voices[i];
+    }
+    return null;
+  }
+  function speak(text, langKey) {
     if (!speakOn || !("speechSynthesis" in window)) return;
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, " "));
-      var lang = siteLangCode();
-      u.lang = lang;
-      var prefix = lang.slice(0, 2).toLowerCase();
-      var voices = window.speechSynthesis.getVoices() || [];
-      for (var i = 0; i < voices.length; i++) {
-        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(prefix) === 0) { u.voice = voices[i]; break; }
-      }
+      var code = langKey ? (LANGMAP[langKey] || "en-US") : siteLangCode();
+      u.lang = code;
+      var v = pickVoice(code);
+      if (v) u.voice = v;
       window.speechSynthesis.speak(u);
     } catch (e) {}
+  }
+  /* Speak the short navigation confirmation, then navigate as soon as the
+     utterance ends — or after ~900ms at the latest (speech dies on unload,
+     so the line is kept short). With voice off/unavailable, go after a
+     brief pause so the chat answer is still glimpsed first. */
+  function speakAndNav(text, langKey, url) {
+    var doneFlag = false;
+    function go() { if (!doneFlag) { doneFlag = true; window.location.href = url; } }
+    if (!speakOn || !("speechSynthesis" in window)) { setTimeout(go, 500); return; }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(text).replace(/\s+/g, " "));
+      var code = LANGMAP[langKey] || "en-US";
+      u.lang = code;
+      var v = pickVoice(code);
+      if (v) u.voice = v;
+      u.onend = go;
+      u.onerror = go;
+      window.speechSynthesis.speak(u);
+      setTimeout(go, 900);
+    } catch (e) { setTimeout(go, 400); }
+  }
+  /* root-relative directory of the current page, derived from BASE depth
+     ("" on the homepage, "category/shoes/" on a category page) */
+  function pageDirRel() {
+    var depth = (BASE.match(/\.\.\//g) || []).length;
+    var parts = window.location.pathname.split("/").filter(function (s) { return s.length; });
+    if (parts.length && /\.html?$/i.test(parts[parts.length - 1])) parts.pop();
+    var dir = parts.slice(Math.max(0, parts.length - depth));
+    return dir.length ? dir.join("/") + "/" : "";
+  }
+  function ensurePvShow(cb) {
+    if (typeof window.pvShowProduct === "function") { cb(); return; }
+    var s = document.createElement("script");
+    s.src = BASE + "pv-show.js";
+    s.onload = cb;
+    s.onerror = function () {};
+    document.head.appendChild(s);
+  }
+  /* Handle a brain nav payload: same category page → scroll + highlight in
+     place; otherwise speak the confirmation, then navigate. */
+  function handleNav(r) {
+    if (!r.nav) { speak(r.say, r.lang); return; }
+    if (pageDirRel() === r.nav.path) {
+      speak(r.say, r.lang);
+      if (r.nav.show) {
+        var showQ = r.nav.show;
+        setTimeout(function () {
+          panel.classList.remove("open");
+          ensurePvShow(function () { if (window.pvShowProduct) window.pvShowProduct(showQ); });
+        }, 550);
+      }
+      return;
+    }
+    var url = BASE + r.nav.path + (r.nav.show ? "?show=" + encodeURIComponent(r.nav.show) : "");
+    speakAndNav(r.say, r.lang, url);
   }
   if ("speechSynthesis" in window) { try { window.speechSynthesis.getVoices(); } catch (e) {} }
 
@@ -475,7 +684,7 @@
   }
   function answer(text) {
     if (!DATA) { addMsg("bot", "Data load ho raha hai — ek second…"); loadData(function () { answer(text); }); return; }
-    var r = pvaBrain(DATA, text);
+    var r = pvaBrain(DATA, text, siteLangKey());
     var d = addMsg("bot", r.html);
     if (r.compare) {
       var wrap = document.createElement("div");
@@ -483,7 +692,7 @@
       d.appendChild(wrap);
       msgsEl.scrollTop = msgsEl.scrollHeight;
     }
-    speak(r.say);
+    handleNav(r);
   }
   function send(text) {
     var t = String(text || "").trim();
@@ -522,7 +731,28 @@
     if (speakOn) speak("Voice on hai. Ab main jawab bol kar bhi dunga.");
   });
 
-  /* voice in */
+  /* voice in — recognition language: a visitor toggle (EN | اردو) wins;
+     otherwise, on an Urdu / Roman Urdu site default to ur-PK so spoken Urdu
+     is transcribed in Urdu script (which the brain's detector then reads
+     correctly); other sites use their own language. */
+  var recLangBtn = panel.querySelector("#pva-reclang");
+  var recogLangOverride = null; /* "en-US" | "ur-PK" | null = auto */
+  function recogLangCode() {
+    if (recogLangOverride) return recogLangOverride;
+    var k = siteLangKey();
+    if (k === "ur" || k === "ur-rom") return "ur-PK";
+    return siteLangCode();
+  }
+  function syncRecLangBtn() {
+    if (recLangBtn) recLangBtn.textContent = recogLangCode() === "ur-PK" ? "اردو" : "EN";
+  }
+  if (recLangBtn) {
+    syncRecLangBtn();
+    recLangBtn.addEventListener("click", function () {
+      recogLangOverride = recogLangCode() === "ur-PK" ? "en-US" : "ur-PK";
+      syncRecLangBtn();
+    });
+  }
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var recog = null;
   if (SR) {
@@ -538,11 +768,12 @@
     recog.addEventListener("end", function () { micBtn.classList.remove("rec"); });
     recog.addEventListener("error", function () { micBtn.classList.remove("rec"); });
     micBtn.addEventListener("click", function () {
-      try { recog.lang = siteLangCode(); recog.start(); micBtn.classList.add("rec"); }
+      try { recog.lang = recogLangCode(); recog.start(); micBtn.classList.add("rec"); }
       catch (e) { micBtn.classList.remove("rec"); }
     });
   } else {
     micBtn.style.display = "none";
+    if (recLangBtn) recLangBtn.style.display = "none";
   }
 
   function greet() {

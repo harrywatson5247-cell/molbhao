@@ -104,6 +104,9 @@ img{max-width:100%}
   transition:transform .18s ease,box-shadow .18s ease;
 }
 .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+/* assistant ?show= target highlight (pv-show.js) */
+.pv-show-hl{outline:3px solid #2E7CF6;outline-offset:3px;animation:pvShowPulse 1s ease-in-out 3}
+@keyframes pvShowPulse{50%{box-shadow:0 0 0 9px rgba(46,124,246,.28)}}
 .card .icon{
   width:52px;height:52px;border-radius:15px;background:var(--grad-soft);
   display:flex;align-items:center;justify-content:center;font-size:1.55rem;
