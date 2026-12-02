@@ -69,12 +69,20 @@
     ["computers", ["computer", "desktop", "monitor"]],
     ["tvs", ["tv", "television"]],
     ["home-appliances", ["appliance", "fryer", "vacuum"]],
-    ["fashion", ["fashion", "handbag", "sunglasse", "clothing", "clothes"]],
+    ["fashion", ["fashion", "handbag"]],
     ["shoes", ["shoe", "sneaker", "boot", "jootay", "juta", "pump"]],
     ["gaming", ["gaming", "game", "console", "controller", "nintendo", "ps5", "headset"]],
     ["home-kitchen", ["kitchen", "cookware", "blender", "espresso", "coffee"]],
     ["beauty", ["beauty", "skincare", "makeup", "cosmetic", "dryer"]],
-    ["watches", ["watch", "smartwatch", "ghadi"]]
+    ["watches", ["watch", "smartwatch", "ghadi"]],
+    ["clothing", ["clothing", "clothe", "dres", "jacket", "shirt", "coat", "kapre", "kapra", "liba"]],
+    ["eyewear", ["eyewear", "glasse", "sunglasse", "eyeglasse", "spectacle", "chashma", "chashme", "aink"]],
+    ["jewellery", ["jewellery", "jewelry", "necklace", "pendant", "bracelet", "earring", "zewar", "zevar"]],
+    ["toys", ["toy", "lego", "khilonay", "khilona", "khel"]],
+    ["sports", ["sport", "fitnes", "yoga", "dumbbell", "gym", "exercise", "khelkood", "warzish"]],
+    ["baby", ["baby", "babie", "stroller", "crib", "nursery", "infant", "bacha", "bachay", "bachon"]],
+    ["perfumes", ["perfume", "perfumes", "cologne", "fragrance", "attar", "khushbu", "khushboo"]],
+    ["pets", ["pets", "pet", "dog", "cat", "dogs", "cats", "kutta", "billi", "janwar"]]
   ];
   function pvaFindCategory(DATA, qtoks) {
     for (var i = 0; i < PVA_CAT_KEYS.length; i++) {
@@ -107,7 +115,15 @@
     ["home-appliances", ["ہوم اپلائنس", "اپلائنس", "فرائر", "ویکیوم"]],
     ["home-kitchen", ["باورچی خانہ", "کچن", "بلینڈر", "ایسپریسو", "کافی مشین"]],
     ["beauty", ["میک اپ", "خوبصورتی", "سکن کیئر", "ہیئر ڈرائر"]],
-    ["fashion", ["فیشن", "ہینڈ بیگ", "کپڑے"]]
+    ["fashion", ["فیشن", "ہینڈ بیگ"]],
+    ["clothing", ["کپڑے", "لباس", "شرٹ", "جیکٹ", "فراک", "کوٹ"]],
+    ["eyewear", ["چشمہ", "چشمے", "عینک", "دھوپ کا چشمہ", "سن گلاسز"]],
+    ["jewellery", ["زیور", "زیورات", "ہار", "گنٹھیا", "بالیاں", "انگوٹھی"]],
+    ["toys", ["کھلونے", "کھلونا", "کھیل", "لیگو"]],
+    ["sports", ["کھیل کود", "ورزش", "یوگا", "ڈمبل", "جم"]],
+    ["baby", ["بچہ", "بچے", "بچوں", "اسٹرولر", "پالنا", "نرسری"]],
+    ["perfumes", ["عطر", "پرفیوم", "خوشبو", "کولون"]],
+    ["pets", ["پالتو", "کتا", "بلی", "کتے", "جانور"]]
   ];
   function pvaFindCategoryUrdu(DATA, raw) {
     var s = String(raw || "");
