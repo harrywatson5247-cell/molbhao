@@ -47,6 +47,8 @@ function start(){
   }).join("");
   if(window.PVX&&window.PVX.apply)window.PVX.apply(document.getElementById("trending"));
   lazyImages(grid);
+  renderSlider(T);
+  renderHotDeals(T);
 }
 function lazyImages(grid){
   var imgs=grid.querySelectorAll("img[data-timg]");
@@ -70,6 +72,88 @@ function lazyImages(grid){
     for(var i=0;i<es.length;i++){if(es[i].isIntersecting){load();io.disconnect();break;}}
   },{rootMargin:"700px"});
   io.observe(imgs[0]);
+}
+
+var SL_GRADS=["linear-gradient(115deg,#F85606,#FF8A3D)","linear-gradient(115deg,#0F4FD8,#38B6FF)","linear-gradient(115deg,#5B2EE5,#B04DFF)"];
+var SL_BADGES=["\uD83D\uDD25 TRENDING NOW","\u26A1 HOT DEAL","\u2B50 TOP PICK"];
+function renderSlider(T){
+  var box=document.getElementById("pv-slider");
+  if(!box)return;
+  var items=T.items.slice(0,3);
+  if(!items.length)return;
+  box.innerHTML=items.map(function(p,i){
+    return '<div class="pv-slide'+(i===0?" on":"")+'" style="background:'+SL_GRADS[i%3]+'">'
+      +'<div class="sl-copy"><span class="sl-badge">'+SL_BADGES[i%3]+'</span>'
+      +'<h3>'+esc(p.n)+'</h3>'
+      +'<div class="sl-price"><b>'+esc(p.p)+'</b> at '+esc(p.m)+'</div>'
+      +'<div class="sl-btns"><a class="sl-btn" href="'+esc(p.u)+'" target="_blank" rel="noopener">View Deal \u2192</a>'
+      +'<button class="sl-btn ghost" type="button" onclick="pvTrend('+i+')">Compare</button></div></div>'
+      +'<img class="sl-img" data-timg="'+esc(p.img)+'" alt="'+esc(p.n)+'">'
+      +'</div>';
+  }).join("")
+  +'<button class="pv-arrow prev" type="button" aria-label="Previous slide">\u2039</button>'
+  +'<button class="pv-arrow next" type="button" aria-label="Next slide">\u203A</button>'
+  +'<div class="pv-dots">'+items.map(function(_,i){return '<button class="pv-dot'+(i===0?" on":"")+'" type="button" aria-label="Slide '+(i+1)+'"></button>';}).join("")+'</div>';
+  lazyImages(box);
+  var slides=box.querySelectorAll(".pv-slide"),dots=box.querySelectorAll(".pv-dot"),cur=0,timer=null;
+  function go(n){
+    slides[cur].classList.remove("on");dots[cur].classList.remove("on");
+    cur=(n+slides.length)%slides.length;
+    slides[cur].classList.add("on");dots[cur].classList.add("on");
+  }
+  function play(){stop();timer=setInterval(function(){go(cur+1);},4500);}
+  function stop(){if(timer)clearInterval(timer);timer=null;}
+  box.querySelector(".pv-arrow.prev").addEventListener("click",function(){go(cur-1);play();});
+  box.querySelector(".pv-arrow.next").addEventListener("click",function(){go(cur+1);play();});
+  dots.forEach(function(d,i){d.addEventListener("click",function(){go(i);play();});});
+  box.addEventListener("mouseenter",stop);
+  box.addEventListener("mouseleave",play);
+  var tx=null;
+  box.addEventListener("touchstart",function(e){tx=e.touches[0].clientX;stop();},{passive:true});
+  box.addEventListener("touchend",function(e){
+    if(tx===null)return;
+    var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));
+    tx=null;play();
+  },{passive:true});
+  play();
+}
+function renderHotDeals(T){
+  var grid=document.getElementById("hd-grid");
+  if(!grid)return;
+  var items=T.items.slice().sort(function(a,b){
+    var ao=(a.o||[]).length,bo=(b.o||[]).length;
+    if(bo!==ao)return bo-ao;
+    return pvNum(a.p)-pvNum(b.p);
+  }).slice(0,8);
+  grid.innerHTML=items.map(function(p){
+    var idx=T.items.indexOf(p);
+    var slug=slugOf(p);
+    var priceHtml,note="";
+    if(p.o&&p.o.length){
+      var all=[{m:p.m,p:p.p}].concat(p.o);
+      var cheap=all.slice().sort(function(a,b){return pvNum(a.p)-pvNum(b.p);})[0];
+      priceHtml='<div class="pv-price">'+esc(cheap.p)+' <span class="pv-at">se shuru · '+esc(cheap.m)+'</span></div>';
+      note='<div class="price-note pv-stores">'+(p.o.length+1)+' stores par hai</div>';
+    }else{
+      priceHtml='<div class="pv-price">'+esc(p.p)+' <span class="pv-at">at '+esc(p.m)+'</span></div>';
+    }
+    return '<div class="card">'
+      +'<div class="icon pv-fbicon" style="display:none">'+(EMOJI[slug]||"\uD83D\uDECD\uFE0F")+'</div>'
+      +'<img class="pv-img" data-timg="'+esc(p.img)+'" alt="'+esc(p.n)+'" loading="lazy">'
+      +'<span class="tag">\u26A1 Hot Deal</span>'
+      +'<h3>'+esc(p.n)+'</h3>'
+      +priceHtml
+      +'<div class="price-note">Listed price \u00B7 checked '+esc(p.d||T.checked)+'</div>'
+      +'<div class="price-note pv-ship">Shipping: shown at store</div>'
+      +note
+      +'<div class="pv-actions">'
+      +'<a class="btn btn-sm" href="'+esc(p.u)+'" target="_blank" rel="noopener">View Deal \u2192</a>'
+      +'<button class="btn-ghost btn-sm" type="button" onclick="pvTrend('+idx+')">Compare</button>'
+      +'</div></div>';
+  }).join("");
+  if(window.PVX&&window.PVX.apply)window.PVX.apply(grid);
+  lazyImages(grid);
 }
 /* Compare rows for a trending item — same offers-first layout as pvRowsHTML
    on the rest of the site, with the trending catalogue's own checked date. */
