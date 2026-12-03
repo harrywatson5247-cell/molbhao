@@ -739,3 +739,20 @@ html[data-festival="christmas"] #pv-welcome .pv-w-logo::after{
 .pv-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.45);margin:0 4px;cursor:pointer;border:none;padding:0}
 .pv-dot.on{background:#fff}
 @media(max-width:640px){.pv-slider{min-height:300px}.pv-slide{padding:18px 18px 34px}.pv-slide img.sl-img{height:150px}.pv-arrow{display:none}}
+
+/* === Header search + compact homepage title (Daraz layout) === */
+.hdr-search{flex:1;max-width:540px;display:flex;align-items:center;background:#fff;border-radius:999px;padding:4px;margin-left:4px;box-shadow:0 4px 14px rgba(120,40,0,.18)}
+.hdr-search input{flex:1;min-width:0;border:none;background:transparent;padding:9px 16px;font-size:.95rem;font-family:inherit;color:#101014}
+.hdr-search input:focus{outline:none}
+.hdr-search button{border:none;background:#F85606;color:#fff;font-weight:700;font-size:.9rem;padding:9px 20px;border-radius:999px;cursor:pointer;font-family:inherit;flex:none}
+.hdr-search button:hover{background:#D9480A}
+@media(max-width:900px){.site-header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:10px}.hdr-search{order:3;flex-basis:100%;max-width:none;margin-left:0}}
+.home-title{text-align:center;padding:28px 0 4px}
+.home-title .tagline{font-weight:700;color:#F85606;letter-spacing:.02em}
+.home-title h1{font-size:clamp(1.55rem,3.8vw,2.3rem);line-height:1.15;letter-spacing:-.02em;font-weight:800;margin:4px 0 6px}
+.home-title h1 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-title .lede{color:var(--ink-2);font-size:clamp(.95rem,1.6vw,1.05rem)}
+.pv-quick{padding:6px 0 0}
+.pv-quick .pv-chips{margin-top:14px}
+.pv-quick .pv-links{margin-top:14px}
+.pv-slider-sec{padding-top:16px}
