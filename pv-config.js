@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PriceVista — SITE CONFIG (edit contact details HERE, in this one place)
+   MolBhao — SITE CONFIG (edit contact details HERE, in this one place)
    --------------------------------------------------------------------------
    whatsapp:        digits only, international format (country code + number,
                     no "+", no spaces) — used for every wa.me link on the site.
@@ -19,7 +19,7 @@ window.PV_CONFIG = {
   whatsapp: "923466372056",
   whatsappDisplay: "+92 346 6372056",
   email: "harrywatson5247@gmail.com",
-  waWelcome: "Assalam-o-Alaikum! I visited PriceVista and I need help with a product.",
+  waWelcome: "Assalam-o-Alaikum! I visited MolBhao and I need help with a product.",
   festival: "auto",
   shops: {
     payhip: "https://payhip.com/HarrysPrintablesDecor",
@@ -51,7 +51,7 @@ window.PV_CONFIG = {
   ].join("\n");
 
   var TEASER = {
-    en: "👋 Welcome to PriceVista! Need help?",
+    en: "👋 Welcome to MolBhao! Need help?",
     "ur-rom": "👋 Welcome! Madad chahiye?",
     ar: "👋 مرحباً! تحتاج مساعدة؟",
     es: "👋 ¡Bienvenido! ¿Necesitas ayuda?",
@@ -88,7 +88,7 @@ window.PV_CONFIG = {
     a.href = waLink();
     a.target = "_blank";
     a.rel = "noopener";
-    a.setAttribute("aria-label", "Chat with PriceVista support on WhatsApp (" + (CFG.whatsappDisplay || "") + ")");
+    a.setAttribute("aria-label", "Chat with MolBhao support on WhatsApp (" + (CFG.whatsappDisplay || "") + ")");
     a.title = "WhatsApp support: " + (CFG.whatsappDisplay || "");
     a.innerHTML = WA_SVG;
     document.body.appendChild(a);
@@ -104,7 +104,7 @@ window.PV_CONFIG = {
     var t = document.createElement("div");
     t.id = "pv-teaser";
     t.setAttribute("role", "button");
-    t.setAttribute("aria-label", "Open the PriceVista Assistant");
+    t.setAttribute("aria-label", "Open the MolBhao Assistant");
     t.innerHTML = "";
     t.appendChild(document.createTextNode(TEASER[siteLangKey()]));
     var x = document.createElement("button");

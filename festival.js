@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PriceVista — FESTIVAL THEME ENGINE
+   MolBhao — FESTIVAL THEME ENGINE
    --------------------------------------------------------------------------
    One small deferred script loaded on every page. It reads the visitor's
    LOCAL date, sets data-festival="<id>" on <html>, shows a slim dismissible

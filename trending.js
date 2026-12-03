@@ -1,4 +1,4 @@
-/* PriceVista Trending Now renderer.
+/* MolBhao Trending Now renderer.
    Data comes from trending-data.js (generated daily by build_trending.py from
    trending.json — real trending searches + real catalogue products, prices
    checked on the date printed in the section header). Images are self-hosted

@@ -1,4 +1,4 @@
-/* PriceVista Assistant — floating chat helper with voice in/out.
+/* MolBhao Assistant — floating chat helper with voice in/out.
    Static + rule-based: no backend, no API keys. Prices come ONLY from
    assistant-data.js (generated from the site's checked catalogue data).
    The brain (pvaBrain) is pure and DOM-free so it can be unit-tested in Node. */
@@ -207,8 +207,8 @@
   function pvaKB(rom) {
     return {
       howtobuy: rom ?
-        "Order karna simple hai: product par View Deal ya Compare dabayein, phir store ki website (Amazon, Walmart, eBay, Target, AliExpress ya Daraz) par ja kar wahin checkout karein. Payment, delivery aur returns sab usi store ke zimme hain — PriceVista aap ke paisay kabhi nahi leta." :
-        "Buying is simple: tap View Deal or Compare on a product, then finish checkout on the store's own website (Amazon, Walmart, eBay, Target, AliExpress or Daraz). Payment, delivery and returns are all handled by that store — PriceVista never touches your money.",
+        "Order karna simple hai: product par View Deal ya Compare dabayein, phir store ki website (Amazon, Walmart, eBay, Target, AliExpress ya Daraz) par ja kar wahin checkout karein. Payment, delivery aur returns sab usi store ke zimme hain — MolBhao aap ke paisay kabhi nahi leta." :
+        "Buying is simple: tap View Deal or Compare on a product, then finish checkout on the store's own website (Amazon, Walmart, eBay, Target, AliExpress or Daraz). Payment, delivery and returns are all handled by that store — MolBhao never touches your money.",
       payment: rom ?
         "Payment, delivery aur returns us store ke rules se hote hain jahan se aap khareedte hain. Daraz aur AliExpress Pakistan deliver karte hain (Daraz par cash on delivery bhi hai); Walmart aur Target sirf US mein deliver karte hain." :
         "Payment, delivery and returns follow the rules of the store you buy from. Daraz and AliExpress deliver to Pakistan (Daraz also offers cash on delivery); Walmart and Target deliver within the US only.",
@@ -219,26 +219,26 @@
         "Order-For-Me Pakistan ke liye hai: card nahi hai ya account banana mushkil lagta hai, to product ka link bhejein. Hum pehle total confirm karenge (product price + delivery + chhoti fixed service fee), aap JazzCash, Easypaisa ya bank transfer se advance bhejein, aur order hum place kar denge — product seedha aap ke address par ayega. Filhaal sirf Daraz aur AliExpress orders ho rahe hain; Amazon US filhaal nahi (shipping + customs bohat zyada padta hai)." :
         "Order-For-Me is our Pakistan service: no card, or don't want to make an account? Send us the product link. We confirm the total first (product price + delivery + a small fixed service fee), you pay in advance by JazzCash, Easypaisa or bank transfer, and we place the order — it delivers straight to your address. Right now it covers Daraz and AliExpress orders only.",
       sell: rom ?
-        "Sell on PriceVista par seller applications khuli hain — Sell page par form bhar dein. Seller accounts abhi launch ho rahe hain (launching soon); account live hote hi aap ki dukaan bhi live kar di jayegi." :
+        "Sell on MolBhao par seller applications khuli hain — Sell page par form bhar dein. Seller accounts abhi launch ho rahe hain (launching soon); account live hote hi aap ki dukaan bhi live kar di jayegi." :
         "Seller applications are open on the Sell page — fill in the form there. Seller accounts are launching soon; once your account goes live, your shop goes live with it.",
       free: rom ?
-        "Ji haan, PriceVista bilkul free hai — search, price comparison aur saare tools free hain, aur account ki bhi koi zaroorat nahi." :
-        "Yes — PriceVista is completely free. Searching, comparing prices and every tool on the site are free, and no account is needed.",
+        "Ji haan, MolBhao bilkul free hai — search, price comparison aur saare tools free hain, aur account ki bhi koi zaroorat nahi." :
+        "Yes — MolBhao is completely free. Searching, comparing prices and every tool on the site are free, and no account is needed.",
       stores: rom ?
         "Hum 6 stores compare karte hain: Amazon, Walmart, eBay, Target, AliExpress aur Daraz." :
         "We compare 6 stores: Amazon, Walmart, eBay, Target, AliExpress and Daraz.",
       earn: rom ?
-        "Jab aap PriceVista se click karke kisi store se khareedte hain, to store humein chhota sa commission de sakta hai — aap ko koi extra cost nahi padta. Yahi affiliate commission comparison ko free rakhta hai." :
-        "When you buy from a store after clicking through from PriceVista, the store may pay us a small commission — at no extra cost to you. That affiliate commission is what keeps comparing free.",
+        "Jab aap MolBhao se click karke kisi store se khareedte hain, to store humein chhota sa commission de sakta hai — aap ko koi extra cost nahi padta. Yahi affiliate commission comparison ko free rakhta hai." :
+        "When you buy from a store after clicking through from MolBhao, the store may pay us a small commission — at no extra cost to you. That affiliate commission is what keeps comparing free.",
       whatis: rom ?
-        "PriceVista ek free price-comparison site hai. Ek dafa search karein — aap ko ek checked listed price aur usi product ki 6 stores par live-price links mil jati hain, taake aaj ka sab se sasta option chun sakein. Main is site ka rule-based assistant hoon — prices sirf site ke checked data se deta hoon." :
-        "PriceVista is a free price-comparison site. Search once and you get one checked listed price plus live-price links for the same product at 6 stores, so you can buy from whichever is cheapest today. I am this site's rule-based assistant — I answer only from the site's checked data.",
+        "MolBhao ek free price-comparison site hai. Ek dafa search karein — aap ko ek checked listed price aur usi product ki 6 stores par live-price links mil jati hain, taake aaj ka sab se sasta option chun sakein. Main is site ka rule-based assistant hoon — prices sirf site ke checked data se deta hoon." :
+        "MolBhao is a free price-comparison site. Search once and you get one checked listed price plus live-price links for the same product at 6 stores, so you can buy from whichever is cheapest today. I am this site's rule-based assistant — I answer only from the site's checked data.",
       contact: rom ?
         "Hum se rabta Contact page se ho sakta hai — neeche link de raha hoon." :
         "You can reach us through the Contact page — link below.",
       tools: rom ?
-        "PriceVista par free tools bhi hain — image compressor, image resizer, image converter, JPG to PDF, PDF merge aur PDF split. Ye tools 100% aap ke browser mein chalte hain; files aap ke device se bahar nahi jatin." :
-        "PriceVista also has free tools — image compressor, image resizer, image converter, JPG to PDF, PDF merge and PDF split. They run 100% in your browser; your files never leave your device.",
+        "MolBhao par free tools bhi hain — image compressor, image resizer, image converter, JPG to PDF, PDF merge aur PDF split. Ye tools 100% aap ke browser mein chalte hain; files aap ke device se bahar nahi jatin." :
+        "MolBhao also has free tools — image compressor, image resizer, image converter, JPG to PDF, PDF merge and PDF split. They run 100% in your browser; your files never leave your device.",
       thanks: rom ? "Khushi hui madad karke! Kuch aur chahiye to bas pooch lein." :
         "Happy to help! Ask me anything else — a price, the cheapest option, or how ordering works."
     };
@@ -266,8 +266,8 @@
     /* greetings */
     if ((/^(hi|hii+|hello|hey|salam|aoa|assalam|namaste)\b/.test(q) && q.length < 30) ||
         (/^(سلام|السلام)/.test(raw) && raw.length < 30)) {
-      return done(tt("Hello! I am the PriceVista Assistant. Ask me any product's price, find the cheapest option, or ask how ordering works — type, or tap the mic and speak.",
-        "Assalam-o-Alaikum! Main PriceVista Assistant hoon. Kisi product ki price poochein, sab se sasta option dhoondhein, ya order ka tareeqa — type karein ya mic dabaa kar bol dein."),
+      return done(tt("Hello! I am the MolBhao Assistant. Ask me any product's price, find the cheapest option, or ask how ordering works — type, or tap the mic and speak.",
+        "Assalam-o-Alaikum! Main MolBhao Assistant hoon. Kisi product ki price poochein, sab se sasta option dhoondhein, ya order ka tareeqa — type karein ya mic dabaa kar bol dein."),
         null, null);
     }
     if (/\b(thank|shukria|shukriya|thanks)\b/.test(q) || /شکریہ/.test(raw)) return done(KB.thanks, null, null);
@@ -342,7 +342,7 @@
         '<div class="pva-card-btns"><a class="pva-btn" href="store/order-for-me/" data-pva-root="store/order-for-me/">Order-For-Me page kholein →</a></div>', null);
     if (/\b(sell|seller|bechna|bech|dukaan|shop khol)\b/.test(q))
       return done(KB.sell, pvaEsc(KB.sell) +
-        '<div class="pva-card-btns"><a class="pva-btn" href="store/sell/" data-pva-root="store/sell/">Sell on PriceVista →</a></div>', null);
+        '<div class="pva-card-btns"><a class="pva-btn" href="store/sell/" data-pva-root="store/sell/">Sell on MolBhao →</a></div>', null);
     if (/\b(payment|pay|delivery|deliver|shipping|ship|return|refund|cash on delivery|cod)\b/.test(q) ||
         /(paisay|paisay|delivery|wapsii|wapsi)/.test(q) || /ڈیلیوری|ادائیگی|شپنگ|ریٹرن|ریفنڈ/.test(raw))
       return done(KB.payment, null, null);
@@ -352,13 +352,13 @@
         /order kaise|kharidna hai|kharidna ha|buy karna/.test(q) || q === "order" || /\bhow to order\b/.test(q) || /\bhow do i buy\b/.test(q) ||
         (/آرڈر/.test(raw) && /کیسے|طریقہ/.test(raw)))
       return done(KB.howtobuy, null, null);
-    if ((/\b(free|muft)\b/.test(q) && /\b(pricevista|site|ye|is|it)\b/.test(q)) || q.indexOf("is pricevista free") >= 0 || /مفت/.test(raw))
+    if ((/\b(free|muft)\b/.test(q) && /\b(molbhao|pricevista|site|ye|is|it)\b/.test(q)) || q.indexOf("is molbhao free") >= 0 || q.indexOf("is pricevista free") >= 0 || /مفت/.test(raw))
       return done(KB.free, null, null);
     if (/which stores|kaun se store|konsay store|kon se store|stores (do|are)|stores? compared/.test(q) || /اسٹور/.test(raw))
       return done(KB.stores, null, null);
-    if (/earn|commission|make money|paisa kaise|kamate|kamata/.test(q) && /pricevista|site|you|tum/.test(q))
+    if (/earn|commission|make money|paisa kaise|kamate|kamata/.test(q) && /molbhao|pricevista|site|you|tum/.test(q))
       return done(KB.earn, null, null);
-    if (/what is pricevista|pricevista kya|who are you|tum kaun|tum kon|your name|tumhara naam/.test(q))
+    if (/what is molbhao|what is pricevista|molbhao kya|pricevista kya|who are you|tum kaun|tum kon|your name|tumhara naam/.test(q))
       return done(KB.whatis, null, null);
     if (/\b(contact|rabta|email)\b/.test(q) || /رابطہ/.test(raw))
       return done(KB.contact, pvaEsc(KB.contact) +
@@ -471,16 +471,16 @@
   /* Welcome message on first open — in the site's current language (the
      lang.js selection, which auto-detects the visitor's browser language). */
   var WELCOME = {
-    en: "Welcome to PriceVista! I can help you shop — ask me a price, find the cheapest product, or say a category. Type, or tap 🎤 and speak.",
-    "ur-rom": "Welcome to PriceVista! Main aap ki shopping mein madad kar sakta hoon — price poochho, sab se sasta product dhoondho, ya category ka naam lo. Type karo, ya 🎤 dabaa kar bol do.",
-    ar: "مرحباً بك في PriceVista! يمكنني مساعدتك في التسوق — اسألني عن سعر أي منتج، أو ابحث عن الأرخص، أو اذكر فئة. اكتب أو اضغط 🎤 وتحدث.",
-    es: "¡Bienvenido a PriceVista! Puedo ayudarte a comprar: pregúntame un precio, encuentra el producto más barato o di una categoría. Escribe o toca 🎤 y habla.",
-    hi: "PriceVista में आपका स्वागत है! मैं आपकी खरीदारी में मदद कर सकता हूँ — किसी उत्पाद की कीमत पूछें, सबसे सस्ता उत्पाद खोजें, या कोई श्रेणी बताएं। लिखें, या 🎤 दबाकर बोलें।",
-    fr: "Bienvenue sur PriceVista ! Je peux vous aider à acheter : demandez-moi un prix, trouvez le produit le moins cher ou dites une catégorie. Écrivez, ou touchez 🎤 et parlez.",
-    de: "Willkommen bei PriceVista! Ich helfe Ihnen beim Einkaufen — fragen Sie mich nach einem Preis, finden Sie das günstigste Produkt oder nennen Sie eine Kategorie. Tippen Sie, oder tippen Sie auf 🎤 und sprechen Sie.",
-    pt: "Bem-vindo à PriceVista! Posso ajudar nas suas compras — pergunte-me um preço, encontre o produto mais barato ou diga uma categoria. Escreva, ou toque em 🎤 e fale.",
-    ru: "Добро пожаловать в PriceVista! Я помогу с покупками — спросите цену товара, найдите самый дешёвый вариант или назовите категорию. Напишите или нажмите 🎤 и говорите.",
-    id: "Selamat datang di PriceVista! Saya bisa membantu Anda berbelanja — tanyakan harga produk, temukan produk termurah, atau sebutkan kategori. Ketik, atau ketuk 🎤 dan bicara."
+    en: "Welcome to MolBhao! I can help you shop — ask me a price, find the cheapest product, or say a category. Type, or tap 🎤 and speak.",
+    "ur-rom": "Welcome to MolBhao! Main aap ki shopping mein madad kar sakta hoon — price poochho, sab se sasta product dhoondho, ya category ka naam lo. Type karo, ya 🎤 dabaa kar bol do.",
+    ar: "مرحباً بك في MolBhao! يمكنني مساعدتك في التسوق — اسألني عن سعر أي منتج، أو ابحث عن الأرخص، أو اذكر فئة. اكتب أو اضغط 🎤 وتحدث.",
+    es: "¡Bienvenido a MolBhao! Puedo ayudarte a comprar: pregúntame un precio, encuentra el producto más barato o di una categoría. Escribe o toca 🎤 y habla.",
+    hi: "MolBhao में आपका स्वागत है! मैं आपकी खरीदारी में मदद कर सकता हूँ — किसी उत्पाद की कीमत पूछें, सबसे सस्ता उत्पाद खोजें, या कोई श्रेणी बताएं। लिखें, या 🎤 दबाकर बोलें।",
+    fr: "Bienvenue sur MolBhao ! Je peux vous aider à acheter : demandez-moi un prix, trouvez le produit le moins cher ou dites une catégorie. Écrivez, ou touchez 🎤 et parlez.",
+    de: "Willkommen bei MolBhao! Ich helfe Ihnen beim Einkaufen — fragen Sie mich nach einem Preis, finden Sie das günstigste Produkt oder nennen Sie eine Kategorie. Tippen Sie, oder tippen Sie auf 🎤 und sprechen Sie.",
+    pt: "Bem-vindo à MolBhao! Posso ajudar nas suas compras — pergunte-me um preço, encontre o produto mais barato ou diga uma categoria. Escreva, ou toque em 🎤 e fale.",
+    ru: "Добро пожаловать в MolBhao! Я помогу с покупками — спросите цену товара, найдите самый дешёвый вариант или назовите категорию. Напишите или нажмите 🎤 и говорите.",
+    id: "Selamat datang di MolBhao! Saya bisa membantu Anda berbelanja — tanyakan harga produk, temukan produk termurah, atau sebutkan kategori. Ketik, atau ketuk 🎤 dan bicara."
   };
 
   /* Suggestion chips: [label shown, query sent to the brain]. The brain
@@ -538,10 +538,10 @@
   panel.className = "pva-panel";
   panel.id = "pva-panel";
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "PriceVista Assistant");
+  panel.setAttribute("aria-label", "MolBhao Assistant");
   panel.innerHTML =
     '<div class="pva-head"><div class="pva-head-t"><span class="pva-bot">🤖</span>' +
-    '<div><strong>PriceVista Assistant</strong><small>Price poochein, compare karein — bol kar bhi</small></div></div>' +
+    '<div><strong>MolBhao Assistant</strong><small>Price poochein, compare karein — bol kar bhi</small></div></div>' +
     '<button type="button" class="pva-hbtn" id="pva-spk" aria-label="Toggle voice answers" title="Voice on/off">🔊</button>' +
     '<button type="button" class="pva-hbtn" id="pva-close" aria-label="Close assistant">✕</button></div>' +
     '<div class="pva-msgs" id="pva-msgs"></div>' +

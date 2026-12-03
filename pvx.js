@@ -1,4 +1,4 @@
-/* PriceVista currency converter (Pass A3).
+/* MolBhao currency converter (Pass A3).
    Converts the USD listed prices already printed on the page into the
    visitor's chosen currency (USD / PKR / GBP / EUR). Converted prices are
    ESTIMATES: they get an "≈" prefix and the original listed USD price stays

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PriceVista — first-visit WELCOME overlay (homepage only).
+   MolBhao — first-visit WELCOME overlay (homepage only).
    Centered animated card, once per session (sessionStorage), in the site's
    current language. CSS/SVG only — no libraries, no images.
    Loaded BEFORE pv-config.js: when the welcome shows, it also marks the
@@ -15,16 +15,16 @@
   try { sessionStorage.setItem("pv-teaser-seen", "1"); } catch (e) {}
 
   var STR = {
-    en:      { h: "Welcome to PriceVista!", t: "Find the best price. Anywhere in the world.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Start Shopping →", speak: "Welcome to PriceVista! I can help you shop — ask me a price, find the cheapest product, or say a category.", code: "en-US" },
-    "ur-rom":{ h: "PriceVista mein khush aamdeed!", t: "Behtareen qeemat talash karein. Duniya mein kahin bhi.", s: "Amazon, Walmart, eBay, Target, AliExpress aur Daraz par qeematon ka muqabla karein — aur sab se saste store se khareedein.", b: "Shopping Shuru Karein →", speak: "Welcome to PriceVista! Main aap ki shopping mein madad kar sakta hoon.", code: "ur-PK" },
-    ar:      { h: "مرحباً بك في PriceVista!", t: "اعثر على أفضل سعر. في أي مكان في العالم.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "ابدأ التسوق", speak: "مرحباً بك في PriceVista!", code: "ar-SA", rtl: 1 },
-    es:      { h: "¡Bienvenido a PriceVista!", t: "Encuentra el mejor precio. En cualquier parte del mundo.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Empezar a comprar →", speak: "¡Bienvenido a PriceVista!", code: "es-ES" },
-    hi:      { h: "PriceVista में आपका स्वागत है!", t: "सबसे अच्छी कीमत खोजें। दुनिया में कहीं भी।", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "खरीदारी शुरू करें →", speak: "PriceVista में आपका स्वागत है!", code: "hi-IN" },
-    fr:      { h: "Bienvenue sur PriceVista !", t: "Trouvez le meilleur prix. Partout dans le monde.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Commencer →", speak: "Bienvenue sur PriceVista !", code: "fr-FR" },
-    de:      { h: "Willkommen bei PriceVista!", t: "Finden Sie den besten Preis. Überall auf der Welt.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Jetzt shoppen →", speak: "Willkommen bei PriceVista!", code: "de-DE" },
-    pt:      { h: "Bem-vindo à PriceVista!", t: "Encontre o melhor preço. Em qualquer lugar do mundo.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Começar a comprar →", speak: "Bem-vindo à PriceVista!", code: "pt-PT" },
-    ru:      { h: "Добро пожаловать в PriceVista!", t: "Найдите лучшую цену. В любой точке мира.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Начать покупки →", speak: "Добро пожаловать в PriceVista!", code: "ru-RU" },
-    id:      { h: "Selamat datang di PriceVista!", t: "Temukan Harga Terbaik. Di Mana Saja di Dunia.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Mulai Belanja →", speak: "Selamat datang di PriceVista!", code: "id-ID" }
+    en:      { h: "Welcome to MolBhao!", t: "Find the best price. Anywhere in the world.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Start Shopping →", speak: "Welcome to MolBhao! I can help you shop — ask me a price, find the cheapest product, or say a category.", code: "en-US" },
+    "ur-rom":{ h: "MolBhao mein khush aamdeed!", t: "Behtareen qeemat talash karein. Duniya mein kahin bhi.", s: "Amazon, Walmart, eBay, Target, AliExpress aur Daraz par qeematon ka muqabla karein — aur sab se saste store se khareedein.", b: "Shopping Shuru Karein →", speak: "Welcome to MolBhao! Main aap ki shopping mein madad kar sakta hoon.", code: "ur-PK" },
+    ar:      { h: "مرحباً بك في MolBhao!", t: "اعثر على أفضل سعر. في أي مكان في العالم.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "ابدأ التسوق", speak: "مرحباً بك في MolBhao!", code: "ar-SA", rtl: 1 },
+    es:      { h: "¡Bienvenido a MolBhao!", t: "Encuentra el mejor precio. En cualquier parte del mundo.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Empezar a comprar →", speak: "¡Bienvenido a MolBhao!", code: "es-ES" },
+    hi:      { h: "MolBhao में आपका स्वागत है!", t: "सबसे अच्छी कीमत खोजें। दुनिया में कहीं भी।", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "खरीदारी शुरू करें →", speak: "MolBhao में आपका स्वागत है!", code: "hi-IN" },
+    fr:      { h: "Bienvenue sur MolBhao !", t: "Trouvez le meilleur prix. Partout dans le monde.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Commencer →", speak: "Bienvenue sur MolBhao !", code: "fr-FR" },
+    de:      { h: "Willkommen bei MolBhao!", t: "Finden Sie den besten Preis. Überall auf der Welt.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Jetzt shoppen →", speak: "Willkommen bei MolBhao!", code: "de-DE" },
+    pt:      { h: "Bem-vindo à MolBhao!", t: "Encontre o melhor preço. Em qualquer lugar do mundo.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Começar a comprar →", speak: "Bem-vindo à MolBhao!", code: "pt-PT" },
+    ru:      { h: "Добро пожаловать в MolBhao!", t: "Найдите лучшую цену. В любой точке мира.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Начать покупки →", speak: "Добро пожаловать в MolBhao!", code: "ru-RU" },
+    id:      { h: "Selamat datang di MolBhao!", t: "Temukan Harga Terbaik. Di Mana Saja di Dunia.", s: "Compare live prices at Amazon, Walmart, eBay, Target, AliExpress and Daraz — and buy from the cheapest store.", b: "Mulai Belanja →", speak: "Selamat datang di MolBhao!", code: "id-ID" }
   };
   var CHIPS = [
     ["👟", "Shoes", "category/shoes/"],

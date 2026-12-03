@@ -1,4 +1,4 @@
-/* PriceVista — shared styles */
+/* MolBhao — shared styles */
 :root{
   --bg:#F7F7F8;
   --surface:#FFFFFF;
@@ -239,7 +239,7 @@ input[type=number]{width:110px}
 .site-footer .fine{color:var(--navy-muted);font-size:.86rem}
 .site-footer .brand-line{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff}
 
-/* === PriceVista branding polish + language switcher === */
+/* === MolBhao branding polish + language switcher === */
 .lang-sel{margin-inline-start:10px;padding:7px 10px;border-radius:999px;border:1.5px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-weight:600;font-size:.85rem;cursor:pointer}
 .lang-sel:focus{outline:2px solid var(--indigo);outline-offset:1px}
 .lang-sel option{color:#101014}
@@ -252,7 +252,7 @@ input[type=number]{width:110px}
 html[dir="rtl"] .main-nav a{margin:0 0 0 4px}
 html[dir="rtl"] body{font-family:"Optimistic AI VF",system-ui,sans-serif}
 
-/* === PriceVista dark-navy hero + comparison components === */
+/* === MolBhao dark-navy hero + comparison components === */
 .hero-dark{
   background:radial-gradient(900px 480px at 82% -10%,rgba(46,124,246,.38),transparent 60%),
              radial-gradient(700px 420px at 8% 0%,rgba(34,197,94,.13),transparent 55%),
@@ -290,7 +290,7 @@ html[dir="rtl"] body{font-family:"Optimistic AI VF",system-ui,sans-serif}
 .assistant-panel .tip.show{display:block}
 .assistant-panel .pv-links a{box-shadow:none}
 
-/* PriceVista product visuals — images arrive as base64 via images-data.js (lazy) */
+/* MolBhao product visuals — images arrive as base64 via images-data.js (lazy) */
 .hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:40px;align-items:center;text-align:left}
 .hero-grid h1,.hero-grid .lede{margin-left:0;margin-right:0}
 .hero-grid .pv-search{margin-left:0;margin-right:0}

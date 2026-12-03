@@ -1,4 +1,4 @@
-/* PriceVista "show this product" helper — loaded on the homepage and all
+/* MolBhao "show this product" helper — loaded on the homepage and all
    category pages. When the URL carries ?show=<product query> (the assistant
    sends visitors here), it finds the matching product card, scrolls it into
    view and highlights it briefly. Also exposes window.pvShowProduct(q) so

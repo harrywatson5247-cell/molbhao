@@ -1,4 +1,4 @@
-/* PriceVista on-site product search (Pass A1).
+/* MolBhao on-site product search (Pass A1).
    Searches the real catalogue (assistant-data.js — the same checked listed
    prices shown on the cards) and renders product cards with sorting and
    filters. Anything not in the catalogue can still be compared live at the
