@@ -135,7 +135,41 @@
 
   <!-- Christmas Gift Guide: stays hidden; festival.js fills + unhides it
        only while the Christmas theme is active, from existing catalogue data. -->
-  <section class="section pv-gifts" id="pv-gifts" hidden>
+  <section class="section" id="daraz">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="kicker">Pakistan · Daraz.pk</span><h2>🇵🇰 Trending on Daraz</h2></div>
+      <span class="sec-note">This week's best sellers on Daraz Pakistan, hand-picked for you. Tap through to see the live price and buy.</span>
+    </div>
+    <div class="tgrid" id="dz-grid"></div>
+    <p style="color:var(--muted);font-size:.82rem;margin-top:12px">Affiliate links: if you buy through them, we may earn a small commission at no extra cost to you. Prices and stock are live on Daraz.</p>
+  </div>
+</section>
+<script>
+(function(){
+  var sec=document.getElementById('daraz');
+  if(!sec)return;
+  var done=false;
+  function load(){
+    if(done)return;done=true;
+    var s=document.createElement('script');
+    s.src='daraz-images.js';
+    s.onload=function(){
+      var r=document.createElement('script');
+      r.src='daraz.js';
+      document.head.appendChild(r);
+    };
+    document.head.appendChild(s);
+  }
+  if(!('IntersectionObserver' in window)){load();return;}
+  var io=new IntersectionObserver(function(es){
+    for(var i=0;i<es.length;i++){if(es[i].isIntersecting){load();io.disconnect();break;}}
+  },{rootMargin:'700px'});
+  io.observe(sec);
+})();
+</script>
+
+<section class="section pv-gifts" id="pv-gifts" hidden>
     <div class="wrap">
       <div class="band-head">
         <h2>🎄 Christmas Gift Guide</h2>
