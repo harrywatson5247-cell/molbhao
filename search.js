@@ -115,6 +115,7 @@ function cardHTML(p,i){
     +(p.o&&p.o.length?'<div class="price-note pv-stores">'+(p.o.length+1)+' stores par hai · from '+esc([p].concat(p.o).sort(function(a,b){return priceNum(a)-priceNum(b);})[0].p)+'</div>':"")
     +'<div class="pv-actions">'
     +'<a class="btn btn-sm" href="'+esc(p.u)+'" target="_blank" rel="noopener">View Deal →</a>'
+    +(window.MB_PAGES&&window.MB_PAGES[p.n]?'<a class="btn-ghost btn-sm" href="'+window.MB_PAGES[p.n]+'">Full price comparison →</a>':"")
     +'<button class="btn-ghost btn-sm" type="button" onclick="pvSearchCompare('+i+')">Compare</button>'
     +'</div></div>';
 }

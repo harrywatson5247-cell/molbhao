@@ -756,3 +756,37 @@ html[data-festival="christmas"] #pv-welcome .pv-w-logo::after{
 .pv-quick .pv-chips{margin-top:14px}
 .pv-quick .pv-links{margin-top:14px}
 .pv-slider-sec{padding-top:16px}
+
+/* ===== Strengthening + Design Polish (4 Dec 2026) — within Daraz Orange identity ===== */
+:root{--mb-orange:#F85606;--mb-bg:#EFF0F5}
+body{background:var(--mb-bg)}
+/* Trust strip */
+.trust-strip{background:#fff;border:1px solid #E4E6EB;border-radius:14px;margin:14px 0;padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;box-shadow:0 4px 14px rgba(16,16,40,.05)}
+.trust-strip span{font-size:.9rem;font-weight:600;color:#333}
+.trust-strip b{color:var(--mb-orange)}
+/* Cards: consistent image ratio, lift, price emphasis, merchant chips */
+.card .pv-img,.cat-card .pv-img,.tool-card .pv-img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:10px}
+.card:hover,.cat-card:hover,.tool-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,16,40,.13)}
+.pv-price{color:var(--mb-orange);font-weight:800;font-size:1.12rem}
+.pv-at{display:inline-block;background:#FFF1E8;color:#C2410C;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:700;margin-left:4px}
+.badge{background:#16A34A;color:#fff;border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:800}
+/* Slider polish: deeper shadow, clearer price */
+.pv-slider{box-shadow:0 22px 50px rgba(248,86,6,.22),0 10px 24px rgba(16,16,40,.14)}
+.pv-slide .sl-price b{text-shadow:0 1px 6px rgba(0,0,0,.25)}
+/* Product pages: cheapest highlight + offer table + related row */
+.save-note{background:#FFF4EC;border:1.5px solid var(--mb-orange);border-radius:14px;padding:14px 18px;font-size:1.02rem;box-shadow:0 6px 18px rgba(248,86,6,.12)}
+main .table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(16,16,40,.06)}
+main .table th{background:var(--mb-orange);color:#fff;text-align:left;padding:11px 14px}
+main .table td{padding:11px 14px;border-top:1px solid #EEF0F3}
+main .table tr:first-child td{background:#FFFBF7}
+main img.pv-img{display:block;margin:6px auto 14px;max-width:320px;width:100%;height:auto;background:#fff;border-radius:14px}
+.rel-row{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 12px;list-style:none;margin:0}
+.rel-row li{flex:0 0 230px;background:#fff;border:1px solid #E4E6EB;border-radius:12px;padding:12px 14px;box-shadow:0 4px 12px rgba(16,16,40,.05)}
+#top-savings .card h3 a,#mb-retention a{color:#1A1A2E;text-decoration:none}
+#mb-retention{background:#fff;border-radius:14px;padding:8px 18px 14px;margin:18px auto;border:1px solid #E4E6EB}
+@media(max-width:640px){
+  .trust-strip{gap:6px 14px;padding:10px 12px}
+  .trust-strip span{font-size:.82rem}
+  main .table th,main .table td{padding:9px 8px;font-size:.9rem}
+  .rel-row li{flex-basis:190px}
+}

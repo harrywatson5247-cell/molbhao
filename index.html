@@ -735,6 +735,15 @@
       <div class="trust-item"><span class="t-icon">💙</span><strong>Shop Smarter</strong><span>Save More</span></div>
     </div>
   </div>
+<section id="top-savings"><div class="wrap"><h2>💰 Top Savings Today</h2><p>Biggest real gaps between the cheapest store and the next offer — both prices checked on the date shown. No invented "was" prices.</p><div class="grid"><div class="card"><h3><a href="product/samsung-57-inch-odyssey-neo-g9-in-white/">Samsung 57 Inch Odyssey Neo G9 in White</a></h3><div class="pv-price">$1,449.99 <span class="pv-at">at Samsung</span></div><div class="price-note">Next best $3,899 at Ayoubcomputers — save $2,449.01 · checked 2026-12-02</div></div>
+<div class="card"><h3><a href="product/love-stud-earrings-gold/">LOVE stud earrings - Gold</a></h3><div class="pv-price">$1,810 <span class="pv-at">at Cartier</span></div><div class="price-note">Next best $3,900 at Crownjewelersnyc — save $2,090.00 · checked 2026-12-02</div></div>
+<div class="card"><h3><a href="product/love-pendant-paved-pink-gold-diamond/">LOVE pendant, paved - Pink gold, Diamond</a></h3><div class="pv-price">$6,600 <span class="pv-at">at Cartier</span></div><div class="price-note">Next best $8,199 at Porcellos — save $1,599.00 · checked 2026-12-02</div></div>
+<div class="card"><h3><a href="product/samsung-galaxy-tab-s12-ultra-256gb/">Samsung Galaxy Tab S12 Ultra 256GB</a></h3><div class="pv-price">$489.99 <span class="pv-at">at Walmart</span></div><div class="price-note">Next best $1,399.99 at Samsung — save $910.00 · checked 2026-12-02</div></div>
+<div class="card"><h3><a href="product/sterling-silver-bangle/">Sterling Silver Bangle</a></h3><div class="pv-price">$815 <span class="pv-at">at Graysonluxury</span></div><div class="price-note">Next best $1,540 at Christofle — save $725.00 · checked 2026-12-02</div></div>
+<div class="card"><h3><a href="product/samsung-galaxy-z-fold8-ultra-512gb/">Samsung Galaxy Z Fold8 Ultra 512GB</a></h3><div class="pv-price">$829.95 <span class="pv-at">at Best Buy</span></div><div class="price-note">Next best $1,399.99 at Samsung — save $570.04 · checked 2026-12-02</div></div>
+<div class="card"><h3><a href="product/motorola-razr-2026-256gb-unlocked-pantone-mountain-view/">Motorola - razr+ 2026 256GB (Unlocked) - PANTONE Mountain View</a></h3><div class="pv-price">$769.99 <span class="pv-at">at T Mobile</span></div><div class="price-note">Next best $1,293.59 at Best Buy — save $523.60 · checked 2026-12-02</div></div>
+<div class="card"><h3><a href="product/tag-heuer-connected-calibre-e5-45mm-watch/">TAG Heuer Connected Calibre E5 45mm Watch</a></h3><div class="pv-price">$1,950 <span class="pv-at">at Benbridge</span></div><div class="price-note">Next best $2,450 at TAG Heuer — save $500.00 · checked 2026-12-02</div></div>
+</div></div></section>
 </main>
 
 <div class="pv-modal" id="pvFollowModal" role="dialog" aria-modal="true" aria-labelledby="pvFollowTitle">
@@ -834,6 +843,7 @@ function pvLoadSearch(cb){
   if(_pvSearchLoading)return;
   _pvSearchLoading=true;
   var s=document.createElement('script');
+  var pi=document.createElement('script');pi.src='product-index.js';document.head.appendChild(pi);
   s.src='search.js';
   s.onload=function(){var cbs=_pvSearchQ.splice(0);for(var i=0;i<cbs.length;i++)cbs[i]();};
   s.onerror=function(){_pvSearchQ.splice(0);_pvSearchLoading=false;};
@@ -970,5 +980,6 @@ function pvAssist(){
 <script src="pv-show.js" defer></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open MolBhao Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#F85606,#FF8A3D);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(248,86,6,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(location.search).get('q');if(q&&window.pvCompare)pvCompare(q);});</script>
+<script>window.MB_BASE="";</script><script src="retention.js"></script>
 </body>
 </html>
