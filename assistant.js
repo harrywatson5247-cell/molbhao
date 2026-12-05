@@ -770,7 +770,9 @@
     greeted = true;
     var g = WELCOME[siteLangKey()] || WELCOME.en;
     addMsg("bot", pvaEsc(g));
-    speak(g);
+    /* Owner order (4 Dec 2026): the welcome greeting is TEXT ONLY — it is
+       never spoken. Voice output remains available for answers inside a
+       conversation when the visitor has voice on. */
   }
 
   function loadData(cb) {

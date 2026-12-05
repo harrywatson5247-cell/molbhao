@@ -285,6 +285,11 @@
     for(var i=0;i<es.length;i++){if(es[i].isIntersecting){load();io.disconnect();break;}}
   },{rootMargin:'700px'});
   io.observe(sec);
+  /* Speed fix (4 Dec 2026): trending.js also renders the ABOVE-FOLD slider
+     and Hot Deals, so observe the slider too — it must fill in immediately
+     at the top of the page, not wait for a scroll to this section. */
+  var sl=document.getElementById('pv-slider');
+  if(sl)io.observe(sl);
 })();
 </script>
 
@@ -941,7 +946,7 @@ function pvAssist(){
   if(!('IntersectionObserver' in window)){load();return;}
   var io=new IntersectionObserver(function(es){
     for(var i=0;i<es.length;i++){if(es[i].isIntersecting){load();io.disconnect();break;}}
-  },{rootMargin:'700px'});
+  },{rootMargin:'250px'});
   io.observe(imgs[0]);
 })();
 </script>
@@ -968,18 +973,39 @@ function pvAssist(){
   if(!('IntersectionObserver' in window)){load();return;}
   var io=new IntersectionObserver(function(es){
     for(var i=0;i<es.length;i++){if(es[i].isIntersecting){load();io.disconnect();break;}}
-  },{rootMargin:'700px'});
+  },{rootMargin:'250px'});
   io.observe(imgs[0]);
 })();
 </script>
 <script src="lang.js" defer></script>
 <script src="pvx.js" defer></script>
-<script src="pv-welcome.js" defer></script>
+<script src="mb-welcome.js" defer></script>
 <script src="pv-config.js" defer></script>
-<script src="festival.js" defer></script>
+<script>
+/* Speed fix (4 Dec 2026): festival.js (theme banner, lights, snowfall,
+   gift guide) is not needed for first paint — load it after the page has
+   loaded, on idle, or on first interaction, whichever comes first. */
+(function(){
+  var done=false;
+  function load(){
+    if(done)return;done=true;
+    var s=document.createElement('script');s.src='festival.js';
+    document.head.appendChild(s);
+  }
+  function arm(){
+    if('requestIdleCallback' in window)requestIdleCallback(load,{timeout:2500});
+    else setTimeout(load,1200);
+  }
+  if(document.readyState==='complete')arm();
+  else window.addEventListener('load',arm);
+  document.addEventListener('pointerdown',load,{once:true});
+  document.addEventListener('keydown',load,{once:true});
+  setTimeout(load,4000);
+})();
+</script>
 <script src="pv-show.js" defer></script>
 <script>(function(){if(window.__pvaStub)return;window.__pvaStub=1;window.PVA_BASE='';var b=document.createElement('button');b.id='pva-launch';b.type='button';b.setAttribute('aria-label','Open MolBhao Assistant');b.setAttribute('style','position:fixed;right:18px;bottom:18px;z-index:9998;display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#F85606,#FF8A3D);color:#fff;border:none;border-radius:999px;padding:12px 18px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 12px 30px rgba(248,86,6,.35)');b.innerHTML='<span style="font-size:19px;line-height:1">\uD83E\uDD16</span><span>Assistant</span>';b.onclick=function(){if(window.PVA_open){window.PVA_open();}else{window.PVA_WANT_OPEN=1;var s=document.createElement('script');s.src='assistant.js';s.onerror=function(){window.PVA_WANT_OPEN=0;};document.head.appendChild(s);}};document.body.appendChild(b);})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){var q=new URLSearchParams(location.search).get('q');if(q&&window.pvCompare)pvCompare(q);});</script>
-<script>window.MB_BASE="";</script><script src="retention.js"></script>
+<script>window.MB_BASE="";</script><script src="retention.js" defer></script>
 </body>
 </html>

@@ -236,7 +236,7 @@
     document.body.appendChild(canvas);
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
-    var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    var DPR = Math.min(window.devicePixelRatio || 1, (window.innerWidth < 640) ? 1.25 : 1.5);
     var W = 0, H = 0, flakes = [], running = false, raf = 0;
     function resize() {
       W = window.innerWidth; H = window.innerHeight;
@@ -244,9 +244,12 @@
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     }
     function make() {
-      /* two flake populations: small + slow + faint, large + faster + bright */
+      /* two flake populations: small + slow + faint, large + faster + bright.
+         Flake count scales with screen width (speed fix, 4 Dec 2026):
+         phones get 28 flakes instead of 64 — same look, far less canvas work. */
+      var N = W < 640 ? 28 : (W < 1100 ? 44 : 64);
       flakes = [];
-      for (var i = 0; i < 64; i++) {
+      for (var i = 0; i < N; i++) {
         var big = i % 2 === 0;
         flakes.push({
           x: Math.random() * W, y: Math.random() * H,
