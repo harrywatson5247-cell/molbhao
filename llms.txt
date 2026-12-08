@@ -1,0 +1,29 @@
+# MolBhao
+
+> Find the Best Price. Anywhere in the World. MolBhao compares prices for the same product across Amazon, Walmart, eBay, Target, AliExpress and Daraz. Real prices only — every price is labelled with its store and the date it was checked, and the cheapest store is always shown first.
+
+MolBhao is a global price-comparison store with 21 categories and hundreds of products, each with its own comparison page showing offers from multiple stores side by side. Prices are never invented: if a price appears on MolBhao, it comes from a real merchant listing and carries the store name and check date.
+
+## Main pages
+
+- [MolBhao — Home](https://harrywatson5247-cell.github.io/molbhao/): Today's top savings, trending products, and the price-comparison search — type any product name to compare its prices across stores.
+- [Store](https://harrywatson5247-cell.github.io/molbhao/store/): Browse all categories and products in the store.
+
+## Guides
+
+- [Best Smartphone Deals — Prices Compared Across Stores (2026)](https://harrywatson5247-cell.github.io/molbhao/best-smartphone-deals-2026/): Real smartphone prices compared across stores.
+- [Best Christmas Gifts Under $50 (2026)](https://harrywatson5247-cell.github.io/molbhao/christmas-gifts-under-50-2026/): Gift picks under $50 with real, dated store prices.
+- [Best Stocking Stuffers Under $25 (2026)](https://harrywatson5247-cell.github.io/molbhao/best-stocking-stuffers-under-25-2026/): Small gifts with real cheapest offers under $25.
+
+## Top categories
+
+- [Smartphones](https://harrywatson5247-cell.github.io/molbhao/category/smartphones/): Phone prices compared across stores, from budget models to flagships.
+- [Electronics](https://harrywatson5247-cell.github.io/molbhao/category/electronics/): Electronics prices compared across stores.
+- [Gaming](https://harrywatson5247-cell.github.io/molbhao/category/gaming/): Consoles, games and gaming gear compared across stores.
+- [Fashion](https://harrywatson5247-cell.github.io/molbhao/category/fashion/): Fashion items with multi-store price comparison.
+- [Beauty](https://harrywatson5247-cell.github.io/molbhao/category/beauty/): Beauty products with real prices from multiple stores.
+
+## Featured products
+
+- [iQOO 16 — Price, Specs & Launch Date](https://harrywatson5247-cell.github.io/molbhao/product/iqoo-16/): Flagship phone launched 8 Dec 2026 in Malaysia — from RM5,499 at the vivo Official E-Store; confirmed specs and real store prices.
+- [Bose QuietComfort Earbuds](https://harrywatson5247-cell.github.io/molbhao/product/bose-quietcomfort-earbuds/): Full multi-store price comparison with the cheapest offer highlighted.
