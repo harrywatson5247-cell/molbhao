@@ -74,7 +74,7 @@ function lazyImages(grid){
   io.observe(imgs[0]);
 }
 
-var SL_GRADS=["linear-gradient(115deg,#F85606,#FF8A3D)","linear-gradient(115deg,#0F4FD8,#38B6FF)","linear-gradient(115deg,#5B2EE5,#B04DFF)"];
+var SL_GRADS=["linear-gradient(115deg,#7C3AED,#A78BFA)","linear-gradient(115deg,#0F4FD8,#38B6FF)","linear-gradient(115deg,#5B2EE5,#B04DFF)"];
 var SL_BADGES=["\uD83D\uDD25 TRENDING NOW","\u26A1 HOT DEAL","\u2B50 TOP PICK"];
 function renderSlider(T){
   var box=document.getElementById("pv-slider");

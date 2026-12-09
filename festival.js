@@ -134,7 +134,7 @@
   /* ------------------------- DOM / visuals ------------------------- */
 
   var CRESCENT = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"><path d="M20.6 14.5A8.5 8.5 0 1 1 9.5 3.4a7 7 0 1 0 11.1 11.1Z" fill="#FFE082"/><path d="M17.5 3.5l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9.9-2Z" fill="#FFE082"/></svg>';
-  var BULB_COLORS = ["#FF5252", "#FFD54F", "#69F0AE", "#FF8A3D"];
+  var BULB_COLORS = ["#FF5252", "#FFD54F", "#69F0AE", "#A78BFA"];
 
   function base() {
     var s = document.currentScript;
