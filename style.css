@@ -875,3 +875,34 @@ main img.pv-img{display:block;margin:6px auto 14px;max-width:320px;width:100%;he
 .mb-stats .st .st-ic{font-size:1.3rem}
 .mb-stats .st-cta{font-weight:800;color:#fff;white-space:nowrap}
 .mb-stats .st-cta:hover{color:#C4B5FD;text-decoration:none}
+
+/* ===== Homepage audit fixes (9 Dec 2026) =====
+   1) Header: two-row layout — logo + search + actions on row 1, pill nav on
+      row 2. Nothing is squeezed, links never wrap mid-text, flex children
+      never stretch into tall pills, and the Language/Currency selects the
+      scripts append to the nav stay inside the header at any width.
+   2) Logo mark keeps the purple brand gradient even while a festival
+      theme is active (the festival gradient no longer recolours it).
+   3) Shop by Category is a wrapping grid again, not a one-row carousel.
+   4) The assistant panel in the deals band is only as tall as its own
+      content (no full-row blank slab) and its content can never be left
+      invisible by the scroll-reveal. */
+.site-header .wrap{flex-wrap:wrap;height:auto;min-height:0;padding-top:10px;padding-bottom:10px;column-gap:16px;row-gap:8px}
+.site-header .logo{flex:none}
+.site-header .logo-name{white-space:nowrap}
+.site-header .logo .logo-tag{white-space:nowrap}
+.hdr-search{flex:1 1 240px;min-width:0;max-width:480px}
+.site-header .nav-actions{flex:none;margin-left:auto}
+.site-header .main-nav{order:4;flex:1 1 100%;margin-left:0;align-items:center;gap:6px;flex-wrap:wrap}
+.site-header .main-nav a{white-space:nowrap;align-self:center;line-height:1.25}
+.site-header .main-nav .lang-sel{flex:none;width:auto;max-width:168px;min-height:40px;padding:7px 10px;font-size:.88rem}
+@media(max-width:900px){
+  .site-header .hdr-search{order:3;flex-basis:100%;max-width:none}
+  .site-header .main-nav{order:4}
+}
+html[data-festival] .site-header .logo-mark{background:var(--grad);color:#fff}
+.cat-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;overflow:visible;padding:6px 2px 4px;scroll-snap-type:none}
+.cat-tile{flex:none}
+@media(max-width:560px){.cat-tiles{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}
+.band3 .assistant-panel{height:auto;align-self:start}
+.assistant-panel.pv-reveal{opacity:1;transform:none;transition:none}
